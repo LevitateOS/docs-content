@@ -95,7 +95,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`Mutable mode is one root partition changed in place, chosen explicitly at install time with ${code("recpart --mode mutable")} and ${code("recsetup apply --boot mutable")}. It has no second root, no ${code("recab")} and no A/B.`,
+					content: rich`Mutable mode is one root partition changed in place, chosen explicitly at install time with ${code("recpart --mode mutable")} and ${code("recsetup apply --boot mutable")}. It has no second root and no A/B. ${code("recab")} is installed, but its A/B commands and services do not run.`,
 				},
 			],
 		},

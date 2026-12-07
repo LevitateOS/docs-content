@@ -21,7 +21,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`A mutable (single-root) installation has no A/B and no ${code("recab")}.`,
+					content: rich`A mutable (single-root) installation has no A/B. ${code("recab")} is installed there, but its A/B commands and services do not run.`,
 				},
 			],
 		},

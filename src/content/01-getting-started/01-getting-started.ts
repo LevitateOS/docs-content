@@ -22,7 +22,7 @@ export default distroPage((d) => ({
 				{
 					type: "note",
 					variant: "info",
-					content: rich`${bold("A/B by default:")} the system lives in two roots, A and B. The booted root is locked; changes are made in the other root, and if it does not finish starting the machine starts the previous root again. ${bold("Mutable mode")}, one root changed in place, is an explicit opt-in with no recab and no A/B. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
+					content: rich`${bold("A/B by default:")} the system lives in two roots, A and B. The booted root is locked; changes are made in the other root, and if it does not finish starting the machine starts the previous root again. ${bold("Mutable mode")}, one root changed in place, is an explicit opt-in with no A/B. recab is installed on it, but its A/B commands and services do not run. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
 				},
 			],
 		},

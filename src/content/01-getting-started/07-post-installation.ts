@@ -41,7 +41,7 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`On an A/B installation, ${code("/etc")} is this computer's settings: one set, shared by root A and root B, stored in ${code("/var/lib/recab/etc/upper")} and kept across every copy and update. Change settings as on any Linux system, for example with ${code("passwd")}, ${code(d.profile.init === "systemd" ? "useradd" : "adduser")}, ${code("nmcli")}, ${d.profile.init === "systemd" ? code("timedatectl") : ""}${d.profile.init === "systemd" ? ", " : ""}${code("hostname")} or CUPS. They apply at once. Software and the rest of the system still change in the other root: ${code("recipe --system")}, or edits in ${code("/run/recab/other")} followed by ${code("recab boot-other")} and a reboot. Mutable installations have one root, changed in place, and no recab.`,
+					content: rich`On an A/B installation, ${code("/etc")} is this computer's settings: one set, shared by root A and root B, stored in ${code("/var/lib/recab/etc/upper")} and kept across every copy and update. Change settings as on any Linux system, for example with ${code("passwd")}, ${code(d.profile.init === "systemd" ? "useradd" : "adduser")}, ${code("nmcli")}, ${d.profile.init === "systemd" ? code("timedatectl") : ""}${d.profile.init === "systemd" ? ", " : ""}${code("hostname")} or CUPS. They apply at once. Software and the rest of the system still change in the other root: ${code("recipe --system")}, or edits in ${code("/run/recab/other")} followed by ${code("recab boot-other")} and a reboot. Mutable installations have one root, changed in place: recab is installed, but its A/B commands and services do not run.`,
 				},
 				{
 					type: "text",
@@ -131,7 +131,7 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and system changes are made there; settings in ${code("/etc")} are shared by both. Boot the other root and the roles swap. If a root does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Mutable installations have no recab and no A/B.`,
+					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and system changes are made there; settings in ${code("/etc")} are shared by both. Boot the other root and the roles swap. If a root does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Mutable installations have one root and no A/B: recab is installed, but its A/B commands and services do not run.`,
 				},
 				{
 					type: "command",

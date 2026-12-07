@@ -35,6 +35,10 @@ export default distroPage((d) => {
 						description: "Ask now whether a newer release exists",
 						command: "recupdate check",
 					},
+					{
+						type: "text",
+						content: rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")} (LevitateOS 1.1 and AcornOS 1.1, and later releases). The release check then makes no request. After its next run, if a report exists from an earlier check, the Updater and Recab apps say "Automatic checks are off", and on a fresh system with no report they say nothing has checked yet. ${code("recupdate check")} still asks whenever you run it. On LevitateOS 1.0 and AcornOS 1.0, whose ${code("recupdate")} does not read that file, the ${link("privacy page", "/privacy/#release-check-off")} gives the commands for each install. A release update can write the system's own files again, so check after updating.`,
+					},
 				],
 			},
 			{
