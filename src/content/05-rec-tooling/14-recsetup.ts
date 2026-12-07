@@ -201,6 +201,10 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 				},
 				{
 					type: "text",
+					content: rich`${bold("The EFI partition.")} The boot step needs the EFI system partition mounted at the target's ${code("/boot")}: a separate mount point, vfat, with the partition type of an EFI system partition. ${code("plan")} refuses anything else (${code("E011")} when ${code("/boot")} is not a mount point, ${code("E037")} otherwise) and says what is there. ${code("--esp-type-any")} accepts a vfat partition of another type, for firmware that starts from a plain FAT partition. ${code("--take-fallback")} lets ${code("recab init")} move another system's ${code("EFI/BOOT/BOOTX64.EFI")} aside (renamed, not deleted) and put this system's loader there. Both flags are passed on to ${code("recab init")}.`,
+				},
+				{
+					type: "text",
 					content: rich`${bold("An interrupted apply.")} The request being applied and the steps it finished are kept in the target's ${code("/var/lib/recsetup/apply.json")}. A new request is weighed against it, first rule that matches: the same request resumes (also after ${code("recab init")} saved its record); a different one, or ${code("--restart")}, is refused once ${code("recab init")} ran; with nothing kept, or a finished request, it starts; a boot request over an unfinished configuration is refused unless ${code("--boot-unfinished")}; a request that leaves what the earlier one did (autologin, a root password, a user it drops or changes) is refused, listing the command that undoes each, unless ${code("--keep-earlier")}; otherwise it replaces the earlier one, skipping the steps that are the same (${code("--restart")} runs them all). The passwords step always runs.`,
 				},
 			],
@@ -240,12 +244,16 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 							"E034",
 							"A path in the target is unsafe: a symlink loop, or a directory where a file goes",
 						],
+						[
+							"E037",
+							"The target's /boot is not an EFI system partition: not vfat, or not the EFI partition type (--esp-type-any accepts a vfat of another type)",
+						],
 					],
 					monospaceCol: 0,
 				},
 				{
 					type: "text",
-					content: rich`It also uses shared ones: ${code("E008")} (apply needs root), ${code("E010")} (a protected path such as ${code("/")} as the root), ${code("E023")} (a step's command failed; its output is in the result), and ${code("E027")} (no PARTUUID for the mutable root).`,
+					content: rich`It also uses shared ones: ${code("E008")} (apply needs root), ${code("E010")} (a protected path such as ${code("/")} as the root), ${code("E011")} (the root, or the target's ${code("/boot")}, is not a mount point), ${code("E023")} (a step's command failed; its output is in the result), and ${code("E027")} (no PARTUUID for the mutable root).`,
 				},
 			],
 		},

@@ -102,11 +102,20 @@ export default distroPage((d) => ({
 							],
 						},
 						{
+							question: "The computer starts another system",
+							answer: [
+								{
+									type: "text",
+									content: rich`The installed system has its own entry in the firmware's boot menu, named ${d.osName}. Open that menu while the computer starts (usually F12, F8 or Esc) and choose ${d.osName}. To make it the default, move it to the top of the boot order in the firmware settings. If ${d.osName} is not in the menu, the firmware variables could not be written during the install; the install said so. Then choose the disk ${d.osName} is on: it starts through ${code("EFI/BOOT/BOOTX64.EFI")} on that disk's EFI partition.`,
+								},
+							],
+						},
+						{
 							question: "Bootloader not found (UEFI)",
 							answer: [
 								{
 									type: "text",
-									content: "Ensure you booted in UEFI mode and the ESP is mounted correctly:",
+									content: `Ensure you booted in UEFI mode and the ESP is mounted correctly. If your computer only offers 'Legacy' or 'CSM' boot, ${d.osName} cannot start on it.`,
 								},
 								{
 									type: "command",

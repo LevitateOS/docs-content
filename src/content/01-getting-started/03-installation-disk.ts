@@ -40,7 +40,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`If ${code(UEFI_VARS)} doesn't exist, you booted in legacy BIOS mode. ${d.osName} requires UEFI. Reboot and select UEFI boot in your firmware settings.`,
+					content: rich`If ${code(UEFI_VARS)} doesn't exist, you booted in legacy BIOS mode. ${d.osName} requires UEFI. Reboot and select UEFI boot in your firmware settings. If your computer only offers 'Legacy' or 'CSM' boot, ${d.osName} cannot start on it.`,
 				},
 				{
 					type: "command",

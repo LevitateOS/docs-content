@@ -95,6 +95,14 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
+					content: rich`The EFI partition must be mounted at ${code(`${target}/boot`)}, be vfat, and have the EFI system partition type; ${code("recsetup")} refuses anything else and says what it found. ${code("recpart")} makes it that way.`,
+				},
+				{
+					type: "text",
+					content: rich`The installed system gets its own entry in the firmware's boot menu, named ${d.osName}, and is put first in the boot order. If the computer still starts another system after the reboot, open the firmware's boot menu while the computer starts (usually F12, F8 or Esc) and choose ${d.osName}.`,
+				},
+				{
+					type: "text",
 					content: rich`For an explicitly selected mutable layout, use ${code(args(MUTABLE))} instead of the A/B arguments, with the root partition ${code("recpart apply")} reported in place of ${code(DEVICE_PLACEHOLDERS.root)}.`,
 				},
 			],
@@ -105,7 +113,7 @@ export default distroPage((d) => ({
 				{
 					type: "note",
 					variant: "warning",
-					content: rich`${bold("Required, after the Boot step passed.")} On A/B that is ${code("verify-installation: PASSED")}. On a mutable installation, which has no recab, it is the boot entry you can list here.`,
+					content: rich`${bold("Required, after the Boot step passed.")} On A/B that is ${code("verify-installation: PASSED")}. On a mutable installation, where recab runs nothing, it is the boot entry you can list here.`,
 				},
 				{
 					type: "command",
