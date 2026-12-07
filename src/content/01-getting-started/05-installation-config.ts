@@ -24,7 +24,7 @@ export default distroPage((d) => ({
 				{
 					type: "note",
 					variant: "info",
-					content: rich`${bold("Option 1, the helper app:")} ${code("system-setup")} asks for the keyboard layout, time zone, language, hostname, root password and a user, shows the commands ${code("recsetup")} would run, and applies them after you confirm. When it has applied them, go to ${pageLink("installation-boot")}. ${bold("Option 2, by hand:")} skip ${code("system-setup")} and use the commands in this page's steps. Either way the system is configured, not installed: it still needs its boot files.`,
+					content: rich`${bold("Option 1, the helper app:")} ${code("system-setup")} asks for the keyboard layout, time zone, language, hostname, root password and a user, shows the commands ${code("recsetup")} would run, and applies them after you confirm. When it has applied them, its last page names the next step, ${code("boot-setup")} (${pageLink("installation-boot")}). ${bold("Option 2, by hand:")} skip ${code("system-setup")} and use the commands in this page's steps. Either way the system is configured, not installed: it still needs its boot files.`,
 				},
 				{
 					type: "note",
@@ -140,6 +140,10 @@ export default distroPage((d) => ({
 				{
 					type: "text",
 					content: rich`An administrator joins ${code("wheel")}. The system recipe already ships the ${code(d.profile.privilege)} rule for wheel (${code(d.privilegeTool.adminRule)} in ${code(d.privilegeTool.adminRuleFile)}), so administrative commands go through ${code(d.profile.privilege)}.`,
+				},
+				{
+					type: "text",
+					content: rich`${bold("Interrupted?")} Run the same command again: recsetup resumes it, and the passwords step always runs again. A changed command replaces the earlier one and says so; if the earlier one left something the new one does not undo (autologin, a root password, a user), recsetup lists each with the command that undoes it, and ${code("--keep-earlier")} keeps them instead.`,
 				},
 				{
 					type: "text",

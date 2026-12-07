@@ -3,6 +3,7 @@ import { rich, bold, code } from "../../rich-text";
 import {
 	bootArgs,
 	commands,
+	DEVICE_PLACEHOLDERS,
 	EXAMPLE_DISK,
 	guideStep,
 	guideSteps,
@@ -18,7 +19,7 @@ const args = (disk: DiskResult) => bootArgs(disk) as string;
 
 export default distroPage((d) => ({
 	title: guideTitle(SLUG),
-	intro: `Installation ${guideSteps(SLUG)}. Required, whichever way you did the earlier parts: the helper apps do not do this. Run it in the live terminal, with the new system's root at ${target} and its EFI partition at ${target}/boot.`,
+	intro: `Installation ${guideSteps(SLUG)}. Required, whichever way you did the earlier parts. Run it in the live terminal, with the new system's root at ${target} and its EFI partition at ${target}/boot: with the helper app boot-setup, or with the commands below.`,
 	sections: [
 		{
 			title: "What Installed Means",
@@ -36,7 +37,18 @@ export default distroPage((d) => ({
 				{
 					type: "note",
 					variant: "info",
-					content: rich`${bold("Optional.")} Nothing here is needed to finish; read it if you want another service started at boot.`,
+					content: rich`${bold("Option 1, the helper app:")} ${code(commands.bootSetup())} takes the root devices from the disk step's record, lets ${code("recsetup")} check them, offers the services to start at boot, shows the exact command, runs it and checks the result. When it says the system is installed, go to ${guideStep(SLUG, "Unmount and Reboot")}. ${bold("Option 2, by hand:")} the commands in this page's steps.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Check the devices, choose services, review and install the boot loader",
+					command: commands.bootSetup(),
+				},
+				{
+					type: "note",
+					variant: "info",
+					content: rich`${bold("Optional, by hand.")} Nothing here is needed to finish; read it if you want another service started at boot.`,
 				},
 				{
 					type: "text",
@@ -65,7 +77,7 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`${bold("Required.")} Use the root A and B devices reported by ${code("recpart apply")} (or by ${code("disk-plan")}). Previewing with ${code("recsetup plan")} runs no installation commands. The command prints a line as each step starts (${code("recsetup: step N/M: ...")}), ends with ${code("Completed N setup steps.")} when the boot files and entries are written, and on A/B then runs the verification, which ends with ${code("verify-installation: PASSED")}. Any other ending, ${code("FAILED")} or an error, means the system is not installed: fix the cause and run the same command again.`,
+					content: rich`${bold("Required.")} ${code(DEVICE_PLACEHOLDERS.slotA)} and ${code(DEVICE_PLACEHOLDERS.slotB)} stand for the root A and B partitions ${code("recpart apply")} (or ${code("disk-plan")}) reported: put those in. After ${code("disk-plan")}, ${code(commands.bootSetup(true))} prints the command with them filled in. Previewing with ${code("recsetup plan")} runs no installation commands. The command prints a line as each step starts (${code("recsetup: step N/M: ...")}), ends with ${code("Completed N setup steps.")} when the boot files and entries are written, and on A/B then runs the verification, which ends with ${code("verify-installation: PASSED")}. Any other ending, ${code("FAILED")} or an error, means the system is not installed: fix the cause and run the same command again.`,
 				},
 				{
 					type: "command",
@@ -75,11 +87,15 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`${code("recsetup")} calls ${code("recab init")}, which copies the target's systemd-boot EFI binary and writes the boot layout. It copies root A to root B, writes both boot entries and makes A the boot default. Retry the same command after an interruption: completed settings and passwords are preserved. Finish all service/network choices before this step. Add ${code('--options "console=ttyS0,115200n8"')} for a serial console.`,
+					content: rich`${code("recsetup")} refuses a root B that is not the empty partition ${code("recpart")} made: it must be on root A's disk, with the Linux type and root A's size. The refusal says what the partition is and holds, names the partitions that would do, and prints ${code("--slot-b-erase")} with the partition's PARTUUID, the only way to erase it anyway. It also refuses the boot step while the configuration request did not finish; finish it first (or pass ${code("--boot-unfinished")} and configure the booted system afterwards).`,
 				},
 				{
 					type: "text",
-					content: rich`For an explicitly selected mutable layout, use ${code(args(MUTABLE))} instead of the A/B arguments.`,
+					content: rich`${code("recsetup")} calls ${code("recab init")}, which copies the target's systemd-boot EFI binary and writes the boot layout. It copies root A to root B, writes both boot entries and makes A the boot default. Retry the same command after an interruption: recsetup resumes it, also after the copy started. Finish all service/network choices before this step. Add ${code('--options "console=ttyS0,115200n8"')} for a serial console.`,
+				},
+				{
+					type: "text",
+					content: rich`For an explicitly selected mutable layout, use ${code(args(MUTABLE))} instead of the A/B arguments, with the root partition ${code("recpart apply")} reported in place of ${code(DEVICE_PLACEHOLDERS.root)}.`,
 				},
 			],
 		},

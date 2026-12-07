@@ -18,7 +18,7 @@ export const LIVE_ROOTFS = "/run/live-rootfs.erofs";
 export const UEFI_VARS = "/sys/firmware/efi/efivars";
 
 /** A step whose result a helper app records, in order; recording one drops the ones after it. */
-export const RECORDED_STEPS = ["disk", "base", "setup"] as const;
+export const RECORDED_STEPS = ["disk", "base", "setup", "boot"] as const;
 export type RecordedStep = (typeof RECORDED_STEPS)[number];
 
 export type InstallMode = "ab" | "mutable";
@@ -60,6 +60,20 @@ export interface StepResults {
 		hostname: string | null;
 		/** The administrator system-setup created. */
 		user: string | null;
+	};
+	/** boot-setup: the boot loader and entries, installed for the disk step's devices. */
+	boot: {
+		mode: InstallMode;
+		/** A/B: the two roots' devices; null on mutable. */
+		slot_a: string | null;
+		slot_b: string | null;
+		/** Mutable: the root device; null on A/B. */
+		root_device: string | null;
+		/** The services the request starts at boot: a relaunched boot-setup sends the same
+		 * request, which recsetup resumes. */
+		services: string[];
+		/** False from the moment the request is sent until it passed: on A/B `recab verify-installation`, on mutable recsetup apply itself. */
+		verified: boolean;
 	};
 }
 
@@ -153,7 +167,21 @@ export function guideRef<S extends GuideSlug>(slug: S, step?: GuideStep<S>): Gui
 	return step === undefined ? { slug } : { slug, section: guideStep(slug, step) };
 }
 
-/** The disk the guide's examples use: recpart's default A/B layout on /dev/nvme0n1. */
+/**
+ * The device names a printed boot command uses in place of real ones: a copied line fails
+ * at "not a block device" instead of erasing a partition of someone's example disk. The
+ * user puts in the devices `recpart apply` (or disk-plan) reported; `boot-setup` needs none.
+ */
+export const DEVICE_PLACEHOLDERS = {
+	slotA: "ROOT_A_PARTITION",
+	slotB: "ROOT_B_PARTITION",
+	root: "ROOT_PARTITION",
+} as const;
+
+/**
+ * The disk the guide's examples use: recpart's default A/B layout on /dev/nvme0n1. The
+ * boot devices are placeholders (`DEVICE_PLACEHOLDERS`), never example partitions.
+ */
 export const EXAMPLE_DISK: DiskResult = {
 	disk: "/dev/nvme0n1",
 	mode: "ab",
@@ -163,9 +191,9 @@ export const EXAMPLE_DISK: DiskResult = {
 		{ path: "/mnt/boot", device: "/dev/nvme0n1p1" },
 		{ path: "/mnt/var", device: "/dev/nvme0n1p4" },
 	],
-	slot_a: "/dev/nvme0n1p2",
-	slot_b: "/dev/nvme0n1p3",
-	root_device: "/dev/nvme0n1p2",
+	slot_a: DEVICE_PLACEHOLDERS.slotA,
+	slot_b: DEVICE_PLACEHOLDERS.slotB,
+	root_device: DEVICE_PLACEHOLDERS.root,
 };
 
 /** Example values for the configuration step: the user picks their own. */
@@ -204,6 +232,8 @@ export const commands = {
 		`recpart apply --disk ${shellQuote(disk)} ${dryRun ? "--dry-run" : "--confirm DESTROY"}`,
 	baseSystem: () => "base-system",
 	systemSetup: () => "system-setup",
+	/** The boot step's app; `--print-command` prints the command it runs instead. */
+	bootSetup: (printCommand = false) => `boot-setup${printCommand ? " --print-command" : ""}`,
 	extract: (target: string) => `recstrap ${shellQuote(target)}`,
 	fstab: (target: string) => `recfstab --write ${shellQuote(target)}`,
 	inspect: (target: string, json = false) =>

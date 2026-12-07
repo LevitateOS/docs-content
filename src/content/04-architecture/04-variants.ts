@@ -49,7 +49,7 @@ export default {
 				{
 					type: "note",
 					variant: "info",
-					content: rich`Both variants use A/B by default. ${code("recab")} manages the two roots: the booted root is locked and changes are made in the other root. Mutable mode is an explicit opt-in. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
+					content: rich`Both variants use A/B by default. ${code("recab")} manages the two roots: the booted root is locked and system changes are made in the other root; settings in ${code("/etc")} are writable and shared by both roots. Mutable mode is an explicit opt-in. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
 				},
 			],
 		},

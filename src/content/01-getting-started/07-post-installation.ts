@@ -32,7 +32,37 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`On A/B installations the booted root is locked, so ordinary ${code("/etc")} cannot be changed in the running root. Make the change in the other root, which is unlocked and mounted at ${code("/run/recab/other")}, then run ${code("recab boot-other")} and reboot. Mutable installations have one root, changed in place, and no recab.`,
+					content: rich`Enabling a service writes to ${code("/etc")}, which is writable on A/B installations too (see Settings below), so it works the same on both kinds of installation.`,
+				},
+			],
+		},
+		{
+			title: "Settings",
+			content: [
+				{
+					type: "text",
+					content: rich`On an A/B installation, ${code("/etc")} is this computer's settings: one set, shared by root A and root B, stored in ${code("/var/lib/recab/etc/upper")} and kept across every copy and update. Change settings as on any Linux system, for example with ${code("passwd")}, ${code(d.profile.init === "systemd" ? "useradd" : "adduser")}, ${code("nmcli")}, ${d.profile.init === "systemd" ? code("timedatectl") : ""}${d.profile.init === "systemd" ? ", " : ""}${code("hostname")} or CUPS. They apply at once. Software and the rest of the system still change in the other root: ${code("recipe --system")}, or edits in ${code("/run/recab/other")} followed by ${code("recab boot-other")} and a reboot. Mutable installations have one root, changed in place, and no recab.`,
+				},
+				{
+					type: "text",
+					content: rich`${code("/etc/fstab")} stays each root's own file, because it names that root's partition. An edit on the running system is set aside at the next boot, and ${code("recab status")} says where it went. To add a mount, put the line into ${code("/run/recab/other/etc/fstab")} and start that root with ${code("recab boot-other")}.`,
+				},
+				{
+					type: "text",
+					content:
+						d.profile.libc === "musl"
+							? rich`A local certificate authority goes into ${code("/usr/local/share/ca-certificates")}, which is part of the root: add it in the other root, as a system change.`
+							: rich`A local certificate authority goes into ${code("/etc/pki/ca-trust/source/anchors")}. It is a setting: the certificates there are added to the trust store at every boot.`,
+				},
+				{
+					type: "text",
+					content: rich`If a setting stops both roots from working, each root has a second boot entry, "${d.osName} (root A, shipped settings)" (and the same for root B). It starts with the settings the root ships plus today's accounts and passwords. Repair or remove the file under ${code("/var/lib/recab/etc/upper")}, or run ${code("recab settings reset PATH")} (a path below ${code("/etc")}), and restart. That entry is open to anyone at the boot menu; only disk encryption protects a computer from someone at the keyboard.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Put one setting back to what the root ships, at the next boot",
+					command: `${admin(d)} recab settings reset ssh/sshd_config`,
 				},
 			],
 		},
@@ -101,7 +131,7 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and changes are made there. Boot the other root and the roles swap. If a root does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Mutable installations have no recab and no A/B.`,
+					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and system changes are made there; settings in ${code("/etc")} are shared by both. Boot the other root and the roles swap. If a root does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Mutable installations have no recab and no A/B.`,
 				},
 				{
 					type: "command",

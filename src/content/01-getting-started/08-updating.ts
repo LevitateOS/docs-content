@@ -56,7 +56,7 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, the other root is still the previous system. Pick it once with ${code("recab boot-other")} and restart; when it finishes starting it becomes the default again.`,
+						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, the other root is still the previous system. Pick it once with ${code("recab boot-other")} and restart; when it finishes starting it becomes the default again. It starts with your current settings. To also bring back the settings saved before the update, run ${code("recab settings restore before-SERIAL")} (${code("recab status")} names the saved ones); changes made since the update, such as a new password, are then undone.`,
 					},
 					{
 						type: "command",
@@ -66,7 +66,7 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`A release update writes the system's own files in ${code("/etc")} again. A change you made to one of them (for example a service the system enables) may come back; check it after updating. Files the system did not ship, such as your users and saved Wi-Fi networks, are kept.`,
+						content: rich`Your settings in ${code("/etc")} are kept across the update and shared by both roots. A file you changed keeps hiding the release's version of it; ${code("recab update")} lists such files, and ${code("recab settings reset PATH")} goes back to the release's version at the next boot.`,
 					},
 				],
 			},

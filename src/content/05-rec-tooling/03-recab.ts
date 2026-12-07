@@ -13,8 +13,8 @@ export default {
 				{
 					type: "list",
 					items: [
-						rich`The booted root is locked: read-only, with its block device read-only.`,
-						rich`The other root is unlocked: writable, mounted read-write at ${code("/run/recab/other")}. Changes are made there. Recipe writes system software into it.`,
+						rich`The booted root is locked: read-only, with its block device read-only. Its ${code("/etc")} is writable: the computer's settings, one set shared by both roots and kept across every copy and update (${code("/var/lib/recab/etc/upper")}).`,
+						rich`The other root is unlocked: writable, mounted read-write at ${code("/run/recab/other")}. System changes are made there. Recipe writes system software into it.`,
 						rich`Boot the other root and the roles swap. Nothing else decides which is which.`,
 						rich`The boot default is the root that last finished starting. A root that does not finish starting is not booted again by default: the machine starts the previous root again. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart.`,
 					],
@@ -35,11 +35,17 @@ export default {
 recab copy            # make the other root a copy of the booted root
 recab boot-other      # start the other root at the next boot, once
 recab boot-other --cancel
-recab update          # download a release and apply it to the other root`,
+recab update          # download a release and apply it to the other root
+recab settings reset ssh/sshd_config   # at the next boot, back to what the root ships
+recab settings restore before-3        # at the next boot, the settings from before update 3`,
 				},
 				{
 					type: "text",
-					content: rich`To change the system, write into ${code("/run/recab/other")} (Recipe does this), then run ${code("recab boot-other")} and reboot. If the other root finishes starting, it becomes the boot default and the root you came from is now the unlocked one. If it does not, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Whether ${code("recab update")} has been tested is in ${link("Updating your system", "/docs/updating")}.`,
+					content: rich`To change the system (software, not settings), write into ${code("/run/recab/other")} (Recipe does this), then run ${code("recab boot-other")} and reboot. If the other root finishes starting, it becomes the boot default and the root you came from is now the unlocked one. If it does not, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Whether ${code("recab update")} has been tested is in ${link("Updating your system", "/docs/updating")}.`,
+				},
+				{
+					type: "text",
+					content: rich`Settings are changed in ${code("/etc")} as on any system and apply to both roots; ${code("recab status")} says how they are this boot. ${code("/etc/fstab")} stays each root's own file: an edit on the running system is set aside at the next boot, so mount lines go into ${code("/run/recab/other/etc/fstab")}, followed by ${code("recab boot-other")}. Each root has a second boot entry, "(root A, shipped settings)", that starts it with the settings it ships plus today's accounts: the way back when a setting stops both roots from working. Only disk encryption protects a computer from someone at that boot menu.`,
 				},
 				{
 					type: "text",

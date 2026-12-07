@@ -85,14 +85,14 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 					description:
 						"Install systemd-boot and the A/B boot layout (use the root devices recpart reported)",
 					command:
-						"recsetup apply --root /mnt --boot ab --slot-a /dev/nvme0n1p2 --slot-b /dev/nvme0n1p3 --machine-id",
+						"recsetup apply --root /mnt --boot ab --slot-a ROOT_A_PARTITION --slot-b ROOT_B_PARTITION --machine-id",
 				},
 				{
 					type: "command",
 					language: "bash",
 					description: "Mutable layout: one boot entry for the root partition",
 					command:
-						"recsetup apply --root /mnt --boot mutable --root-device /dev/nvme0n1p2 --machine-id",
+						"recsetup apply --root /mnt --boot mutable --root-device ROOT_PARTITION --machine-id",
 				},
 			],
 		},
@@ -113,7 +113,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
   "hostname": "mypc",
   "root_password": true,
   "users": [{ "name": "yourname", "groups": ["audio"], "shell": "/bin/bash" }],
-  "boot": { "mode": "ab", "slot_a": "/dev/nvme0n1p2", "slot_b": "/dev/nvme0n1p3", "options": "console=ttyS0,115200n8" },
+  "boot": { "mode": "ab", "slot_a": "ROOT_A_PARTITION", "slot_b": "ROOT_B_PARTITION", "options": "console=ttyS0,115200n8" },
   "machine_id": true,
   "services": ["sshd"]
 }`,
@@ -194,6 +194,14 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 					type: "note",
 					variant: "info",
 					content: rich`Users that already exist are left as they are (with a warning), so applying the same request again is safe. The clock (${code("hwclock")}), the network configuration, unmounting and the reboot stay manual.`,
+				},
+				{
+					type: "text",
+					content: rich`${bold("Root B.")} On A/B, ${code("plan")} and ${code("apply")} refuse a root B that is not the empty partition ${code("recpart")} made: it must be on root A's disk, with the Linux partition type, and exactly root A's size. The refusal says what the partition is and holds and names the partitions that would do; ${code("--slot-b-erase PARTUUID")}, with that partition's exact PARTUUID, erases it anyway. ${code("plan --json")} reports the check as ${code("boot_check")}, and ${code("apply")} runs it again before the boot step.`,
+				},
+				{
+					type: "text",
+					content: rich`${bold("An interrupted apply.")} The request being applied and the steps it finished are kept in the target's ${code("/var/lib/recsetup/apply.json")}. A new request is weighed against it, first rule that matches: the same request resumes (also after ${code("recab init")} saved its record); a different one, or ${code("--restart")}, is refused once ${code("recab init")} ran; with nothing kept, or a finished request, it starts; a boot request over an unfinished configuration is refused unless ${code("--boot-unfinished")}; a request that leaves what the earlier one did (autologin, a root password, a user it drops or changes) is refused, listing the command that undoes each, unless ${code("--keep-earlier")}; otherwise it replaces the earlier one, skipping the steps that are the same (${code("--restart")} runs them all). The passwords step always runs.`,
 				},
 			],
 		},

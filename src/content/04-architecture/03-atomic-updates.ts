@@ -19,6 +19,7 @@ export default {
 						rich`${bold("Booted root")}: locked. It is mounted read-only and its block device is read-only.`,
 						rich`${bold("Other root")}: unlocked. It is writable, mounted read-write at ${code("/run/recab/other")}.`,
 						rich`${bold("Shared /var")}: a third, writable partition shared by both roots.`,
+						rich`${bold("Settings")}: ${code("/etc")} is writable. It is this computer's settings, one set shared by both roots, stored in ${code("/var/lib/recab/etc/upper")} and kept across every copy and update. ${code("/etc/fstab")} is the exception: it stays each root's own file.`,
 						rich`${bold("EFI partition")}: the boot loader, one boot entry per root, and each root's kernel and initramfs.`,
 					],
 				},
@@ -37,7 +38,7 @@ export default {
 					ordered: true,
 					items: [
 						rich`Run ${code("recab status")} to see which root is booted and which is the other.`,
-						"Write the change into the other root. Recipe writes system software there; the booted root is never written to.",
+						rich`Write the change into the other root. Recipe writes system software there (${code("recipe --system")}); other system changes are edits in ${code("/run/recab/other")}. The booted root is never written to. Settings in ${code("/etc")} do not take this path: they are changed in place and apply to both roots.`,
 						rich`Run ${code("recab boot-other")} and reboot. The other root starts once.`,
 						"If it finishes starting, it becomes the boot default and the roles are swapped: the root you came from is now the unlocked one.",
 						"If it does not finish starting, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts. A root that finishes starting with some services failed still becomes the default; to go back, run recab boot-other and restart.",
@@ -46,6 +47,27 @@ export default {
 				{
 					type: "text",
 					content: rich`To start over from the running system, run ${code("recab copy")}. It overwrites the other root with a copy of the booted root, so changes start from the current working system. Anything written into the other root before is gone.`,
+				},
+			],
+		},
+		{
+			title: "Settings",
+			content: [
+				{
+					type: "text",
+					content: rich`Settings are changed in ${code("/etc")} as on any Linux system (passwords, accounts, the network, the time zone, the host name, printers). Each boot lays them over the settings the booted root ships. ${code("recab status")} says how they are this boot, and ${code("recab compare")} lists the settings that hide what the root ships.`,
+				},
+				{
+					type: "text",
+					content: rich`${code("/etc/fstab")} names the root's own partition, so it stays the root's file. An edit made on the running system is set aside at the next boot. To add a mount, put the line into ${code("/run/recab/other/etc/fstab")} and start that root with ${code("recab boot-other")}.`,
+				},
+				{
+					type: "text",
+					content: rich`Each root has a second boot entry, "(root A, shipped settings)" or "(root B, shipped settings)". It starts the root with the settings it ships plus today's accounts and passwords: the way back when a setting stops both roots from working. In that boot, repair or remove the file under ${code("/var/lib/recab/etc/upper")}, or run ${code("recab settings reset PATH")}, and restart. Anyone at the boot menu can pick that entry; only disk encryption protects a computer from someone at the keyboard.`,
+				},
+				{
+					type: "text",
+					content: rich`Before an update, ${code("recab update")} saves the settings. Going back to the previous root keeps the current settings; ${code("recab settings restore before-SERIAL")} brings back the ones saved before that update, at the next boot. Changes made since the update, such as a new password, are then undone.`,
 				},
 			],
 		},

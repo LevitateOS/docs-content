@@ -1,6 +1,6 @@
 import { distroPage } from "../../types";
 import { rich, code } from "../../rich-text";
-import { bootArgs, commands, EXAMPLE_DISK, UEFI_VARS } from "../../install";
+import { bootArgs, commands, DEVICE_PLACEHOLDERS, EXAMPLE_DISK, UEFI_VARS } from "../../install";
 import { admin, network, PAGE_TITLES, RECIPE, services } from "../../pages";
 
 const disk = EXAMPLE_DISK.disk;
@@ -16,6 +16,30 @@ export default distroPage((d) => ({
 				{
 					type: "qa",
 					items: [
+						{
+							question: "recsetup refuses root B",
+							answer: [
+								{
+									type: "text",
+									content: rich`Root B must be the empty partition ${code("recpart")} made next to root A: on root A's disk, with the Linux type, and exactly root A's size. The refusal says what the partition you named is and holds, and names the partitions that would do. Use one of those. To erase the partition you named anyway, pass the flag the refusal prints, ${code("--slot-b-erase")} with that partition's exact PARTUUID: everything on it is lost.`,
+								},
+								{
+									type: "command",
+									language: "bash",
+									description: "List the partitions with their sizes, labels and filesystems",
+									command: "lsblk -o NAME,SIZE,LABEL,FSTYPE",
+								},
+							],
+						},
+						{
+							question: "recsetup refuses a request after an interrupted one",
+							answer: [
+								{
+									type: "text",
+									content: rich`recsetup keeps what an unfinished request did under ${code(`${target}/var/lib/recsetup`)}. The same request again resumes it. A changed request replaces it (it says so), unless the earlier one left something the new one does not undo, such as autologin, a root password or a user: then it lists each with the command that undoes it, and ${code("--keep-earlier")} keeps them instead. ${code("--restart")} runs every step of the new request again. A boot request over an unfinished configuration is refused: finish the configuration first, or pass ${code("--boot-unfinished")} and configure the booted system afterwards. Once the boot step has copied root A to root B, only the same request is taken.`,
+								},
+							],
+						},
 						{
 							question: "recpart refuses the disk",
 							answer: [
@@ -64,6 +88,10 @@ export default distroPage((d) => ({
 								{
 									type: "text",
 									content: rich`You should see ${code(`${d.osId}-a.conf`)} and ${code(`${d.osId}-b.conf`)}, and ${code("vmlinuz")} and ${code("initramfs.img")} for root A. Each entry's ${code("options")} line names its root by ${code("root=PARTUUID=")}; compare it with ${code(`blkid -s PARTUUID ${EXAMPLE_DISK.slot_a}`)}.`,
+								},
+								{
+									type: "text",
+									content: rich`Put root A's partition (the one mounted at ${code(target)}) in place of ${code(DEVICE_PLACEHOLDERS.slotA)}, and root B's in place of ${code(DEVICE_PLACEHOLDERS.slotB)}: the partition next to root A on the same disk, of the same size. ${code("lsblk -o NAME,SIZE,LABEL,FSTYPE")} shows them.`,
 								},
 								{
 									type: "command",

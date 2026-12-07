@@ -86,7 +86,8 @@ export default {
 						{ command: commands.password(t), description: "Set the installed root password" },
 						{
 							command: commands.boot(t, bootArgs(disk) as string),
-							description: "Install systemd-boot and the A/B boot entries",
+							description:
+								"Install systemd-boot and the A/B boot entries: put in the root A and root B partitions recpart apply reported (or run boot-setup, which fills them in)",
 						},
 						...commands.unmount(disk).map((command) => ({
 							command,
@@ -110,7 +111,7 @@ export default {
 						rich`${bold("recpart")} only prepares the disk. It plans, shows every command, refuses unsafe layouts, and applies the plan only with ${code("--confirm DESTROY")}.`,
 						rich`${bold("recstrap")} only extracts files. It does not partition, format, mount, configure, or install bootloaders.`,
 						rich`${bold("recfstab")} only generates fstab. It outputs to stdout; you redirect to a file.`,
-						rich`${bold("recsetup")} only configures and boots the extracted system. It plans first and prints the exact commands it runs.`,
+						rich`${bold("recsetup")} only configures and boots the extracted system. It plans first and prints the exact commands it runs. It refuses a root B that is not the empty partition recpart made next to root A.`,
 						rich`${bold("recchroot")} only enters chroot. It sets up mounts, runs your command, and cleans up.`,
 					],
 				},
