@@ -40,7 +40,7 @@ export default {
 						"Write the change into the other root. Recipe writes system software there; the booted root is never written to.",
 						rich`Run ${code("recab boot-other")} and reboot. The other root starts once.`,
 						"If it finishes starting, it becomes the boot default and the roles are swapped: the root you came from is now the unlocked one.",
-						"If it does not finish starting, the next boot starts the previous root again.",
+						"If it does not finish starting, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts. A root that finishes starting with some services failed still becomes the default; to go back, run recab boot-other and restart.",
 					],
 				},
 				{
@@ -54,7 +54,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`Updates use the same path. They are written and have not been built or run yet. A release is signed and named ${code("1.0")}, ${code("1.1")} and so on. ${code("recab update")} downloads it, makes the other root a copy of the booted one, lets Recipe apply the release there and starts that root once. A daily check only shows a notice that a release exists; nothing is downloaded or installed until you ask. Mutable installations are updated by the Updater app instead, since they have no other root. Software you installed yourself keeps updating from the Recipe catalog.`,
+					content: rich`Updates use the same path. A release is signed and named ${code("1.0")}, ${code("1.1")} and so on. ${code("recab update")} downloads it, makes the other root a copy of the booted one, lets Recipe apply the release there and starts that root once. A daily check only shows a notice that a release exists; nothing is downloaded or installed until you ask. Mutable installations are updated by the Updater app instead, since they have no other root. Software you installed yourself keeps updating from the Recipe catalog. Whether each path has been tested, and the steps, are in ${link("Updating your system", "/docs/updating")}.`,
 				},
 			],
 		},
@@ -64,7 +64,7 @@ export default {
 				{
 					type: "text",
 					content:
-						"The boot default is the root that last finished starting. Starting the other root is a one-time pick, either from the boot menu or with recab boot-other. A root that does not finish starting leaves the default untouched, so the machine starts the previous root again.",
+						"The boot default is the root that last finished starting. Starting the other root is a one-time pick, either from the boot menu or with recab boot-other. A root that does not finish starting leaves the default untouched. After a crash, or when startup does not finish within 30 minutes, the computer restarts into the default by itself; at an error screen or a freeze, restart it. A root that finishes starting with some services failed counts as started and becomes the default.",
 				},
 			],
 		},

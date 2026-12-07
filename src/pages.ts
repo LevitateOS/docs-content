@@ -13,8 +13,21 @@ export const PAGE_TITLES = {
 	"getting-started": "Getting Started",
 	installation: "Installation",
 	"post-installation": "Post-Installation",
+	updating: "Updating your system",
 	troubleshooting: "Troubleshooting",
 } as const;
+
+/**
+ * Whether updating each OS has been proved, by os-release ID. The same facts as the release
+ * notes' `update-manual-once` and `update-untested` limits (docs/website/src/releases/limits.json):
+ * change both together, once a recorded `update` scenario run proves the path.
+ */
+export const UPDATE_STATUS: Record<string, string> = {
+	levitateos:
+		"Updating LevitateOS from 1.0 was run once by hand, against a test 1.1. It is not part of the automated tests yet.",
+	acornos:
+		"Updating AcornOS has never been run. Until it has, you may need to reinstall to move to a newer release.",
+};
 
 type PageSlug = keyof typeof PAGE_TITLES | GuideSlug;
 

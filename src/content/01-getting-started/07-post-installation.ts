@@ -101,7 +101,7 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and changes are made there. Boot the other root and the roles swap. If a root does not finish starting, the machine starts the previous root again. Mutable installations have no recab and no A/B.`,
+					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and changes are made there. Boot the other root and the roles swap. If a root does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Mutable installations have no recab and no A/B.`,
 				},
 				{
 					type: "command",

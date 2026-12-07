@@ -1,0 +1,114 @@
+import { distroPage } from "../../types";
+import { rich, code, link } from "../../rich-text";
+import { admin, PAGE_TITLES, pageLink, UPDATE_STATUS } from "../../pages";
+
+export default distroPage((d) => {
+	const root = admin(d);
+	return {
+		title: PAGE_TITLES.updating,
+		intro: `How a ${d.osName} system learns about a new release, how to install it on an A/B or a mutable installation, and how to go back.`,
+		sections: [
+			{
+				title: "Status",
+				content: [
+					{
+						type: "note",
+						variant: "warning",
+						content: UPDATE_STATUS[d.osId],
+					},
+					{
+						type: "text",
+						content: rich`The next releases, LevitateOS 1.1 and AcornOS 1.1, are coming. This page says how to move to them. What the automated tests have proved for each release is in its release notes, under "What was tested"; the ${link("download page", "/download/")} links to them.`,
+					},
+				],
+			},
+			{
+				title: "How You Learn About a Release",
+				content: [
+					{
+						type: "text",
+						content: rich`Once a day the system asks GitHub whether a newer release exists, and the desktop shows a notice when one does. The check never downloads or installs anything. It sends no usage data; the ${link("privacy page", "/privacy/#connections")} says what it sends and ${link("how to turn it off", "/privacy/#release-check-off")}.`,
+					},
+					{
+						type: "command",
+						language: "bash",
+						description: "Ask now whether a newer release exists",
+						command: "recupdate check",
+					},
+				],
+			},
+			{
+				title: "A/B Installations",
+				content: [
+					{
+						type: "text",
+						content: rich`${code("recab update")} downloads the release and checks its signature, makes the other root a copy of the booted root, applies the release there and starts that root once at the next boot. The root you are running is not changed.`,
+					},
+					{
+						type: "command",
+						language: "bash",
+						description: "Update the other root and start it",
+						command: [`${root} recab update`, `${root} reboot`],
+					},
+					{
+						type: "text",
+						content: rich`The updated root becomes the boot default once it finishes starting: the init system reached its normal running state, even if some services failed. If it does not get there, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts.`,
+					},
+					{
+						type: "text",
+						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, the other root is still the previous system. Pick it once with ${code("recab boot-other")} and restart; when it finishes starting it becomes the default again.`,
+					},
+					{
+						type: "command",
+						language: "bash",
+						description: "Go back to the previous root",
+						command: [`${root} recab status`, `${root} recab boot-other`, `${root} reboot`],
+					},
+					{
+						type: "text",
+						content: rich`A release update writes the system's own files in ${code("/etc")} again. A change you made to one of them (for example a service the system enables) may come back; check it after updating. Files the system did not ship, such as your users and saved Wi-Fi networks, are kept.`,
+					},
+				],
+			},
+			{
+				title: "Mutable Installations",
+				content: [
+					{
+						type: "text",
+						content: rich`A mutable installation has one root, and the update changes it in place. Run ${code("recupdate apply")} as root, or use the Updater app on the desktop. The Updater has not been tested yet.`,
+					},
+					{
+						type: "command",
+						language: "bash",
+						description: "Install the newest release",
+						command: [`${root} recupdate apply`, `${root} reboot`],
+					},
+					{
+						type: "text",
+						content: rich`If the update is interrupted (power loss, a closed terminal), run ${code("recupdate apply")} again: it finishes the update it started. ${code("recupdate check")} says when an update was interrupted.`,
+					},
+					{
+						type: "text",
+						content:
+							"There is no full rollback on a mutable installation. The previous kernel stays in the boot menu with its modules: if the new kernel does not start, pick it there. The rest of the system stays at the new release. Back up what matters, or use an A/B installation.",
+					},
+				],
+			},
+			{
+				title: "Software You Installed",
+				content: [
+					{
+						type: "text",
+						content: rich`A release update changes the system. Software you installed with Recipe is updated separately, from the Recipe catalog. On an A/B installation, root's ${code("recipe update")} writes the new version into the other root: it takes effect after ${code("recab boot-other")} and a restart. On a mutable installation it changes the system in place. See ${pageLink("post-installation", "Software with Recipe")}.`,
+					},
+					{
+						type: "command",
+						language: "bash",
+						description: "Update an installed recipe to the catalog's version",
+						command: `${root} recipe update NAME`,
+					},
+				],
+			},
+		],
+	};
+});
