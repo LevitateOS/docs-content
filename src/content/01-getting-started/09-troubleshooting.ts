@@ -132,6 +132,23 @@ export default distroPage((d) => ({
 							],
 						},
 						{
+							question: "Secure Boot",
+							answer: [
+								{
+									type: "text",
+									content: rich`Current releases boot unsigned files, so Secure Boot must stay off: with it on, the firmware refuses the loader. If the machine reports a security violation at boot, turn Secure Boot off in the firmware settings and start again.`,
+								},
+								{
+									type: "text",
+									content: rich`On a signed release the first boot with Secure Boot on opens MokManager instead of starting the system: shim, which the firmware trusts, does not know ${d.osName}'s key yet. Enroll it once per machine: choose ${code("Enroll key from disk")}, select ${code(`enroll-${d.osId}-key.cer`)} on the installation medium's EFI partition, confirm, and reboot. The key stays in the firmware, so later boots start straight into ${d.osName}.`,
+								},
+								{
+									type: "text",
+									content: rich`After enrolling, ${code("recboot status")} reports ${code("Secure Boot: on")}, that the key is enrolled, and the kernel's lockdown level. Under Secure Boot, unsigned kernel modules do not load, writes to ${code("/dev/mem")} and unsigned kexec are refused, and hibernation is off; these are the price of the locked-down boot, not a defect.`,
+								},
+							],
+						},
+						{
 							question: "The other root did not start",
 							answer: [
 								{
