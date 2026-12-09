@@ -61,7 +61,11 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`If a setting stops both roots from working, each root has a second boot entry, "${d.osName} (root A, shipped settings)" (and the same for root B). It starts with the settings the root ships plus today's accounts and passwords. Repair or remove the file under ${code("/var/lib/recab/etc/upper")}, or run ${code("recab settings reset PATH")} (a path below ${code("/etc")}), and restart. That entry is open to anyone at the boot menu; only disk encryption protects a computer from someone at the keyboard.`,
+					content: rich`If a setting stops both roots from working, each root has two more boot entries: "${d.osName} (root A, shipped settings)" (and the same for root B), and "${d.osName} (root A, safe graphics)" for a display that stays black otherwise (${code("nomodeset")}). The shipped-settings entry starts with the settings the root ships plus today's accounts and passwords. Repair or remove the file under ${code("/var/lib/recab/etc/upper")}, or run ${code("recab settings reset PATH")} (a path below ${code("/etc")}), and restart. Those entries are open to anyone at the boot menu; only disk encryption protects a computer from someone at the keyboard.`,
+				},
+				{
+					type: "text",
+					content: rich`If the settings cannot be mounted at boot, the boot continues locked: ${code("/etc")} is the root's own and read-only, so user accounts created and passwords changed since installation are missing at that boot. The stored settings are kept. Restart; if it stays locked, start the root's shipped-settings entry and repair ${code("/var/lib/recab/etc/upper")}.`,
 				},
 				{
 					type: "command",
