@@ -77,7 +77,7 @@ export default distroPage((d) => ({
 					description: "Restore the newest snapshot into Restored and check it",
 					command: [
 						'restic -r /run/media/$USER/BACKUP/home-backup restore latest --target "$HOME/Restored"',
-						'restic -r /run/media/$USER/BACKUP/home-backup check',
+						"restic -r /run/media/$USER/BACKUP/home-backup check",
 					],
 				},
 				{
@@ -121,7 +121,7 @@ export default distroPage((d) => ({
 					description: "Copy the home folder to a USB disk with rclone",
 					command: [
 						"recipe install rclone",
-						'rclone sync ~ /run/media/$USER/BACKUP/home-$USER --backup-dir /run/media/$USER/BACKUP/old-$(date +%F) --exclude \'.cache/**\'',
+						"rclone sync ~ /run/media/$USER/BACKUP/home-$USER --backup-dir /run/media/$USER/BACKUP/old-$(date +%F) --exclude '.cache/**'",
 					],
 				},
 			],
