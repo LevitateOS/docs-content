@@ -13,7 +13,7 @@ export default {
 				{
 					type: "note",
 					variant: "warning",
-					content: rich`Installation finishes with root B as a copy of root A. After personalization, ${code("recab init")} copies root A to root B, writes both boot entries and makes A the boot default. Completion requires verification of both roots.`,
+					content: rich`Installation finishes with root B as a copy of root A. After personalization, ${code("recab init")} copies root A to root B, writes its boot entries and makes A the boot default. Completion requires verification of both roots.`,
 				},
 			],
 		},

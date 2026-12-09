@@ -82,7 +82,7 @@ export default distroPage((d) => ({
 				{
 					type: "command",
 					language: "bash",
-					description: "Make root B a copy of root A and write both boot entries",
+					description: "Make root B a copy of root A and write its boot entries",
 					command: commands.boot(target, args(EXAMPLE_DISK)),
 				},
 				{
@@ -91,7 +91,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`${code("recsetup")} calls ${code("recab init")}, which copies the target's systemd-boot EFI binary and writes the boot layout. It copies root A to root B, writes both boot entries and makes A the boot default. Retry the same command after an interruption: recsetup resumes it, also after the copy started. Finish all service/network choices before this step. Add ${code('--options "console=ttyS0,115200n8"')} for a serial console.`,
+					content: rich`${code("recsetup")} calls ${code("recab init")}, which copies the target's systemd-boot EFI binary and writes the boot layout. It copies root A to root B, writes its boot entries and makes A the boot default. Retry the same command after an interruption: recsetup resumes it, also after the copy started. Finish all service/network choices before this step. Add ${code('--options "console=ttyS0,115200n8"')} for a serial console.`,
 				},
 				{
 					type: "text",
