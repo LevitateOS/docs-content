@@ -39,6 +39,8 @@ export interface DiskResult {
 	slot_b: string | null;
 	/** The device mounted at `target` (mutable: the root device for the boot entry). */
 	root_device: string | null;
+	/** The disk key recpart made, for `recab init --disk-key` (A/B encrypted only). */
+	key_file: string | null;
 }
 
 /** What each recorded step leaves for the steps after it. */
@@ -194,6 +196,7 @@ export const EXAMPLE_DISK: DiskResult = {
 	slot_a: DEVICE_PLACEHOLDERS.slotA,
 	slot_b: DEVICE_PLACEHOLDERS.slotB,
 	root_device: DEVICE_PLACEHOLDERS.root,
+	key_file: null,
 };
 
 /** Example values for the configuration step: the user picks their own. */
@@ -214,7 +217,7 @@ export function bootArgs(disk: DiskResult): string | { missing: string } {
 	if (disk.mode === "ab") {
 		if (!disk.slot_a || !disk.slot_b)
 			return { missing: "the disk step recorded no A/B slot devices" };
-		return `--boot ab --slot-a ${shellQuote(disk.slot_a)} --slot-b ${shellQuote(disk.slot_b)}`;
+		return `--boot ab --slot-a ${shellQuote(disk.slot_a)} --slot-b ${shellQuote(disk.slot_b)}${disk.key_file ? ` --disk-key ${shellQuote(disk.key_file)}` : ""}`;
 	}
 	if (!disk.root_device) return { missing: "the disk step recorded no root device" };
 	return `--boot mutable --root-device ${shellQuote(disk.root_device)}`;
