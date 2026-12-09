@@ -13,6 +13,7 @@ export const PAGE_TITLES = {
 	"getting-started": "Getting Started",
 	installation: "Installation",
 	"post-installation": "Post-Installation",
+	backup: "Back Up Your Files",
 	updating: "Updating your system",
 	troubleshooting: "Troubleshooting",
 } as const;

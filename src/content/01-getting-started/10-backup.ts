@@ -1,0 +1,143 @@
+import { distroPage } from "../../types";
+import { rich, code, link } from "../../rich-text";
+import { admin, PAGE_TITLES, pageLink } from "../../pages";
+
+export default distroPage((d) => ({
+	title: PAGE_TITLES.backup,
+	intro: rich`Your files live in your home folder. System updates keep them, but a failed disk, a reinstall, or a deleted file does not: keep encrypted copies on another disk with ${code("restic")}, the backup program the system ships.`,
+	sections: [
+		{
+			title: "What Is Saved",
+			content: [
+				{
+					type: "text",
+					content: rich`A backup holds your home folder: documents, pictures, browser bookmarks, mail and settings. It does not hold other people's homes, and it does not hold the computer's own settings (networks, printers, accounts): note those separately if you changed them. A backup on the same disk as your files protects against deleted or changed files, not against a failed disk or a reinstall: keep at least one copy on another disk.`,
+				},
+			],
+		},
+		{
+			title: "Install the Backup Program",
+			content: [
+				{
+					type: "command",
+					language: "bash",
+					description: "Install restic into the system",
+					command: `${admin(d)} recipe --system install backup`,
+				},
+				{
+					type: "text",
+					content: rich`On an A/B installation this writes into the other root, like all system software: run ${code("recab boot-other")} and restart, and ${code("restic")} is there. On a mutable installation it is there at once. This works on 1.0 too: the recipe comes from the catalog, with no release update. See ${pageLink("post-installation", "Software with Recipe")}.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Check the installed program",
+					command: "restic version",
+				},
+			],
+		},
+		{
+			title: "Back Up to a USB Disk",
+			content: [
+				{
+					type: "command",
+					language: "bash",
+					description: "Create the backup place on the plugged-in disk and back up once",
+					command: [
+						"restic -r /run/media/$USER/BACKUP/home-backup init",
+						'restic -r /run/media/$USER/BACKUP/home-backup backup --exclude-caches --one-file-system --exclude "$HOME/.cache" "$HOME"',
+					],
+				},
+				{
+					type: "note",
+					variant: "warning",
+					content: rich`The password you type at ${code("init")} is the key to every snapshot. Write it down or store it in a password manager. Without it nobody can read the backup back, and it is not stored anywhere else.`,
+				},
+				{
+					type: "text",
+					content: rich`The first backup copies everything and takes a while. Later backups copy only what changed. Unplug the disk afterwards and keep it elsewhere.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Back up again and list the snapshots",
+					command: [
+						'restic -r /run/media/$USER/BACKUP/home-backup backup --exclude-caches --one-file-system --exclude "$HOME/.cache" "$HOME"',
+						"restic -r /run/media/$USER/BACKUP/home-backup snapshots",
+					],
+				},
+			],
+		},
+		{
+			title: "Read Files Back",
+			content: [
+				{
+					type: "command",
+					language: "bash",
+					description: "Restore the newest snapshot into Restored and check it",
+					command: [
+						'restic -r /run/media/$USER/BACKUP/home-backup restore latest --target "$HOME/Restored"',
+						'restic -r /run/media/$USER/BACKUP/home-backup check',
+					],
+				},
+				{
+					type: "text",
+					content: rich`The files land under ${code("~/Restored")} with their folders, for example ${code("~/Restored/home/alice/Documents")}. Copy back what you need; a single file restored this way is safe inside a running desktop session. If you replaced settings (${code("~/.config")}), log out and back in once so the desktop reads them. Now and then drop old snapshots: ${code("restic -r /run/media/$USER/BACKUP/home-backup forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune")}.`,
+				},
+			],
+		},
+		{
+			title: "After a Reinstall",
+			content: [
+				{
+					type: "text",
+					content: rich`Install the system, create your user, install the backup program as above, and plug the disk in. List the snapshots to confirm the disk is readable, restore the newest one into ${code("~/Restored")}, and copy your files back. If the user name changed, the files are still under the old name inside ${code("~/Restored/home")}; copy them across.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Read an old disk back after a reinstall",
+					command: [
+						"restic -r /run/media/$USER/BACKUP/home-backup snapshots",
+						'restic -r /run/media/$USER/BACKUP/home-backup restore latest --target "$HOME/Restored"',
+					],
+				},
+				{
+					type: "text",
+					content: rich`Without any installed system at all, the same commands work from any Linux system with ${code("restic")}: point ${code("-r")} at the disk's backup folder.`,
+				},
+			],
+		},
+		{
+			title: "On 1.0 Without the Backup Recipe",
+			content: [
+				{
+					type: "text",
+					content: rich`If the catalog on your system does not offer ${code("backup")} yet, ${code("rclone")} copies files instead. It keeps changed and deleted files aside, but it is not versioned and not encrypted; move to ${code("restic")} above when you can.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Copy the home folder to a USB disk with rclone",
+					command: [
+						"recipe install rclone",
+						'rclone sync ~ /run/media/$USER/BACKUP/home-$USER --backup-dir /run/media/$USER/BACKUP/old-$(date +%F) --exclude \'.cache/**\'',
+					],
+				},
+			],
+		},
+		{
+			title: "Limits",
+			content: [
+				{
+					type: "list",
+					items: [
+						rich`Close the browser and the mail program before a backup when it matters. A database written during the run (open tabs, wallets) can be stored half-written; most programs repair or rebuild on start, but not all.`,
+						rich`The backup holds files, not running programs: reinstall an app with Recipe, then bring its settings back from the backup.`,
+						rich`Keep the password: there is no reset and no second key. The ${link("restic documentation", "https://restic.readthedocs.io/")} covers servers, cloud storage and passwords in files.`,
+					],
+				},
+			],
+		},
+	],
+}));
