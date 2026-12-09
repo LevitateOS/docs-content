@@ -40,6 +40,11 @@ export default distroPage((d) => ({
 			title: "Settings",
 			content: [
 				{
+					type: "note",
+					variant: "warning",
+					content: rich`On 1.0: an A/B install's ${code("/etc")} is read-only, so settings cannot be saved from the running system and the shared settings described below do not apply. To change one, run ${code("recab copy")} (the other root becomes a copy of the running system), edit the file under ${code("/run/recab/other/etc")}, run ${code("recab boot-other")}, and restart. Once that root finishes starting it is the default.`,
+				},
+				{
 					type: "text",
 					content: rich`On an A/B installation, ${code("/etc")} is this computer's settings: one set, shared by root A and root B, stored in ${code("/var/lib/recab/etc/upper")} and kept across every copy and update. Change settings as on any Linux system, for example with ${code("passwd")}, ${code(d.profile.init === "systemd" ? "useradd" : "adduser")}, ${code("nmcli")}, ${d.profile.init === "systemd" ? code("timedatectl") : ""}${d.profile.init === "systemd" ? ", " : ""}${code("hostname")} or CUPS. They apply at once. Software and the rest of the system still change in the other root: ${code("recipe --system")}, or edits in ${code("/run/recab/other")} followed by ${code("recab boot-other")} and a reboot. Mutable installations have one root, changed in place: recab is installed, but its A/B commands and services do not run.`,
 				},

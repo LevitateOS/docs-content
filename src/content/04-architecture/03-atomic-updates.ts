@@ -10,6 +10,11 @@ export default {
 			title: "Two Roots",
 			content: [
 				{
+					type: "note",
+					variant: "warning",
+					content: rich`On 1.0: an A/B install's ${code("/etc")} is read-only, so settings cannot be saved from the running system and the shared settings described on this page do not apply. To change one, run ${code("recab copy")} (the other root becomes a copy of the running system), edit the file under ${code("/run/recab/other/etc")}, run ${code("recab boot-other")}, and restart. Once that root finishes starting it is the default.`,
+				},
+				{
 					type: "text",
 					content: rich`Installation sets up root A and makes root B a copy of it. Both are bootable at first use, and A is the boot default.`,
 				},

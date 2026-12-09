@@ -45,6 +45,11 @@ export default distroPage((d) => {
 				title: "A/B Installations",
 				content: [
 					{
+						type: "note",
+						variant: "warning",
+						content: rich`On 1.0: an A/B install's ${code("/etc")} is read-only, so the shared settings and the saved-settings restore described on this page do not apply. To change a setting, run ${code("recab copy")} (the other root becomes a copy of the running system), edit the file under ${code("/run/recab/other/etc")}, run ${code("recab boot-other")}, and restart. Once that root finishes starting it is the default.`,
+					},
+					{
 						type: "text",
 						content: rich`${code("recab update")} downloads the release and checks its signature, makes the other root a copy of the booted root, applies the release there and starts that root once at the next boot. The root you are running is not changed.`,
 					},
