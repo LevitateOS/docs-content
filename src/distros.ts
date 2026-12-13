@@ -91,7 +91,7 @@ export const DISTROS = [
 		},
 		osId: "acornos",
 		osName: "AcornOS",
-		osVersion: "1.0",
+		osVersion: "1.1",
 		privilegeTool: {
 			adminRule: "permit persist :wheel",
 			adminRuleFile: "/etc/doas.conf",
@@ -265,7 +265,7 @@ export const DISTROS = [
 		},
 		osId: "levitateos",
 		osName: "LevitateOS",
-		osVersion: "1.0",
+		osVersion: "1.1",
 		privilegeTool: {
 			adminRule: "%wheel ALL=(ALL:ALL) ALL",
 			adminRuleFile: "/etc/sudoers.d/10-wheel",
