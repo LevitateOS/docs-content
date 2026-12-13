@@ -378,7 +378,7 @@ fn build(src, out) {
 								{
 									type: "text",
 									content:
-										"A recipe that starts programs runs inside a Ginux domain with bounded memory, storage and time, network limited to declared NEEDS endpoints that callers may only narrow, and no view of the host's files beyond the inputs they are given. A recipe that starts no program runs on the host, confined by Recipe to its own folders and declared network hosts. The Recipe page explains both. On an A/B installation the booted root is locked, so Recipe writes system changes into the other, unlocked root. If the other root does not finish starting, the machine starts the previous root again.",
+										"A recipe that starts programs runs inside a Ginux domain with bounded memory, storage and time, network limited to the TCP ports declared in NEEDS (a granted port reaches any address on it) that callers may only narrow, and no view of the host's files beyond the inputs they are given. A recipe that starts no program runs on the host, confined by Recipe to its own folders and declared network hosts. The Recipe page explains both. On an A/B installation the booted root is locked, so Recipe writes system changes into the other, unlocked root. If the other root does not finish starting, the machine starts the previous root again.",
 								},
 								{
 									type: "list",
