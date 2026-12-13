@@ -224,7 +224,7 @@ export const DISTROS = [
 		isoLabel: "LEVITATEOS",
 		kernel: {
 			localversion: "-levitate",
-			version: "7.3.4",
+			version: "7.3.8",
 		},
 		loginPrompt: "levitateos login:",
 		look: {
