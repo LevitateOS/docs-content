@@ -44,7 +44,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`OpenSSH's server is in the base system. Enable ${code("sshd")} in the boot step's services page during installation (or later with ${code("systemctl enable --now sshd")}); it is not started until you enable it. Services are managed with ${code("systemctl")}, networks with ${code("nmcli")}, and the ${code("recweb")} web console — built for Recipe, ${code("recab")} and ${code("recupdate")} — administers the same state from a browser where it is installed.`,
+					content: rich`OpenSSH's server is in the base system. Enable ${code("sshd")} in the boot step's services page during installation (or later with ${code("systemctl enable --now sshd")}); it is not started until you enable it. Services are managed with ${code("systemctl")}, networks with ${code("nmcli")}, and the ${code("recweb")} web console — built for Recipe, ${code("recab")} and ${code("recupdate")} — in the base system and socket-activated on port 9090 — administers the same state from a browser. Open that port with the firewalld ${code("recweb")} service when you want it reachable.`,
 				},
 				{
 					type: "text",
