@@ -113,7 +113,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
   "hostname": "mypc",
   "root_password": true,
   "users": [{ "name": "yourname", "groups": ["audio"], "shell": "/bin/bash" }],
-  "boot": { "mode": "ab", "slot_a": "ROOT_A_PARTITION", "slot_b": "ROOT_B_PARTITION", "options": "console=ttyS0,115200n8" },
+  "boot": { "mode": "ab", "slot_a": "ROOT_A_PARTITION", "slot_b": "ROOT_B_PARTITION", "options": "console=ttyS0,115200n8 console=tty0" },
   "machine_id": true,
   "services": ["sshd"]
 }`,

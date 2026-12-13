@@ -91,7 +91,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`${code("recsetup")} calls ${code("recab init")}, which copies the target's systemd-boot EFI binary and writes the boot layout. It copies root A to root B, writes its boot entries and makes A the boot default. Retry the same command after an interruption: recsetup resumes it, also after the copy started. Finish all service/network choices before this step. Add ${code('--options "console=ttyS0,115200n8"')} for a serial console.`,
+					content: rich`${code("recsetup")} calls ${code("recab init")}, which copies the target's systemd-boot EFI binary and writes the boot layout. It copies root A to root B, writes its boot entries and makes A the boot default. Retry the same command after an interruption: recsetup resumes it, also after the copy started. Finish all service/network choices before this step. The serial console is optional: add ${code('--options "console=ttyS0,115200n8 console=tty0"')} to also send boot messages to it; the last console named, tty0 (the screen), is where boot messages show.`,
 				},
 				{
 					type: "text",
