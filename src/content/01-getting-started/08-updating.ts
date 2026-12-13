@@ -18,7 +18,7 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`The next releases, LevitateOS 1.1 and AcornOS 1.1, are coming. This page says how to move to them. What the automated tests have proved for each release is in its release notes, under "What was tested"; the ${link("download page", "/download/")} links to them.`,
+						content: rich`The next releases are coming. This page says how to move to them. What the automated tests have proved for each release is in its release notes, under "What was tested"; the ${link("download page", "/download/")} links to them.`,
 					},
 				],
 			},
@@ -27,7 +27,10 @@ export default distroPage((d) => {
 				content: [
 					{
 						type: "text",
-						content: rich`Once a day the system asks GitHub whether a newer release exists, and the desktop shows a notice when one does. The check never downloads or installs anything. It sends no usage data; the ${link("privacy page", "/privacy/#connections")} says what it sends and ${link("how to turn it off", "/privacy/#release-check-off")}.`,
+						content:
+							d.profile.desktop === "none"
+								? rich`Once a day the system asks GitHub whether a newer release exists, and a notice is left in the system log and the console banner when one does. The check never downloads or installs anything. It sends no usage data; the ${link("privacy page", "/privacy/#connections")} says what it sends and ${link("how to turn it off", "/privacy/#release-check-off")}.`
+								: rich`Once a day the system asks GitHub whether a newer release exists, and the desktop shows a notice when one does. The check never downloads or installs anything. It sends no usage data; the ${link("privacy page", "/privacy/#connections")} says what it sends and ${link("how to turn it off", "/privacy/#release-check-off")}.`,
 					},
 					{
 						type: "command",
@@ -37,7 +40,10 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")} (LevitateOS 1.1 and AcornOS 1.1, and later releases). The release check then makes no request. After its next run, if a report exists from an earlier check, the Updater and Recab apps say "Automatic checks are off", and on a fresh system with no report they say nothing has checked yet. ${code("recupdate check")} still asks whenever you run it. On LevitateOS 1.0 and AcornOS 1.0, whose ${code("recupdate")} does not read that file, the ${link("privacy page", "/privacy/#release-check-off")} gives the commands for each install. A release update can write the system's own files again, so check after updating.`,
+						content:
+							d.profile.desktop === "none"
+								? rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")}. The release check then makes no request. ${code("recupdate check")} still asks whenever you run it. A release update can write the system's own files again, so check after updating.`
+								: rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")} (LevitateOS 1.1 and AcornOS 1.1, and later releases). The release check then makes no request. After its next run, if a report exists from an earlier check, the Updater and Recab apps say "Automatic checks are off", and on a fresh system with no report they say nothing has checked yet. ${code("recupdate check")} still asks whenever you run it. On LevitateOS 1.0 and AcornOS 1.0, whose ${code("recupdate")} does not read that file, the ${link("privacy page", "/privacy/#release-check-off")} gives the commands for each install. A release update can write the system's own files again, so check after updating.`,
 					},
 				],
 			},
@@ -84,7 +90,10 @@ export default distroPage((d) => {
 				content: [
 					{
 						type: "text",
-						content: rich`A mutable installation has one root, and the update changes it in place. Run ${code("recupdate apply")} as root, or use the Updater app on the desktop. The Updater has not been tested yet.`,
+						content:
+							d.profile.desktop === "none"
+								? rich`A mutable installation has one root, and the update changes it in place. Run ${code("recupdate apply")} as root (or from the ${code("recweb")} console, where installed).`
+								: rich`A mutable installation has one root, and the update changes it in place. Run ${code("recupdate apply")} as root, or use the Updater app on the desktop. The Updater has not been tested yet.`,
 					},
 					{
 						type: "command",

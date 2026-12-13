@@ -28,6 +28,8 @@ export const UPDATE_STATUS: Record<string, string> = {
 		"Updating LevitateOS from 1.0 was run once by hand, against a test 1.1. It is not part of the automated tests yet.",
 	acornos:
 		"Updating AcornOS has never been run. Until it has, you may need to reinstall to move to a newer release.",
+	emberos:
+		"Updating EmberOS has never been run: 1.0 is its first release, so there is no earlier release to update from yet.",
 };
 
 type PageSlug = keyof typeof PAGE_TITLES | GuideSlug;
@@ -59,6 +61,7 @@ export const HARDWARE = {
 export const DESKTOP_NAME: Record<Profile["desktop"], string> = {
 	plasma: "KDE Plasma",
 	lxqt: "LXQt",
+	none: "No desktop (a headless server)",
 };
 
 /** What each desktop's session runs on. AcornOS's X server is XLibre, built from pinned
@@ -66,17 +69,21 @@ export const DESKTOP_NAME: Record<Profile["desktop"], string> = {
 export const DISPLAY_SERVER_NAME: Record<Profile["desktop"], string> = {
 	plasma: "Wayland",
 	lxqt: "X11 (XLibre)",
+	none: "none",
 };
 
-/** A desktop with what it runs on: "KDE Plasma on Wayland". */
+/** A desktop with what it runs on: "KDE Plasma on Wayland"; a headless variant has neither. */
 export function desktopOn(desktop: Profile["desktop"]): string {
-	return `${DESKTOP_NAME[desktop]} on ${DISPLAY_SERVER_NAME[desktop]}`;
+	return desktop === "none"
+		? DESKTOP_NAME[desktop]
+		: `${DESKTOP_NAME[desktop]} on ${DISPLAY_SERVER_NAME[desktop]}`;
 }
 
 /** The terminal each desktop opens, where the desktop ISO's install screen runs. */
 export const TERMINAL_NAME: Record<Profile["desktop"], string> = {
 	plasma: "Konsole",
 	lxqt: "QTerminal",
+	none: "no terminal (there is no desktop)",
 };
 
 export const INIT_NAME: Record<Profile["init"], string> = {

@@ -70,11 +70,17 @@ export default distroPage((d) => ({
 			],
 		},
 		{
-			title: "After Installation: The Desktop",
+			title:
+				d.profile.desktop === "none"
+					? "After Installation: A Text Login"
+					: "After Installation: The Desktop",
 			content: [
 				{
 					type: "text",
-					content: rich`${code(d.isoFile)} installs the same base system as every ISO, then its default software set: ${String(d.desktop.recipes.length)} group recipes, ${DESKTOP_NAME[d.profile.desktop]} and its apps among them, which ${code("recsetup")}'s software step installs through Recipe, each with a Recipe receipt, from the release's category parts that it downloads during the installation (the live session needs a network for that, or a folder holding the parts), so you can remove or replace any of them later like any other software. It needs ${HARDWARE.ram}. Build it from a checkout like the other ISOs (see ${pageLink("getting-started")} for <distro>); the first command downloads the packages the group recipes pin:`,
+					content:
+						d.profile.desktop === "none"
+							? rich`${code(d.isoFile)} installs the same base system as every ISO, then its default software set: ${String(d.desktop.recipes.length)} server group recipes (${d.desktop.recipes.join(", ")}), which ${code("recsetup")}'s software step installs through Recipe, each with a Recipe receipt, from the release's category parts that it downloads during the installation (the live session needs a network for that, or a folder holding the parts), so you can remove or replace any of them later like any other software. There is no desktop environment and no login screen: after the reboot a text login prompt answers on the consoles, and ${code("sshd")} starts if you enabled it in the boot step's services. Build it from a checkout like the other ISOs (see ${pageLink("getting-started")} for <distro>); the first command downloads the packages the group recipes pin:`
+							: rich`${code(d.isoFile)} installs the same base system as every ISO, then its default software set: ${String(d.desktop.recipes.length)} group recipes, ${DESKTOP_NAME[d.profile.desktop]} and its apps among them, which ${code("recsetup")}'s software step installs through Recipe, each with a Recipe receipt, from the release's category parts that it downloads during the installation (the live session needs a network for that, or a folder holding the parts), so you can remove or replace any of them later like any other software. It needs ${HARDWARE.ram}. Build it from a checkout like the other ISOs (see ${pageLink("getting-started")} for <distro>); the first command downloads the packages the group recipes pin:`,
 				},
 				{
 					type: "code",
@@ -84,7 +90,10 @@ cargo xtask build release <distro>`,
 				},
 				{
 					type: "text",
-					content: rich`It boots like the other ISOs: into the install screen on the first virtual console and the serial console, with no desktop, so every step of this guide is the same. ${code("recstrap")} extracts the base system; ${code("recsetup")} installs the default set into it first (its software step, before the accounts and the boot step), and after the reboot the display manager asks for the account you made with ${code("recsetup")}.`,
+					content:
+						d.profile.desktop === "none"
+							? rich`It boots like the other ISOs: into the install screen on the first virtual console and the serial console, with no desktop, so every step of this guide is the same. ${code("recstrap")} extracts the base system; ${code("recsetup")} installs the default set into it first (its software step, before the accounts and the boot step), and after the reboot a text login prompt asks for the account you made with ${code("recsetup")}.`
+							: rich`It boots like the other ISOs: into the install screen on the first virtual console and the serial console, with no desktop, so every step of this guide is the same. ${code("recstrap")} extracts the base system; ${code("recsetup")} installs the default set into it first (its software step, before the accounts and the boot step), and after the reboot the display manager asks for the account you made with ${code("recsetup")}.`,
 				},
 			],
 		},
@@ -94,7 +103,7 @@ cargo xtask build release <distro>`,
 				{
 					type: "text",
 					content:
-						"LevitateOS and AcornOS install the same way, with the same tools. They are meant to differ only in these:",
+						"LevitateOS, AcornOS and EmberOS install the same way, with the same tools. They are meant to differ only in these:",
 				},
 				{ type: "table", ...intendedDifferences() },
 			],

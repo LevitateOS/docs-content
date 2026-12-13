@@ -15,12 +15,17 @@ const VARIANT_TEXT = {
 		base: "Fedora 45 RPM packages, signed and locked",
 		userland: "GNU",
 	},
+	ember: {
+		goal: "Headless server: ssh in, run services, no desktop at all",
+		base: "Rocky Linux 10 RPM packages, signed and locked",
+		userland: "GNU",
+	},
 } as const;
 
 export default {
 	title: "Variants",
 	intro:
-		"LevitateOS and AcornOS are two independent operating systems built by one pipeline. They share the recipe engine, the build pipeline and the install tools, but differ in the packages their userland is built from, libc, init, administrator tool, desktop and kernel line.",
+		"LevitateOS, AcornOS and EmberOS are three independent operating systems built by one pipeline. They share the recipe engine, the build pipeline and the install tools, but differ in the packages their userland is built from, libc, init, administrator tool, desktop and kernel line. None of them is based on the distribution it takes packages from: Fedora, Alpine and Rocky Linux are parts suppliers only.",
 	sections: [
 		{
 			title: "Variant Matrix",
@@ -58,7 +63,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`${code("distro-builder")} builds both from their own contract, ${code("distro/variants/<distro>/distro.toml")} (with the kernel configuration ${code("kconfig")} and the release hooks beside it): what each variant declares for sources, products and the live system. The install screen is the same on both (distro/contract/src/install_ux.rs). Recipes own the package facts; the builder owns orchestration and output locations.`,
+					content: rich`${code("distro-builder")} builds each variant from its own contract, ${code("distro/variants/<distro>/distro.toml")} (with the kernel configuration ${code("kconfig")} and the release hooks beside it): what each variant declares for sources, products and the live system. The install screen is the same on all of them (distro/contract/src/install_ux.rs). Recipes own the package facts; the builder owns orchestration and output locations. EmberOS is the headless server variant: no desktop environment, no login screen and no graphical applications; its default software set is the server groups (network, firewall, manuals, filesystems), installed through Recipe like every other variant's default set.`,
 				},
 			],
 		},

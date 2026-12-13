@@ -38,7 +38,7 @@ export default {
 								},
 								{
 									type: "text",
-									content: rich`Its sibling ${bold("AcornOS")} is also an independent operating system, built by the same pipeline on musl, OpenRC and busybox, with its userland built from Alpine 3.24 APK packages. See ${link("Variants", "/docs/variants")}.`,
+									content: rich`Its sibling ${bold("AcornOS")} is also an independent operating system, built by the same pipeline on musl, OpenRC and busybox, with its userland built from Alpine 3.24 APK packages. The third sibling, ${bold("EmberOS")}, is the headless server edition: glibc and systemd like LevitateOS but no desktop at all, its userland built from Rocky Linux 10 RPM packages (a parts supplier, nothing more), with Recipe for software and SSH, recab or recupdate for updates. See ${link("Variants", "/docs/variants")}.`,
 								},
 							],
 						},

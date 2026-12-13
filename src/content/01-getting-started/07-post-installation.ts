@@ -7,11 +7,14 @@ export default distroPage((d) => ({
 	intro: rich`After rebooting, log in with your user account and start using your new ${d.osName} system. Administrative commands go through ${code(admin(d))}.`,
 	sections: [
 		{
-			title: "Desktop",
+			title: d.profile.desktop === "none" ? "Login and Remote Access" : "Desktop",
 			content: [
 				{
 					type: "text",
-					content: `The desktop edition uses ${DESKTOP_NAME[d.profile.desktop]}. Open the applications menu with the icon at the bottom left. The desktop is software installed through Recipe, like the apps: Recipe lists it, and you can remove it or install a different desktop there. Removing the last desktop is allowed and leaves a text login. Recipe is the window for finding and managing software; Recab shows the two roots: the booted one, locked, and the other, unlocked; Recdirstat shows where disk space goes. The screenshots on the website show development previews with sample data.`,
+					content:
+						d.profile.desktop === "none"
+							? rich`EmberOS is headless: there is no desktop environment and no login screen. Log in at a text prompt on the console (or over the serial console), or enable ${code("sshd")} in the boot step's services page during installation to reach the machine over SSH. All configuration is text and command line, and the ${code("recweb")} web console, where installed, administers the same Recipe and ${code("recab")}/${code("recupdate")} state from a browser. Software still comes through Recipe with a receipt, so any of it can be removed or replaced later.`
+							: `The desktop edition uses ${DESKTOP_NAME[d.profile.desktop]}. Open the applications menu with the icon at the bottom left. The desktop is software installed through Recipe, like the apps: Recipe lists it, and you can remove it or install a different desktop there. Removing the last desktop is allowed and leaves a text login. Recipe is the window for finding and managing software; Recab shows the two roots: the booted one, locked, and the other, unlocked; Recdirstat shows where disk space goes. The screenshots on the website show development previews with sample data.`,
 				},
 			],
 		},
@@ -166,7 +169,9 @@ export default distroPage((d) => ({
 				{
 					type: "text",
 					content:
-						"Open Recdirstat and choose Browse to see folders and a map of their sizes. Select a folder to inspect it before deciding what to keep. The two systems page compares the running system with the other root.",
+						d.profile.desktop === "none"
+							? rich`There is no graphical disk analyzer on a headless system. From the shell, ${code("du -xhd1 /")} shows where the space went, folder by folder; add a path to look inside one.`
+							: "Open Recdirstat and choose Browse to see folders and a map of their sizes. Select a folder to inspect it before deciding what to keep. The two systems page compares the running system with the other root.",
 				},
 			],
 		},
@@ -176,7 +181,13 @@ export default distroPage((d) => ({
 				{
 					type: "list",
 					items: [
-						rich`For ${DESKTOP_NAME[d.profile.desktop]}, install from the desktop ISO: ${pageLink("installation", "From the Desktop ISO")}`,
+						...(d.profile.desktop === "none"
+							? [
+									rich`Enable ${code("sshd")} (or use ${code("recweb")}) for remote administration, and put the machine on the network with ${code("nmcli")}`,
+								]
+							: [
+									rich`For ${DESKTOP_NAME[d.profile.desktop]}, install from the desktop ISO: ${pageLink("installation", "From the Desktop ISO")}`,
+								]),
 						"Set up development tools and editors",
 						rich`Review ${pageLink("troubleshooting")} if you encounter issues`,
 					],
