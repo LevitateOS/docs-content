@@ -14,7 +14,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`EmberOS boots to a text login on the consoles and the serial console, and is administered over SSH and the shell. It has no display manager, no login screen, no desktop session and no graphical applications: no ${code("reclogin")}, no ${code("recab-gui")}, no ${code("updater-gui")}. Its base is glibc and systemd with the long-term-support kernel line, locked package by package from Rocky Linux 10.2's BaseOS and AppStream vault repositories, each RPM checked against its repository checksum and signing key.`,
+					content: rich`EmberOS boots to a text login on the consoles and the serial console, and is administered over SSH and the shell. It has no display manager, no login screen, no desktop session and no graphical applications: no ${code("reclogin")}, no ${code("recab-gui")}, no ${code("updater-gui")}. Its base is glibc and systemd with the long-term-support kernel line, locked package by package from Rocky Linux 10.3's BaseOS and AppStream repositories (Rocky's vault once it has the release, until then Rocky's current path, with every pinned file kept in our own mirror), each RPM checked against its repository checksum and signing key.`,
 				},
 				{
 					type: "list",
