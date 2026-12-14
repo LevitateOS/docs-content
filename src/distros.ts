@@ -112,7 +112,7 @@ export const DISTROS = [
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
 			isoFile: "emberos-x86_64.iso",
-			recipes: ["network", "firewall", "manuals", "filesystems"],
+			recipes: ["network", "firewall", "manuals", "filesystems", "web-console"],
 		},
 		id: "ember",
 		installShell: "/bin/bash",

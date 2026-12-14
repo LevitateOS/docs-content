@@ -48,7 +48,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`The ${code("recweb")} web console ships in the base system: its socket is enabled and the service starts on first connection to port 9090. In a browser it covers Recipe, ${code("recab")}, ${code("recupdate")}, services, logs, disks, network, the firewall and a terminal. It is not reachable until the firewall allows it: the image carries a firewalld service definition ${code("recweb")} (port 9090/tcp) but the public zone does not open it; allow it with ${code("firewall-cmd")} only when you want the console reachable.`,
+					content: rich`The ${code("recweb")} web console is the Recipe group ${code("web-console")}, part of the default set, so it can be removed like any other group: its socket is enabled and the service starts on first connection to port 9090. In a browser it covers Recipe, ${code("recab")}, ${code("recupdate")}, services, logs, disks, network, the firewall and a terminal. The firewall group opens port 9090/tcp in the public zone on EmberOS (a port, so the console works whether or not the firewalld service definition ${code("recweb")} that the group installs is used); removing web-console leaves the port open with nothing listening.`,
 				},
 				{
 					type: "text",
