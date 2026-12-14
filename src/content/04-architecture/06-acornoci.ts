@@ -28,19 +28,20 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`The image holds ${code("/bin/sh")}, busybox, the CA certificate bundle, and Recipe with its catalog and the compiler image it builds software with.`,
+					content: rich`The image holds ${code("/bin/sh")}, busybox, the CA certificate bundle, and Recipe with its catalog. Recipe's 1.3 GB compiler image is not in it.`,
 				},
 				{
 					type: "list",
 					items: [
 						rich`Left out: the kernel, its modules, firmware and the bootloader files. The host's kernel does that work.`,
 						rich`Left out: the programs of a desktop, and everything that manages a second root.`,
+						rich`Left out: Recipe's compiler image. Recipe downloads it the first time a recipe needs it. We have not tested that download, or builds, inside a container.`,
 						rich`Left out: ${code("/etc/hosts")}. The container engine writes it when it starts a container.`,
 					],
 				},
 				{
 					type: "text",
-					content: rich`The image built on 13 December 2026 is 1.4 GB. Of that, 1.3 GB is the compiler image Recipe builds software with. The rest is the system itself.`,
+					content: rich`The image is about 140 MB. That is calculated from the image built on 13 December 2026 (1.4 GB), minus the 1.3 GB compiler image. We have not built an image without it yet.`,
 				},
 				{
 					type: "text",
