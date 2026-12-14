@@ -51,7 +51,11 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`To start over from the running system, run ${code("recab copy")}. It overwrites the other root with a copy of the booted root, so changes start from the current working system. Anything written into the other root before is gone.`,
+					content: rich`To start over from the running system, run ${code("recab copy")}. It overwrites the other root with a copy of the booted root, so changes start from the current working system. Anything written into the other root before is gone. Once a changed root has started and you overwrite the other root, the older copy it held is gone too.`,
+				},
+				{
+					type: "text",
+					content: rich`Recipe notices the overwrite. It keeps a record of the system changes it wrote into the other root, and before its next system-scope command it compares the record with both roots' receipts. A change the booted root now holds was booted into and is forgotten. A change neither root holds was wiped, and Recipe writes exactly that system part into the other root again, not the whole install and never the packages installed for one user. Until that has succeeded, Recipe does not report the part as done.`,
 				},
 			],
 		},

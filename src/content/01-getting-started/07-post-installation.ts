@@ -83,7 +83,7 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`On A/B installations, root's Recipe package commands write system software into the other root, which is unlocked. The catalog starts with ${code("ripgrep")}, which provides ${code("rg")}. The booted root stays unchanged; run ${code("recab boot-other")} and reboot to start the root that holds the change. Mutable installations have one root, and Recipe changes it directly. The ${link("Recipe page", "/recipe")} explains how recipes, sources, scopes and isolation work.`,
+					content: rich`On A/B installations, root's Recipe package commands write system software into the other root, which is unlocked. The catalog starts with ${code("ripgrep")}, which provides ${code("rg")}. The booted root stays unchanged; run ${code("recab boot-other")} and reboot to start the root that holds the change. Mutable installations have one root, and Recipe changes it directly. The ${link("Recipe page", "/recipe")} introduces Recipe; ${link("How Recipe keeps a build contained", "/docs/how-recipe-keeps-a-build-contained")} says how builds are contained.`,
 				},
 				{
 					type: "note",

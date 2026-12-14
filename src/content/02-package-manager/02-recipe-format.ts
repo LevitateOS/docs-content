@@ -129,6 +129,23 @@ const FILES = [
 			],
 		},
 		{
+			title: "Licences and C Libraries",
+			content: [
+				{
+					type: "text",
+					content: rich`${code("ABOUT.license")} is the licence of the program the recipe installs, not of the recipe file: an SPDX expression, or a text that starts with ${code("proprietary")} for software that is not free. The catalog requires every other recipe without pins to install its licence texts under ${code("share/licenses/NAME/")}. A proprietary recipe installs the vendor's program and is marked as such by front ends such as recweb. Steam is one: its recipe fetches the launcher from Valve's own server.`,
+				},
+				{
+					type: "text",
+					content: rich`${code("ABOUT.libc")} lists the C libraries the build works with, from ${code('"glibc"')} and ${code('"musl"')}; absent means any. Before ${code("install")} or ${code("update")} acquires anything, Recipe compares it with ${code("HOST_LIBC")} for the recipe and its runtime ${code("deps")}, not its ${code("build_deps")}. On a difference it states the facts and the flag that installs anyway, ${code("--any-libc")}, and exits nonzero; with ${code("--json")} it adds a record of kind ${code("libc_mismatch")}. Recipe learns the system's C library from its dynamic loaders; with both or neither present it is unknown and nothing is compared. ${code("ABOUT.libc_carried: true")} says the package brings its own C library and loader, and the facts then say where it was made and tried. A ${code("SOURCES")} entry with ${code("libc")} is fetched only on that C library.`,
+				},
+				{
+					type: "text",
+					content: rich`${code("ABOUT.systems")} lists os-release ${code("ID")}s, such as ${code('["levitateos", "acornos"]')}. The recipe runs only where the root's ${code("/etc/os-release")} has one of them, and ${code("--any-system")} goes ahead anyway (kind ${code("system_mismatch")}). For a system change, the system is the root written into. The Steam recipe says ${code('libc: ["glibc"]')} and ${code('systems: ["levitateos"]')}: Steam is a glibc program that needs 32-bit glibc libraries, and there is no musl build, so AcornOS's musl userland cannot run it.`,
+				},
+			],
+		},
+		{
 			title: "Constants",
 			content: [
 				{

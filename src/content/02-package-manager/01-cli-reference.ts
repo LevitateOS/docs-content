@@ -3,7 +3,7 @@ import { rich, code, link } from "../../rich-text";
 
 export default {
 	title: "CLI Reference",
-	intro: rich`The Recipe CLI uses one engine for OS-building recipes and user-managed software. It runs each recipe on the host when it starts no program and in an isolated Ginux domain otherwise (the Recipe page explains which), publishes their named outputs, and activates a declared package output unless ${code("--no-activate")} is selected. See ${link("Post-Installation", "/docs/post-installation")} for the ripgrep workflow and the ${link("Recipe README", "https://github.com/LevitateOS/recipe/blob/master/README.md")} for runtime setup on a development host.`,
+	intro: rich`The Recipe CLI uses one engine for OS-building recipes and user-managed software. It runs each recipe on the host when it starts no program and in an isolated Ginux domain otherwise (${link("How Recipe keeps a build contained", "/docs/how-recipe-keeps-a-build-contained")} explains which), publishes their named outputs, and activates a declared package output unless ${code("--no-activate")} is selected. See ${link("Post-Installation", "/docs/post-installation")} for the ripgrep workflow and the ${link("Recipe README", "https://github.com/LevitateOS/recipe/blob/master/README.md")} for runtime setup on a development host.`,
 	sections: [
 		{
 			title: "Commands",
@@ -45,6 +45,11 @@ export default {
 							"recipe updates",
 							"Tell which installed programs have a different version in their recipe; --upstream also asks whether upstream has a newer one. Only tells; changes nothing.",
 						],
+						[
+							"recipe source add|list|remove",
+							"Add, show or remove a source of recipes: a remote repository, or a local folder with --path.",
+						],
+						["recipe refresh [NAME]", "Fetch a remote source's index again over HTTPS."],
 						["recipe storage", "Report what each program holds on disk."],
 						["recipe history", "List installs, updates, removals and releases."],
 						[
@@ -96,6 +101,67 @@ export default {
 				{
 					type: "text",
 					content: rich`An image built by the current OS builder supplies ${code("/usr/libexec/recipe/ginux")} and ${code("/usr/share/recipe/runtime/compiler.oci.tar")} (an OCI image layout) with its digest reference in ${code("root-reference")}. ${code("RECIPE_GINUX")}, ${code("RECIPE_IMAGE")} and ${code("RECIPE_IMAGE_LAYOUT")} override those defaults; the old ${code("GINUX_BIN")}, ${code("GINUX_ROOT")} and ${code("GINUX_ROOTFS")} are refused. Running a recipe in a Ginux instance needs root or the ${code("recipe-ginux")} sudoers rule; receipt inspection and removal do not start one. ${code("recipe runtime remove")} deletes the cached build image; it is fetched again when a recipe needs it.`,
+				},
+			],
+		},
+		{
+			title: "Install Recipe on Another Linux",
+			content: [
+				{
+					type: "text",
+					content: rich`On any x86_64 Linux, the installer script reads ${code("/etc/os-release")}, picks an RPM, a ${code(".deb")}, an APK or a tarball, downloads it from the newest ${link("release", "https://github.com/LevitateOS/recipe/releases")}, checks its SHA-256 against ${code("SHA256SUMS")} and installs it with the system's own tool. It asks for root only for that step. Arch, Void, Gentoo, NixOS and image-based systems such as Silverblue, Bazzite, SteamOS and MicroOS get the tarball, which installs into ${code("/usr/local")}.`,
+				},
+				{
+					type: "code",
+					language: "bash",
+					content: "curl -fsSL https://levitateos.org/recipe/install.sh | sh",
+				},
+				{
+					type: "text",
+					content: rich`${code("--dry-run")} shows what the script would do without a network request. ${code("RECIPE_INSTALL_TYPE")} and ${code("RECIPE_VERSION")} override its choices. To read the script first, download it with ${code("curl -fsSLO")}, read it, then run it with ${code("sh")}.`,
+				},
+			],
+		},
+		{
+			title: "Scopes",
+			content: [
+				{
+					type: "text",
+					content: rich`An ordinary user's packages go in ${code("$XDG_DATA_HOME/recipe")}, normally ${code("~/.local/share/recipe")}, and need no administrator rights. Root's package root is ${code("/var/lib/recipe")}. ${code("--package-root PATH")} selects another store.`,
+				},
+				{
+					type: "text",
+					content: rich`${code("--system")} changes the system instead. On an A/B installation it writes into the other, unlocked root and never into the booted one; on a mutable installation, which has one root, it writes into the running root with a receipt. ${code("recab copy")} overwrites the other root, and with it the system changes Recipe wrote there. Recipe keeps a record of those changes. Before the next system-scope command it compares the record with both roots' receipts, writes exactly the wiped system parts into the other root again, and does not report a part as done until that has succeeded. It does not redo the whole install and never touches the packages in a user's own store.`,
+				},
+				{
+					type: "code",
+					language: "bash",
+					content: `# For me (default): installs into ~/.local/share/recipe, no root needed
+recipe install ripgrep
+
+# For everyone: writes into the unlocked other root on A/B systems
+sudo recipe --system install ripgrep`,
+				},
+			],
+		},
+		{
+			title: "Recipe Sources",
+			content: [
+				{
+					type: "text",
+					content: rich`A source adds recipes beyond the recipe folders. ${code("recipe source add ADDRESS")} adds a remote source: a repository on github.com or gitlab.com, or an address its files are fetched from, with ${code("{rev}")} and ${code("{path}")} in it. Recipe keeps only the source's published index, and ${code("recipe refresh [NAME]")} fetches it again over HTTPS. ${code("recipe source add --path FOLDER")} adds a local folder that is read as it is, so an edit is there at once. ${code("recipe source list")} shows them and ${code("recipe source remove NAME")} removes one.`,
+				},
+				{
+					type: "code",
+					language: "bash",
+					content: `recipe source add https://github.com/OWNER/recipes
+recipe source add --path ~/my-recipes
+recipe source list
+recipe install SOURCE:NAME`,
+				},
+				{
+					type: "text",
+					content: rich`${code("SOURCE:NAME")} names one source's recipe and ${code("local")} names the recipe folder. A bare name means the recipe folder first, then the one source that has it; when several do, Recipe asks for ${code("SOURCE:NAME")}. Naming a recipe of a remote source downloads it with every recipe it needs, each file at the index's commit and checked against the index's SHA-256 and size. A file that differs stops the install before anything runs. The receipt records the source, the commit and the recipe file's SHA-256, and ${code("install --sha256 HASH")} runs only a recipe file with that checksum.`,
 				},
 			],
 		},
@@ -153,6 +219,14 @@ export default {
 						[
 							"--define KEY=VALUE",
 							"A define the recipe declares in NEEDS.defines; not a host filesystem import.",
+						],
+						[
+							"--any-libc",
+							"For install and update: go ahead when the recipe's ABOUT.libc differs from this system's C library.",
+						],
+						[
+							"--any-system",
+							"For install and update: go ahead when the recipe's ABOUT.systems does not list this system's os-release ID.",
 						],
 						["--jobs N", "Requested jobs, 1–16, default 1."],
 						[

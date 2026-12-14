@@ -65,6 +65,10 @@ export default {
 					type: "text",
 					content: rich`The output is ${code(".artifacts/prepared/acorn/container/acornoci.oci.tar")}, an uncompressed OCI image layout with one layer, for linux/amd64, whose default command is ${code("/bin/sh")}. Beside it, ${code("acornoci.oci.tar.digest")} holds the manifest digest. The archive carries no image name or tag, so you give it one when you load it.`,
 				},
+				{
+					type: "text",
+					content: rich`The digest is the SHA-256 of the image's manifest. The manifest names the layer and the configuration by their own hashes, so this one value covers everything in the image. The files in the layer are in sorted order, with a fixed date and numeric owners, so the digest depends only on the contents. Keep the digest with the image when you pass it on, and compare it before you use a copy.`,
+				},
 			],
 		},
 		{
@@ -119,6 +123,26 @@ podman exec -u acorn acornoci recipe install bat`,
 				{
 					type: "text",
 					content: rich`Recipes that build from source, such as ${code("go")}, do not work in the container: Recipe refuses them.`,
+				},
+			],
+		},
+		{
+			title: "Coding agents",
+			content: [
+				{
+					type: "text",
+					content: rich`Claude Code, Codex and OpenCode install and start as the account ${code("acorn")} with rootless Podman. We checked this on 14 December 2026 with Claude Code 2.1.323, Codex 0.167.2 and OpenCode 1.19.5, and ran only ${code("--version")} for each; nobody has signed in and done work with one yet. Start a container as ${code("acorn")} with a volume on the home folder, install the agent you use, and run it:`,
+				},
+				{
+					type: "code",
+					language: "bash",
+					content: `podman run -it -u acorn -v acorn-home:/var/home/acorn ${TAG} sh -l
+recipe install codex
+codex`,
+				},
+				{
+					type: "text",
+					content: rich`The recipes are ${code("claude-code")}, ${code("codex")} and ${code("opencode")}, and the programs are ${code("claude")}, ${code("codex")} and ${code("opencode")}. The volume holds the home folder, so the installed agent is still there in the next container that mounts it: a second container with the same volume still had Codex.`,
 				},
 			],
 		},
