@@ -38,7 +38,7 @@ export default {
 								},
 								{
 									type: "text",
-									content: rich`${bold("AcornOS")} is also an independent operating system, built by the same pipeline on musl, OpenRC and busybox, with its userland built from Alpine Linux APK packages. It comes as a desktop (LXQt) and as a ${link("container", "/docs/acornos-container")} image. ${bold("EmberOS")} is the headless server system: glibc and systemd like LevitateOS but no desktop at all, its userland built from Rocky Linux 10 RPM packages (a parts supplier, nothing more), with Recipe for software and SSH, recab or recupdate for updates. See ${link("Variants", "/docs/variants")} and ${link("EmberOS", "/docs/emberos")}.`,
+									content: rich`The same pipeline builds three more independent operating systems. ${bold("EmberOS")} is the headless server system: glibc and systemd like LevitateOS but no desktop at all, its userland built from Rocky Linux 10 RPM packages (a parts supplier, nothing more), with Recipe for software and SSH, recab or recupdate for updates. ${bold("AcornOCI")} is the container system: musl, busybox and Recipe as an image for a container engine, built from Alpine Linux APK packages. ${bold("AcornOS")} is the small desktop system: musl, OpenRC, busybox and LXQt, its userland built from Alpine Linux APK packages too. See ${link("Variants", "/docs/variants")}, ${link("EmberOS", "/docs/emberos")} and ${link("AcornOCI", "/docs/acornoci")}.`,
 								},
 							],
 						},
@@ -79,15 +79,15 @@ export default {
 									type: "list",
 									items: [
 										"An embedded OS (too small, missing capabilities)",
-										rich`A container base image: LevitateOS has no container image. The ${link("AcornOS container", "/docs/acornos-container")} is the container form of AcornOS`,
 										rich`A server system: for a headless server, see ${link("EmberOS", "/docs/emberos")}`,
+										rich`A container image: for a container engine, see ${link("AcornOCI", "/docs/acornoci")}`,
 										"A resource-constrained system",
 									],
 								},
 								{
 									type: "text",
 									content:
-										"LevitateOS targets modern desktop and workstation hardware with full capabilities. For a container use the AcornOS container, and for a server use EmberOS.",
+										"LevitateOS targets modern desktop and workstation hardware with full capabilities. For a server use EmberOS, and for a container use AcornOCI.",
 								},
 							],
 						},

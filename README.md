@@ -2,7 +2,7 @@
 
 > **STOP. READ. THEN ACT.** Before writing code, read the existing content files. Before deleting anything, read it first.
 
-Structured documentation content for LevitateOS and AcornOS. Single source of truth, consumed by the website and by the install guide viewer (`install-docs` in `tools/tui`).
+Structured documentation content for LevitateOS, EmberOS, AcornOCI and AcornOS. Single source of truth, consumed by the website and by the install guide viewer (`install-docs` in `tools/tui`).
 
 ## Status
 

@@ -98,11 +98,11 @@ cargo xtask build release <distro>`,
 			],
 		},
 		{
-			title: "The three systems",
+			title: "What differs between the systems",
 			content: [
 				{
 					type: "text",
-					content: rich`The ISOs of LevitateOS, AcornOS and EmberOS install the same way, with the same tools. They are meant to differ only in these. The AcornOS container is not installed; see ${link("AcornOS container", "/docs/acornos-container")}.`,
+					content: rich`The ISOs of LevitateOS, EmberOS and AcornOS install the same way, with the same tools. They are meant to differ only in these. ${link("AcornOCI", "/docs/acornoci")} has no ISO and is not installed: it is an image for a container engine.`,
 				},
 				{ type: "table", ...intendedDifferences() },
 			],

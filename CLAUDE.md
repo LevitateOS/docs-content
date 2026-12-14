@@ -2,7 +2,7 @@
 
 ## What is docs-content?
 
-Single source of truth for the documentation of LevitateOS and AcornOS, consumed by the website and the install guide viewer in `tools/tui`.
+Single source of truth for the documentation of LevitateOS, EmberOS, AcornOCI and AcornOS, consumed by the website and the install guide viewer in `tools/tui`.
 
 ## What Belongs Here
 

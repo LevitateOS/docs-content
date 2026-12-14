@@ -3,7 +3,7 @@
  * other, the hardware they need, and the wording each distro fact turns into. A page says
  * a per-distro thing only through one of these, never by the distro's name.
  */
-import { DISTROS, type Profile } from "./distros";
+import { DISTROS, type Distro, type Profile } from "./distros";
 import { guideTitle, type GuideSlug } from "./install";
 import { link, type InlineLink } from "./rich-text";
 import type { DistroFacts } from "./types";
@@ -45,7 +45,7 @@ export function pageLink(slug: PageSlug, section?: string): InlineLink {
 
 /**
  * What every system's ISO needs; the default A/B layout fits the disk. One baseline for all
- * three systems (LevitateOS, AcornOS desktop, EmberOS): the kernel is x86_64_defconfig plus distro/variants/_shared/kconfig (NVMe, SATA/AHCI,
+ * three of them (LevitateOS, EmberOS, AcornOS; AcornOCI has no ISO): the kernel is x86_64_defconfig plus distro/variants/_shared/kconfig (NVMe, SATA/AHCI,
  * virtio, USB and MMC storage built in), and no build sets a target CPU above generic x86-64.
  */
 export const HARDWARE = {
@@ -155,16 +155,24 @@ export function network(d: DistroFacts) {
 	};
 }
 
-/** The differences between the three systems that are intended: privilege tool, desktop and kernel line. */
+/** The order the systems are named in everywhere; AcornOCI, built from acorn's source, comes before AcornOS. */
+const ORDER: readonly Distro["id"][] = ["levitate", "ember", "acorn"];
+
+/** The systems that install from an ISO, in that order. */
+export const ISO_SYSTEMS: readonly Distro[] = [...DISTROS].sort(
+	(a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id),
+);
+
+/** The differences between the installed systems that are intended: privilege tool, desktop and kernel line. */
 export function intendedDifferences(): { headers: string[]; rows: string[][] } {
 	return {
-		headers: ["", ...DISTROS.map((distro) => distro.osName)],
+		headers: ["", ...ISO_SYSTEMS.map((distro) => distro.osName)],
 		rows: [
-			["Administrator commands", ...DISTROS.map((distro) => distro.profile.privilege)],
-			["Desktop", ...DISTROS.map((distro) => desktopOn(distro.profile.desktop))],
+			["Administrator commands", ...ISO_SYSTEMS.map((distro) => distro.profile.privilege)],
+			["Desktop", ...ISO_SYSTEMS.map((distro) => desktopOn(distro.profile.desktop))],
 			[
 				"Kernel",
-				...DISTROS.map(
+				...ISO_SYSTEMS.map(
 					(distro) => `${distro.kernel.version} (${KERNEL_LINE_NAME[distro.profile.kernel_line]})`,
 				),
 			],

@@ -8,14 +8,14 @@ const t = disk.target;
 export default {
 	title: "Installation Tools Overview",
 	intro:
-		"Command-line tools for manual installation of LevitateOS, AcornOS and EmberOS, equivalent to Arch Linux's partitioning tools, pacstrap, genfstab and arch-chroot.",
+		"Command-line tools for manual installation of LevitateOS, EmberOS and AcornOS, equivalent to Arch Linux's partitioning tools, pacstrap, genfstab and arch-chroot.",
 	sections: [
 		{
 			title: "Overview",
 			content: [
 				{
 					type: "text",
-					content: rich`LevitateOS, AcornOS and EmberOS ship the same five installation tools that mirror Arch Linux's manual installation workflow. They give you complete control over the installation process, and they are also the backends of the install screen's step apps, so the same commands work with or without a TUI.`,
+					content: rich`LevitateOS, EmberOS and AcornOS ship the same five installation tools that mirror Arch Linux's manual installation workflow. They give you complete control over the installation process, and they are also the backends of the install screen's step apps, so the same commands work with or without a TUI.`,
 				},
 				{
 					type: "table",

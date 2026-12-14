@@ -1,7 +1,6 @@
 import { distroPage } from "../../types";
 import { rich, bold, code, link } from "../../rich-text";
-import { DISTROS } from "../../distros";
-import { HARDWARE, PAGE_TITLES, pageLink, ramFor } from "../../pages";
+import { HARDWARE, ISO_SYSTEMS, PAGE_TITLES, pageLink, ramFor } from "../../pages";
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES["getting-started"],
@@ -42,7 +41,7 @@ cargo xtask build release <distro>`,
 				},
 				{
 					type: "text",
-					content: rich`Use the system's id as <distro> (${DISTROS.map((distro) => distro.id)
+					content: rich`Use the system's id as <distro> (${ISO_SYSTEMS.map((distro) => distro.id)
 						.join(", ")
 						.replace(
 							/, ([^,]*)$/,

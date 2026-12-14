@@ -8,7 +8,7 @@ const t = EXAMPLE_DISK.target;
 export default {
 	title: "recstrap",
 	intro:
-		"Extract the base system (LevitateOS, AcornOS or EmberOS) to a target directory. Like pacstrap for Arch Linux.",
+		"Extract the base system (LevitateOS, EmberOS or AcornOS) to a target directory. Like pacstrap for Arch Linux.",
 	sections: [
 		{
 			title: "Overview",
