@@ -120,7 +120,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 				},
 				{
 					type: "text",
-					content: rich`${code("boot.kernel")} defaults to the live media's ${code("/run/live-media/boot/vmlinuz")}. ${code("boot.initrd")} defaults to ${code("/run/live-media/boot/initramfs-installed.img")}, the installed-system initramfs for both distros. Immutable A/B boot requires that initramfs; ${code("--no-initrd")} is not supported for A/B. The live medium's ${code("initramfs.img")} is refused (E030), because it finds the live medium and ignores ${code("root=")}.`,
+					content: rich`${code("boot.kernel")} defaults to the live media's ${code("/run/live-media/boot/vmlinuz")}. ${code("boot.initrd")} defaults to ${code("/run/live-media/boot/initramfs-installed.img")}, the installed-system initramfs for every system. Immutable A/B boot requires that initramfs; ${code("--no-initrd")} is not supported for A/B. The live medium's ${code("initramfs.img")} is refused (E030), because it finds the live medium and ignores ${code("root=")}.`,
 				},
 			],
 		},
@@ -142,7 +142,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 				},
 				{
 					type: "table",
-					headers: ["Step", "systemd (LevitateOS)", "OpenRC (AcornOS)"],
+					headers: ["Step", "systemd (LevitateOS, EmberOS)", "OpenRC (AcornOS)"],
 					rows: [
 						["Time zone", "/etc/localtime link into /usr/share/zoneinfo", "Same"],
 						[

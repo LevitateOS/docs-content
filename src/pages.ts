@@ -44,8 +44,8 @@ export function pageLink(slug: PageSlug, section?: string): InlineLink {
 }
 
 /**
- * What every distro needs; the default A/B layout fits the disk. One baseline for both:
- * the kernel is x86_64_defconfig plus distro/variants/_shared/kconfig (NVMe, SATA/AHCI,
+ * What every system's ISO needs; the default A/B layout fits the disk. One baseline for all
+ * three systems (LevitateOS, AcornOS desktop, EmberOS): the kernel is x86_64_defconfig plus distro/variants/_shared/kconfig (NVMe, SATA/AHCI,
  * virtio, USB and MMC storage built in), and no build sets a target CPU above generic x86-64.
  */
 export const HARDWARE = {
@@ -53,10 +53,14 @@ export const HARDWARE = {
 	cpuNote: "any 64-bit Intel or AMD processor",
 	storage: "NVMe, SATA, virtio, USB or SD/MMC",
 	firmware: "UEFI, with Secure Boot disabled (the boot files are unsigned)",
-	ram: "4 GB (8 GB with the desktop)",
 	qemuRam: "4G",
 	disk: "64 GB",
 } as const;
+
+/** The memory a system needs: 4 GB, and 8 GB when it runs a desktop (EmberOS has none). */
+export function ramFor(profile: Profile): string {
+	return profile.desktop === "none" ? "4 GB" : "4 GB (8 GB with the desktop)";
+}
 
 export const DESKTOP_NAME: Record<Profile["desktop"], string> = {
 	plasma: "KDE Plasma",
@@ -133,8 +137,7 @@ export function services(d: DistroFacts) {
 }
 
 /**
- * The network stack, live and installed: NetworkManager with wpa_supplicant on both
- * siblings, the `network` group recipe (on every live medium's overlay, and installed
+ * The network stack, live and installed: NetworkManager, the `network` group recipe (on every live medium's overlay, and installed
  * with the default software set). Only the service name differs, by init system.
  */
 export function network(d: DistroFacts) {
@@ -152,13 +155,13 @@ export function network(d: DistroFacts) {
 	};
 }
 
-/** The differences between the siblings that are intended: privilege tool, desktop and kernel line. */
+/** The differences between the three systems that are intended: privilege tool, desktop and kernel line. */
 export function intendedDifferences(): { headers: string[]; rows: string[][] } {
 	return {
 		headers: ["", ...DISTROS.map((distro) => distro.osName)],
 		rows: [
 			["Administrator commands", ...DISTROS.map((distro) => distro.profile.privilege)],
-			["Desktop edition", ...DISTROS.map((distro) => desktopOn(distro.profile.desktop))],
+			["Desktop", ...DISTROS.map((distro) => desktopOn(distro.profile.desktop))],
 			[
 				"Kernel",
 				...DISTROS.map(

@@ -1,7 +1,7 @@
 import { distroPage } from "../../types";
 import { rich, bold, code, link } from "../../rich-text";
 import { GUIDE, guideSteps } from "../../install";
-import { DESKTOP_NAME, HARDWARE, intendedDifferences, PAGE_TITLES, pageLink } from "../../pages";
+import { DESKTOP_NAME, intendedDifferences, PAGE_TITLES, pageLink, ramFor } from "../../pages";
 
 /** What each guide page covers, for the step list. */
 const COVERS = {
@@ -80,7 +80,7 @@ export default distroPage((d) => ({
 					content:
 						d.profile.desktop === "none"
 							? rich`${code(d.isoFile)} installs the same base system as every ISO, then its default software set: ${String(d.desktop.recipes.length)} server group recipes (${d.desktop.recipes.join(", ")}), which ${code("recsetup")}'s software step installs through Recipe, each with a Recipe receipt, from the release's category parts that it downloads during the installation (the live session needs a network for that, or a folder holding the parts), so you can remove or replace any of them later like any other software. There is no desktop environment and no login screen: after the reboot a text login prompt answers on the consoles, and ${code("sshd")} starts if you enabled it in the boot step's services. Build it from a checkout like the other ISOs (see ${pageLink("getting-started")} for <distro>); the first command downloads the packages the group recipes pin:`
-							: rich`${code(d.isoFile)} installs the same base system as every ISO, then its default software set: ${String(d.desktop.recipes.length)} group recipes, ${DESKTOP_NAME[d.profile.desktop]} and its apps among them, which ${code("recsetup")}'s software step installs through Recipe, each with a Recipe receipt, from the release's category parts that it downloads during the installation (the live session needs a network for that, or a folder holding the parts), so you can remove or replace any of them later like any other software. It needs ${HARDWARE.ram}. Build it from a checkout like the other ISOs (see ${pageLink("getting-started")} for <distro>); the first command downloads the packages the group recipes pin:`,
+							: rich`${code(d.isoFile)} installs the same base system as every ISO, then its default software set: ${String(d.desktop.recipes.length)} group recipes, ${DESKTOP_NAME[d.profile.desktop]} and its apps among them, which ${code("recsetup")}'s software step installs through Recipe, each with a Recipe receipt, from the release's category parts that it downloads during the installation (the live session needs a network for that, or a folder holding the parts), so you can remove or replace any of them later like any other software. It needs ${ramFor(d.profile)}. Build it from a checkout like the other ISOs (see ${pageLink("getting-started")} for <distro>); the first command downloads the packages the group recipes pin:`,
 				},
 				{
 					type: "code",
@@ -98,12 +98,11 @@ cargo xtask build release <distro>`,
 			],
 		},
 		{
-			title: "The Sibling Distros",
+			title: "The three systems",
 			content: [
 				{
 					type: "text",
-					content:
-						"LevitateOS, AcornOS and EmberOS install the same way, with the same tools. They are meant to differ only in these:",
+					content: rich`The ISOs of LevitateOS, AcornOS and EmberOS install the same way, with the same tools. They are meant to differ only in these. The AcornOS container is not installed; see ${link("AcornOS container", "/docs/acornos-container")}.`,
 				},
 				{ type: "table", ...intendedDifferences() },
 			],

@@ -1,7 +1,7 @@
 import { distroPage } from "../../types";
 import { rich, bold, code, link } from "../../rich-text";
 import { DISTROS } from "../../distros";
-import { HARDWARE, PAGE_TITLES, pageLink } from "../../pages";
+import { HARDWARE, PAGE_TITLES, pageLink, ramFor } from "../../pages";
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES["getting-started"],
@@ -14,7 +14,7 @@ export default distroPage((d) => ({
 					type: "list",
 					items: [
 						rich`${bold("CPU:")} ${HARDWARE.cpu}`,
-						rich`${bold("RAM:")} ${HARDWARE.ram}`,
+						rich`${bold("RAM:")} ${ramFor(d.profile)}`,
 						rich`${bold("Storage:")} ${HARDWARE.disk}. The default A/B layout uses 1 GB for EFI and 20 GB for each root, and gives the rest to ${code("/var")}`,
 						rich`${bold("Boot:")} UEFI. ${d.osName}'s boot files are unsigned, so Secure Boot must be disabled`,
 					],
@@ -42,7 +42,12 @@ cargo xtask build release <distro>`,
 				},
 				{
 					type: "text",
-					content: rich`Use the variant's id as <distro> (${DISTROS.map((distro) => distro.id).join(" or ")}). The last command prints the path of the ISO it built; ${code("cargo xtask --help")} lists every build. A release publishes a ${code(`${d.isoFile}.sha512`)} checksum beside the ISO, checked with ${code("sha512sum -c")}.`,
+					content: rich`Use the system's id as <distro> (${DISTROS.map((distro) => distro.id)
+						.join(", ")
+						.replace(
+							/, ([^,]*)$/,
+							" or $1",
+						)}). The last command prints the path of the ISO it built; ${code("cargo xtask --help")} lists every build. A release publishes a ${code(`${d.isoFile}.sha512`)} checksum beside the ISO, checked with ${code("sha512sum -c")}.`,
 				},
 			],
 		},
