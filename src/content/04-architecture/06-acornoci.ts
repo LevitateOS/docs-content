@@ -15,7 +15,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`AcornOCI starts ${code("/bin/sh")} in a container. It has no kernel of its own, it does not boot, it has no desktop, and no init system is started. Its userland is musl and busybox, built from Alpine Linux APK packages. Those packages and the base tree are the same ones ${link("AcornOS", "/docs/variants")}, the desktop system, is built from. Apart from those shared parts, each is a system of its own.`,
+					content: rich`AcornOCI starts ${code("/bin/sh")} in a container. It has no kernel of its own, it does not boot, it has no desktop, and no init system is started. Its userland is musl and busybox, built from Alpine Linux APK packages, with the Rust core utilities of AcornOS. Those packages and the base tree are the same ones ${link("AcornOS", "/docs/variants")}, the desktop system, is built from. Apart from those shared parts, each is a system of its own.`,
 				},
 				{
 					type: "text",

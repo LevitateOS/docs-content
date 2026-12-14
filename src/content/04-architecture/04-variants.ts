@@ -8,17 +8,17 @@ const VARIANT_TEXT = {
 	levitate: {
 		goal: "Daily-driver workstation, maximum compatibility",
 		base: "Fedora 45 RPM packages, signed and locked",
-		userland: "GNU",
+		userland: "Rust core utilities, GNU",
 	},
 	ember: {
 		goal: "Headless server: ssh in, run services, no desktop at all",
 		base: "Rocky Linux 10 RPM packages, signed and locked",
-		userland: "GNU",
+		userland: "Rust core utilities, GNU",
 	},
 	acorn: {
 		goal: "A small, strict desktop system: the fewest parts that do the job",
 		base: "Alpine 3.25 APK packages",
-		userland: "busybox",
+		userland: "Rust core utilities, busybox",
 	},
 } as const;
 
@@ -71,6 +71,59 @@ export default {
 					type: "note",
 					variant: "info",
 					content: rich`The three systems that install from an ISO, LevitateOS, EmberOS and AcornOS, use A/B by default. ${code("recab")} manages the two roots: the booted root is locked and system changes are made in the other root; settings in ${code("/etc")} are writable and shared by both roots. Mutable mode is an explicit opt-in. See ${link("A/B Roots", "/docs/atomic-updates")}. AcornOCI has a single root and no ${code("recab")}: you change it by building a new image.`,
+				},
+			],
+		},
+		{
+			title: "Core Utilities",
+			content: [
+				{
+					type: "text",
+					content: rich`The core utilities (${code("ls")}, ${code("cp")}, ${code("rm")}, ${code("cat")}, ${code("date")}, ${code("sort")} and about ninety more) are the Rust ones of ${link("uutils coreutils", "https://github.com/uutils/coreutils")}: one program, ${code("/usr/lib/uutils-coreutils/coreutils")}, with a link to it for each name. GNU coreutils stays installed, in ${code("/usr/lib/gnu-coreutils/bin")}. Put that folder first in ${code("PATH")} to use the GNU programs: for one command, for yourself, or for everyone in a login shell. Remove the line to go back. System services do not read ${code("PATH")} from these files.`,
+				},
+				{
+					type: "code",
+					language: "bash",
+					content: `# one command
+PATH=/usr/lib/gnu-coreutils/bin:$PATH ls -la
+
+# yourself: in ~/.profile or ~/.bash_profile
+export PATH=/usr/lib/gnu-coreutils/bin:$PATH
+
+# everyone, as root
+echo 'export PATH=/usr/lib/gnu-coreutils/bin:$PATH' > /etc/profile.d/zz-gnu-coreutils.sh`,
+				},
+				{
+					type: "list",
+					items: [
+						rich`${code("mv")}, ${code("chcon")}, ${code("runcon")} and, on AcornOCI and AcornOS, ${code("stdbuf")}, ${code("who")}, ${code("users")} and ${code("pinky")} are still the GNU programs under their usual names: the Rust build lacks them or does not do their job. The Rust ${code("mv")} loses the times of files it moves to another filesystem.`,
+						rich`${code("find")}, ${code("grep")}, ${code("sed")}, ${code("diff")} and ${code("tar")} are not part of coreutils and are unchanged, and so are ${code("kill")}, ${code("uptime")} and ${code("hostname")}.`,
+						rich`The Rust programs are built without SELinux: ${code("ls -la")} shows no dot after the mode of a labelled file, and ${code("-Z")} shows and sets no label.`,
+						"Error messages are worded differently. A script that compares the text of an error needs the GNU programs.",
+						rich`With a language set (${code("LANG=en_US.UTF-8")} and others, not the default ${code("C.UTF-8")}) the Rust ${code("sort")} orders punctuation differently from GNU's and takes about twice as long on large files; use GNU's, or ${code("LC_ALL=C")}.`,
+						"EmberOS has the same release as the other systems, compiled by this project from its source, because upstream's program needs a newer glibc than Rocky Linux 10 has.",
+					],
+				},
+			],
+		},
+		{
+			title: "sudo",
+			content: [
+				{
+					type: "text",
+					content: rich`On LevitateOS and EmberOS ${code("sudo")}, ${code("sudoedit")} and ${code("visudo")} are ${link("sudo-rs", "https://github.com/trifectatechfoundation/sudo-rs")}, the sudo written in Rust. It reads the same ${code("/etc/sudoers")} and ${code("/etc/sudoers.d")}. Check a change with ${code("visudo -c")}: it names each line that sudo-rs does not support. sudo-rs skips such a line and follows the others, with a message at each use. AcornOS has ${code("doas")}.`,
+				},
+				{
+					type: "list",
+					items: [
+						rich`The question is ${code("[sudo: authenticate] Password:")}, and each typed character shows as ${code("*")}. ${code("Defaults !pwfeedback")} in a file in ${code("/etc/sudoers.d")} hides them.`,
+						rich`After a right password sudo does not ask again in that terminal for 15 minutes (5 with the C program). ${code("Defaults timestamp_timeout=5")} changes it.`,
+						rich`An account without rights is refused at once, without a question for its password.`,
+						rich`${code("sudo -E")} is ignored, with a message. Name what to keep instead: ${code("sudo --preserve-env=NAME command")} or ${code("sudo NAME=value command")}.`,
+						rich`In a rule, a wildcard in the arguments works only as the last argument by itself: ${code("/usr/sbin/service ntp *")} works, ${code("/usr/bin/rm *.txt")} does not.`,
+						rich`Not supported: rules in LDAP, netgroups, checksums and regular expressions for commands, ${code("INTERCEPT")}, recording a session (${code("log_output")}, ${code("sudoreplay")}), mail, ${code("logfile")} (sudo writes to the system journal), ${code("requiretty")}, ${code("!authenticate")} (use ${code("NOPASSWD:")}), ${code("passprompt")} and ${code("cvtsudoers")}.`,
+						rich`${code("/etc/sudo.conf")} is not read. ${code("su")} and ${code("pkexec")} are other programs and have not changed.`,
+					],
 				},
 			],
 		},
