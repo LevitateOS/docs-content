@@ -64,7 +64,10 @@ export default {
 							"storage_max_bytes, storage_max_objects",
 							"Bounds on the archive taken out of the run. An output over them fails the run afterwards.",
 						],
-						["timeout_secs", "Default 3600, 1 to 86400. Recipe stops the run's process group at the deadline."],
+						[
+							"timeout_secs",
+							"Default 3600, 1 to 86400. Recipe stops the run's process group at the deadline.",
+						],
 					],
 					monospaceCol: 0,
 				},
