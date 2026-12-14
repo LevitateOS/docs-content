@@ -8,7 +8,7 @@ const TAG = `acornoci:${DISTROS.find((d) => d.id === "acorn")!.osVersion}`;
 export default {
 	title: "AcornOCI",
 	intro:
-		"AcornOCI is the container system: an independent operating system packed as an OCI image that runs inside a container engine such as Docker or Podman, on the kernel of the machine you already have. It holds a shell, busybox, musl and Recipe, and nothing that boots. AcornOCI is not released yet: there is no image to download, and you can build one from source.",
+		"AcornOCI is the container system: an independent operating system packed as an OCI image that runs inside a container engine such as Docker or Podman, on the kernel of the machine you already have. It holds a shell, busybox, musl and Recipe, and nothing that boots. AcornOCI is not released yet: there is no image to download, and you can build one from source. We built and ran it on 14 December 2026 with Podman.",
 	sections: [
 		{
 			title: "What it is",
@@ -28,20 +28,20 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`The image holds ${code("/bin/sh")}, busybox, the CA certificate bundle, and Recipe with its catalog. Recipe's 1.3 GB compiler image is not in it.`,
+					content: rich`The image holds ${code("/bin/sh")}, busybox, the CA certificate bundle, and Recipe with its catalog. Recipe's 1.3 GB compiler image is not in it. It has an ordinary account, ${code("acorn")} (uid 1000, home ${code("/var/home/acorn")}), and a container starts in ${code("/work")} as root.`,
 				},
 				{
 					type: "list",
 					items: [
 						rich`Left out: the kernel, its modules, firmware and the bootloader files. The host's kernel does that work.`,
 						rich`Left out: the programs of a desktop, and everything that manages a second root.`,
-						rich`Left out: Recipe's compiler image. Recipe downloads it the first time a recipe needs it. We have not tested that download, or builds, inside a container.`,
+						rich`Left out: Recipe's compiler image. Recipes that build from source need it and do not work in the container yet.`,
 						rich`Left out: ${code("/etc/hosts")}. The container engine writes it when it starts a container.`,
 					],
 				},
 				{
 					type: "text",
-					content: rich`The image is about 140 MB. That is calculated from the image built on 13 December 2026 (1.4 GB), minus the 1.3 GB compiler image. We have not built an image without it yet.`,
+					content: rich`The image archive is 125 MB (124,876,288 bytes), built on 14 December 2026. That leaves out the 1.3 GB compiler image.`,
 				},
 				{
 					type: "text",
@@ -94,7 +94,31 @@ podman run --rm -it ${TAG}`,
 				{
 					type: "text",
 					content:
-						"We have not tested these commands yet. Both follow how the tools document OCI archives.",
+						"The Podman commands ran on 14 December 2026 with Podman 6.1.4, with and without root. We have not tried the Docker commands. They follow how the tool documents OCI archives.",
+				},
+			],
+		},
+		{
+			title: "Install a program",
+			content: [
+				{
+					type: "text",
+					content: rich`Recipe installs ready-made programs in the container. Install them as the account ${code("acorn")}. Start a container that keeps running, with a volume on the home folder, then run Recipe in it:`,
+				},
+				{
+					type: "code",
+					language: "bash",
+					content: `podman run -d --init --name acornoci \\
+  -v acornoci-home:/var/home/acorn ${TAG} sleep infinity
+podman exec -u acorn acornoci recipe install bat`,
+				},
+				{
+					type: "text",
+					content: rich`Then ${code("podman exec -u acorn acornoci bat")} runs it, and ${code("recipe remove bat")} removes it. The home folder stays when you replace the container, because the volume holds it. This works with Podman with root and without. As the container's root, ${code("recipe --system install jq")} works only when Podman itself runs with root; with rootless Podman it fails, so install as ${code("acorn")} there. In this build, a program installed that way is found in a login shell (${code("sh -l")}), not by a plain ${code("podman exec")}.`,
+				},
+				{
+					type: "text",
+					content: rich`Recipes that build from source, such as ${code("go")}, do not work in the container: Recipe refuses them.`,
 				},
 			],
 		},
@@ -112,7 +136,7 @@ podman run --rm -it ${TAG}`,
 			content: [
 				{
 					type: "text",
-					content: rich`We have never run this image under Docker or Podman. Recipe builds software inside Ginux, and we have not tested that inside a container. No registry has the image, so there is nothing to pull by name. Until those are tested, treat AcornOCI as a build you make yourself and check for yourself.`,
+					content: rich`We have not tried Docker or Railway. Recipes that build from source do not work in the container: Recipe refuses them. Its compiler image is published and Recipe's download address for it answers, but nothing in the container can use it yet. No registry has the image, so there is nothing to pull by name. AcornOCI is a build you make yourself.`,
 				},
 				{
 					type: "text",
