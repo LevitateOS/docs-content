@@ -1,5 +1,9 @@
 import type { DocsContent } from "../../types";
 import { rich, code, link } from "../../rich-text";
+import { DISTROS } from "../../distros";
+
+/** The build labels the image with the AcornOS version in source. */
+const TAG = `acornos:${DISTROS.find((d) => d.id === "acorn")!.osVersion}`;
 
 export default {
 	title: "AcornOS container",
@@ -11,7 +15,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`AcornOS is one system in two forms. The desktop form is a live UEFI ISO that installs to a disk and runs LXQt. The container form is an image that starts ${code("/bin/sh")} in a container the host's kernel provides. Both come from the same Alpine 3.25 APK packages and the same base tree, with musl and busybox. No init system is started in the container.`,
+					content: rich`AcornOS is one system in two forms. The desktop form is a live UEFI ISO that installs to a disk and runs LXQt. The container form is an image that starts ${code("/bin/sh")} in a container the host's kernel provides. Both come from the same Alpine Linux APK packages and the same base tree, with musl and busybox. No init system is started in the container.`,
 				},
 				{
 					type: "text",
@@ -67,8 +71,8 @@ export default {
 				{
 					type: "code",
 					language: "bash",
-					content: `skopeo copy oci-archive:acornos-container.oci.tar docker-daemon:acornos:1.0
-docker run --rm -it acornos:1.0`,
+					content: `skopeo copy oci-archive:acornos-container.oci.tar docker-daemon:${TAG}
+docker run --rm -it ${TAG}`,
 				},
 				{
 					type: "text",
@@ -78,8 +82,8 @@ docker run --rm -it acornos:1.0`,
 					type: "code",
 					language: "bash",
 					content: `podman pull oci-archive:acornos-container.oci.tar
-podman tag <image id> acornos:1.0
-podman run --rm -it acornos:1.0`,
+podman tag <image id> ${TAG}
+podman run --rm -it ${TAG}`,
 				},
 				{
 					type: "text",

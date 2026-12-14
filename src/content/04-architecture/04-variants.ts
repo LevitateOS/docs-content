@@ -55,6 +55,11 @@ export default {
 					],
 				},
 				{
+					type: "text",
+					content:
+						"The versions in the table are those of the current source. The notes of each release list what that release shipped.",
+				},
+				{
 					type: "note",
 					variant: "info",
 					content: rich`LevitateOS, AcornOS desktop and EmberOS use A/B by default. ${code("recab")} manages the two roots: the booted root is locked and system changes are made in the other root; settings in ${code("/etc")} are writable and shared by both roots. Mutable mode is an explicit opt-in. The AcornOS container has a single root and no ${code("recab")}: you change it by building a new image. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
