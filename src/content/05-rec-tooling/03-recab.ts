@@ -5,7 +5,7 @@ import { TOOL_HELP } from "../../tool-help";
 export default {
 	title: "recab",
 	intro:
-		"The two root filesystems of an A/B installation, root A and root B. The booted root is locked. The other root is unlocked, and changes are made there.",
+		"recab is there because an AI agent may be running your computer as root. It changes the copy of the system you aren't using, so a mistake there leaves you a working system to go back to. The two root filesystems of an A/B installation, root A and root B. The booted root is locked. The other root is unlocked, and changes are made there.",
 	sections: [
 		{
 			title: "The Two Roots",
