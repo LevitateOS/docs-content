@@ -72,6 +72,11 @@ export interface TableBlock {
 	rows: (string | RichText)[][];
 	/** Column index to render in monospace font (0-indexed) */
 	monospaceCol?: number;
+	/**
+	 * A comparison of systems: the first column is the question, the second is our system, and
+	 * neighbouring systems with the same answer share a cell.
+	 */
+	compare?: boolean;
 }
 
 export interface ListBlock {
