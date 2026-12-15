@@ -88,7 +88,7 @@ podman run --rm -it ${IMAGE}`,
 				},
 				{
 					type: "text",
-					content: rich`The signed release manifest of AcornOS 1.1 carries this image's digest, and the archive's URL, SHA-256 and size. Check the digest after pulling: ${code(`podman image inspect --format '{{.Digest}}' ${IMAGE}`)} should print ${code("sha256:a96da7a99f6b4cf8dddda5e22d1d1e7d2b9e124610d94464ba018269d4aa57d7")}. We pulled it on 15 December 2026 with Podman 6.1.4, with and without root, and the digest matched.`,
+					content: rich`The signed release manifest of AcornOS 1.1 carries this image's digest, and the archive's URL, SHA-256 and size. The archive's manifest digest and the registry manifest digest are the same value, ${code("sha256:a96da7a99f6b4cf8dddda5e22d1d1e7d2b9e124610d94464ba018269d4aa57d7")}, checked on 15 December 2026.`,
 				},
 				{
 					type: "text",
