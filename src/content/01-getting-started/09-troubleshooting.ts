@@ -8,7 +8,7 @@ const target = EXAMPLE_DISK.target;
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES.troubleshooting,
-	intro: `Common issues and solutions for ${d.osName} installation and usage.`,
+	intro: `Give the problem to your AI first, with the exact error message. If the computer won't start, or your AI can't run, start here.`,
 	sections: [
 		{
 			title: "Install Issues",

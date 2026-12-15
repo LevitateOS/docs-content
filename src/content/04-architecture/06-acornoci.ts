@@ -10,7 +10,7 @@ const IMAGE = `ghcr.io/levitateos/acornoci:${VERSION}`;
 export default {
 	title: "AcornOCI",
 	intro:
-		"AcornOCI is the container system: an independent operating system packed as an OCI image that runs inside a container engine such as Docker or Podman, on the kernel of the machine you already have. It holds a shell, busybox, musl, Recipe and recmcp, and nothing that boots. AcornOCI 1.1 is published with AcornOS 1.1 as a preview: pull it from the registry, download the image archive, or build one from source. We built and ran it on 15 December 2026 with Podman 6.1.4.",
+		"AcornOCI gives your agent a computer of its own, in a container on the one you already have. AcornOCI is the container system: an independent operating system packed as an OCI image that runs inside a container engine such as Docker or Podman, on the kernel of the machine you already have. It holds a shell, busybox, musl, Recipe and recmcp, and nothing that boots. AcornOCI 1.1 is published with AcornOS 1.1 as a preview: pull it from the registry, download the image archive, or build one from source. We built and ran it on 15 December 2026 with Podman 6.1.4.",
 	sections: [
 		{
 			title: "What it is",

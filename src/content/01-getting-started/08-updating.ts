@@ -6,7 +6,7 @@ export default distroPage((d) => {
 	const root = admin(d);
 	return {
 		title: PAGE_TITLES.updating,
-		intro: `How a ${d.osName} system learns about a new release, how to install it on an A/B or a mutable installation, and how to go back.`,
+		intro: `How ${d.osName} tells you about a new release, and how you or your AI install it and go back if it's wrong.`,
 		sections: [
 			{
 				title: "Status",

@@ -4,7 +4,7 @@ import { admin, DESKTOP_NAME, PAGE_TITLES, pageLink, RECIPE, services } from "..
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES["post-installation"],
-	intro: rich`After rebooting, log in with your user account and start using your new ${d.osName} system. Administrative commands go through ${code(admin(d))}.`,
+	intro: rich`Sign in, install your agent and let it take over. This page also shows how to do everything yourself. Administrative commands go through ${code(admin(d))}.`,
 	sections: [
 		{
 			title: d.profile.desktop === "none" ? "Login and Remote Access" : "Desktop",

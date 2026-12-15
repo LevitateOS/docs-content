@@ -14,18 +14,26 @@ export default {
 					type: "qa",
 					items: [
 						{
-							question: "What is LevitateOS and why does it exist?",
+							question: "What is LevitateOS, and why does it exist?",
 							answer: [
 								{
 									type: "text",
-									content: rich`LevitateOS is an independent operating system for daily use, competing directly with Arch Linux. It borrows Arch's philosophy (you maintain your own packages on a minimal base). Its userland (glibc, systemd, coreutils, OpenSSH and the rest of a minimal base) is built from Fedora 45 RPM packages instead of being compiled, and it keeps two root filesystems, A and B: the booted one is locked and changes are made in the other.`,
+									content:
+										"It's a Linux desktop built for your AI to run. We didn't want to wait for maintainers to package new versions, so we made Recipe, and then an operating system around it. Once an AI had administrator rights on our computers, we wanted a way back from its mistakes. That became Recab, with its two copies of the system.",
+								},
+								{
+									type: "text",
+									content: rich`LevitateOS is an independent operating system for daily use. Its userland (glibc, systemd, coreutils, OpenSSH and the rest of a minimal base) is built from Fedora 45 RPM packages instead of being compiled, and it keeps two root filesystems, A and B: the booted one is locked and changes are made in the other.`,
 								},
 								{
 									type: "table",
 									headers: ["Dimension", "Arch Linux", "LevitateOS"],
 									rows: [
-										["Target User", "Power users seeking control", "Same"],
-										["Philosophy", "Minimal base, user builds", "Same"],
+										[
+											"Target User",
+											"Power users seeking control",
+											"People whose AI runs their computer",
+										],
 										["Package Manager", "pacman + AUR", "recipe (Rhai scripts)"],
 										[
 											"Binary Source",
@@ -48,12 +56,7 @@ export default {
 								{
 									type: "text",
 									content:
-										"Arch requires compiling AUR packages. That means build dependencies, compiler toolchains, and waiting. LevitateOS builds its userland from signed Fedora RPM packages in minutes. Same philosophy, less waiting.",
-								},
-								{
-									type: "text",
-									content:
-										"If you want to compile everything yourself, use Arch. If you want the same control without the compilation overhead, use LevitateOS.",
+										"You can, and your AI can write packages there too. But on a standard Arch install, it changes the only system you have.",
 								},
 							],
 						},

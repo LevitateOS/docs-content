@@ -15,14 +15,14 @@ const COVERS = {
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES.installation,
-	intro: `Step-by-step guide to installing ${d.osName} from the live environment.`,
+	intro: `You install ${d.osName} once, with a guide beside the terminal. After that, your AI can look after it.`,
 	sections: [
 		{
 			title: "Overview",
 			content: [
 				{
 					type: "text",
-					content: `Installing ${d.osName} follows the same process as Arch Linux. You boot the live ISO, partition the disk with recpart, extract the system with recstrap, configure it with recsetup, write the boot files, and reboot. No network connection is required.`,
+					content: `Installing ${d.osName} follows the same process as Arch Linux. You boot the live ISO, partition the disk with recpart, extract the system with recstrap, configure it with recsetup, write the boot files, and reboot. The software step downloads the release's parts during the installation, so the live session needs a network, unless you downloaded the parts beforehand.`,
 				},
 				{
 					type: "note",

@@ -4,7 +4,7 @@ import { HARDWARE, ISO_SYSTEMS, PAGE_TITLES, pageLink, ramFor } from "../../page
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES["getting-started"],
-	intro: `Get the ${d.osName} live ISO and create bootable installation media.`,
+	intro: `Put ${d.osName} on a USB drive, so you can install it and hand the ${d.profile.desktop === "none" ? "server" : "computer"} to your AI.`,
 	sections: [
 		{
 			title: "Requirements",

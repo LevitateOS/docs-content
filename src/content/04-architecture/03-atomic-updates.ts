@@ -4,7 +4,7 @@ import { rich, bold, code, link } from "../../rich-text";
 export default {
 	title: "A/B Roots",
 	intro:
-		"An A/B installation has two root filesystems, A and B. The booted root is locked. The other root is unlocked, and system changes are made there. Boot the other root and the roles swap.",
+		"An AI with administrator rights will make a mistake one day. That's why the system has two copies: the running one is locked, and changes go into the other. An A/B installation has two root filesystems, A and B. The booted root is locked. The other root is unlocked, and system changes are made there. Boot the other root and the roles swap.",
 	sections: [
 		{
 			title: "Two Roots",

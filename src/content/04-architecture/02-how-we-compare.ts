@@ -4,7 +4,7 @@ import { rich, bold } from "../../rich-text";
 export default {
 	title: "How We Compare",
 	intro:
-		"Honest comparison with other distributions. We show our strengths and admit our weaknesses.",
+		"Your AI can run any Linux. This page says what's different when the system is built for that, and where other systems are better.",
 	sections: [
 		{
 			title: "Feature Comparison",

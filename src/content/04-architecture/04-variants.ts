@@ -39,7 +39,7 @@ const isoRow = (id: DistroId): string[] => {
 export default {
 	title: "Variants",
 	intro:
-		"LevitateOS, EmberOS, AcornOCI and AcornOS are four independent operating systems built by one pipeline. They share the Recipe engine and the build pipeline, but differ in what they run on, the packages their userland is built from, libc, init, administrator tool, desktop and kernel. None of them is based on the distribution it takes packages from: Fedora, Rocky Linux and Alpine supply parts only.",
+		"Three systems for your AI to run: a desktop, a server and a small desktop. The fourth, AcornOCI, is a computer for an agent, inside a container. LevitateOS, EmberOS, AcornOCI and AcornOS are four independent operating systems built by one pipeline. They share the Recipe engine and the build pipeline, but differ in what they run on, the packages their userland is built from, libc, init, administrator tool, desktop and kernel. None of them is based on the distribution it takes packages from: Fedora, Rocky Linux and Alpine supply parts only.",
 	sections: [
 		{
 			title: "The four systems",

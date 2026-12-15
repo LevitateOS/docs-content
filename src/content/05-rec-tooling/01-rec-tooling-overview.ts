@@ -3,7 +3,8 @@ import { rich, bold, code, link } from "../../rich-text";
 
 export default {
 	title: "rec* Tooling Overview",
-	intro: "Inventory of the rec* tools: what each one does and where it runs.",
+	intro:
+		"Small tools with one job each, for your AI and for you. Inventory of the rec* tools: what each one does and where it runs.",
 	sections: [
 		{
 			title: "Context",

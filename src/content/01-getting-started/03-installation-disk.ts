@@ -51,11 +51,11 @@ export default distroPage((d) => ({
 			],
 		},
 		{
-			title: "WiFi Connection (Optional)",
+			title: "Network Connection",
 			content: [
 				{
 					type: "text",
-					content: `Installation is fully offline - no network required. ${network(d).wired} Skip this if you don't need network access.`,
+					content: `The software step downloads the release's parts during the installation, so the live session needs a network, unless you downloaded the parts beforehand. ${network(d).wired}`,
 				},
 				{
 					type: "command",
