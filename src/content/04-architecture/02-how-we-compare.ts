@@ -7,118 +7,127 @@ export default {
 		"Your AI can run any Linux. This page says what's different when the system is built for that, and where other systems are better.",
 	sections: [
 		{
-			title: "Feature Comparison",
+			title: "What Matters When an AI Runs It",
 			content: [
 				{
 					type: "table",
-					headers: ["Aspect", "Arch", "Fedora", "NixOS", "LevitateOS"],
+					headers: ["Aspect", "Arch", "Fedora Workstation", "Fedora Atomic", "NixOS", "LevitateOS"],
 					rows: [
-						["Time to usable system", "Hours", "30 min", "Hours", "15 min"],
-						["Package customization", "Full (AUR)", "Limited", "Full (nix)", "Full (Rhai)"],
-						["Binary packages", "Partial", "Yes", "Yes", "Yes"],
-						["Reproducible builds", "No", "No", "Yes", "Partial (lock + A/B)"],
-						["Learning curve", "Medium", "Low", "High", "Medium"],
-						["Community size", "Huge", "Large", "Medium", "Growing"],
-						["Two roots, one locked (A/B)", "No", "Atomic editions only", "No", "Yes"],
 						[
-							"Rolling release",
-							"Yes",
-							"No (6mo)",
-							"Yes",
-							"No (each release is built from one Fedora release)",
+							"System changes go into",
+							"The running system",
+							"The running system",
+							"A new version",
+							"A new version",
+							"The second copy",
 						],
 						[
-							"Package source",
-							"Compile AUR",
-							"Fedora repos",
-							"Nixpkgs",
-							"Fedora RPMs (core) + recipes",
+							"A way back",
+							"Only if you set one up",
+							"Only if you set one up",
+							"Built in",
+							"Built in",
+							"Built in",
+						],
+						[
+							"Returns by itself after a failed start",
+							"No",
+							"No",
+							"Not by default",
+							"Not by default",
+							"Yes, after a crash or 30 minutes",
+						],
+						[
+							"If a program isn't packaged, your AI writes",
+							"A PKGBUILD",
+							"An RPM spec",
+							"An RPM spec, or uses a container",
+							"A Nix expression",
+							"A recipe",
+						],
+						[
+							"Builds kept away from your files",
+							"Not by default",
+							"Not by default",
+							"Not by default",
+							"Yes",
+							"Yes",
+						],
+						[
+							"Packages ready today",
+							"A huge number",
+							"A lot",
+							"A lot",
+							"A huge number",
+							"Fewer than 100 recipes",
+						],
+						[
+							"What your AI already knows about it",
+							"A lot",
+							"A lot",
+							"Some",
+							"A lot",
+							"Little: give it our docs",
 						],
 					],
 				},
 			],
 		},
 		{
-			title: "Where LevitateOS Wins",
+			title: "Where LevitateOS Is Better for This",
 			content: [
 				{
 					type: "list",
 					items: [
-						rich`${bold("Speed")}: Extract pre-built packages in minutes, not hours of compilation`,
-						rich`${bold("Maintained packages")}: the userland is built from Fedora's signed packages`,
-						rich`${bold("Programmable recipes")}: Rhai scripts can do anything, not just declare dependencies`,
-						rich`${bold("No build dependencies")}: You don't need gcc to install software`,
-						rich`${bold("A/B by default")}: the booted root is locked and Recipe writes system changes into the other, unlocked root; boot it and the roles swap, and a root that does not finish starting is left behind at the next boot`,
-						rich`${bold("Isolated builds")}: a recipe that starts programs runs in its own Ginux domain with no network unless you grant it; one that starts none runs on the host, confined to its own folders and declared hosts`,
+						rich`${bold("Mistakes land in the second copy.")} Your AI changes the system you aren't using, and you can compare the two before you restart.`,
+						rich`${bold("It comes back by itself.")} If the changed copy crashes while starting, the computer returns to the one that worked. If it hangs, restart it.`,
+						rich`${bold("A recipe is short.")} It's one file that your AI can write and you can read.`,
+						rich`${bold("Builds are limited.")} They get only the files, network, memory and time the recipe lists.`,
+						rich`${bold("New versions don't wait for us.")} Your AI can update a recipe on the day a program comes out.`,
 					],
 				},
 			],
 		},
 		{
-			title: "Where We're Weaker",
+			title: "Where Other Systems Are Better",
 			content: [
-				{
-					type: "text",
-					content:
-						"Every distribution has tradeoffs. Here's where LevitateOS falls short compared to alternatives:",
-				},
 				{
 					type: "list",
 					items: [
-						rich`${bold("Smaller community")}: We're new. Arch and Fedora have decades of community knowledge.`,
-						rich`${bold("Fewer packages than AUR")}: only the userland comes from Fedora's packages. Everything else needs a recipe.`,
-						rich`${bold("Not Nix-level reproducibility")}: A/B roots and locked package sets help, but LevitateOS does not aim for NixOS-level reproducibility.`,
-						rich`${bold("Less documentation")}: Arch Wiki is comprehensive. Our docs are growing but not there yet.`,
-						rich`${bold("Younger project")}: Less battle-tested edge cases compared to established distros.`,
-					],
-				},
-				{
-					type: "text",
-					content:
-						"If these limitations matter to you, use the distro that fits your needs. We won't pretend to be everything for everyone.",
-				},
-			],
-		},
-		{
-			title: "When to Use LevitateOS",
-			content: [
-				{
-					type: "text",
-					content: "LevitateOS is the right choice when:",
-				},
-				{
-					type: "list",
-					items: [
-						"You want Arch's philosophy without compilation wait times",
-						"You want an independent system whose userland is built from Fedora's packages, without Fedora's defaults",
-						"You want real scripting power in your package manager",
-						"You want changes made in a second root while the booted one stays locked",
-						"You want to install and configure your system yourself, step by step",
+						rich`${bold("Your AI knows them better.")} There are years of guides and answers about Arch, Fedora and NixOS, and very few about LevitateOS.`,
+						rich`${bold("They have far more packages.")} Here, your AI has to write many recipes itself, and some programs are hard to package.`,
+						rich`${bold("NixOS describes the whole system in files.")} Your AI can change those files, and you can go back through many versions, settings included. Our two copies share their settings.`,
+						rich`${bold("They've been tested by many more people.")} LevitateOS is a preview, tested only in virtual machines so far.`,
+						rich`${bold("They're easier to install.")} Fedora has a graphical installer. Ours is a guide beside a terminal.`,
 					],
 				},
 			],
 		},
 		{
-			title: "When to Use Something Else",
+			title: "Choose LevitateOS If",
 			content: [
-				{
-					type: "text",
-					content: "Use a different distro when:",
-				},
 				{
 					type: "list",
 					items: [
-						rich`${bold("You need NixOS-style reproducibility")}: LevitateOS isn't trying to be NixOS`,
-						rich`${bold("You want a huge package ecosystem")}: AUR has far more packages than LevitateOS has recipes`,
-						rich`${bold("You want a graphical installer")}: Fedora and Ubuntu have one; LevitateOS installs Arch-style, from a shell or step-by-step terminal apps`,
-						rich`${bold("You need extensive documentation")}: Arch Wiki is unmatched`,
-						rich`${bold("You want a large support community")}: Our community is still growing`,
+						"You want your AI to look after the whole computer, not only your code",
+						"You want a way back when it gets something wrong",
+						"You want new versions without waiting for a maintainer",
+						"You have a spare computer or a virtual machine to try it on",
 					],
 				},
+			],
+		},
+		{
+			title: "Choose Something Else If",
+			content: [
 				{
-					type: "text",
-					content:
-						"No distribution is perfect for everyone. Pick the one that matches your priorities.",
+					type: "list",
+					items: [
+						rich`${bold("It's your only computer:")} use Fedora, and let your AI help there`,
+						rich`${bold("You want every setting under version control:")} use NixOS`,
+						rich`${bold("You need a very large choice of packages:")} use Arch or NixOS`,
+						rich`${bold("You don't want an AI running your computer:")} LevitateOS works without one, but you'd miss most of its point`,
+					],
 				},
 			],
 		},
