@@ -7,7 +7,7 @@ const ember = DISTROS.find((d) => d.osId === "emberos")!;
 export default {
 	title: "EmberOS",
 	intro:
-		"EmberOS is the headless server system: an independent operating system with no desktop environment at all, whose userland is built from Rocky Linux 10 RPM packages. Rocky Linux supplies the parts. EmberOS does not use its installer, package manager, kernel or update channels. EmberOS is not released yet.",
+		"EmberOS is the headless server system: an independent operating system with no desktop environment at all, whose userland is built from Rocky Linux 10 RPM packages. Rocky Linux supplies the parts. EmberOS does not use its installer, package manager, kernel or update channels. EmberOS 1.0 is published as a preview.",
 	sections: [
 		{
 			title: "What it is",

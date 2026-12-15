@@ -3,12 +3,14 @@ import { rich, code, link } from "../../rich-text";
 import { DISTROS } from "../../distros";
 
 /** The version the build labels the image with: the one in the AcornOS source it is built from. */
-const TAG = `acornoci:${DISTROS.find((d) => d.id === "acorn")!.osVersion}`;
+const VERSION = DISTROS.find((d) => d.id === "acorn")!.osVersion;
+/** The image's name in the registry, also used as the tag when loading an archive. */
+const IMAGE = `ghcr.io/levitateos/acornoci:${VERSION}`;
 
 export default {
 	title: "AcornOCI",
 	intro:
-		"AcornOCI is the container system: an independent operating system packed as an OCI image that runs inside a container engine such as Docker or Podman, on the kernel of the machine you already have. It holds a shell, busybox, musl and Recipe, and nothing that boots. AcornOCI is not released yet: there is no image to download, and you can build one from source. We built and ran it on 14 December 2026 with Podman.",
+		"AcornOCI is the container system: an independent operating system packed as an OCI image that runs inside a container engine such as Docker or Podman, on the kernel of the machine you already have. It holds a shell, busybox, musl, Recipe and recmcp, and nothing that boots. AcornOCI 1.1 is published with AcornOS 1.1 as a preview: pull it from the registry, download the image archive, or build one from source. We built and ran it on 15 December 2026 with Podman 6.1.4.",
 	sections: [
 		{
 			title: "What it is",
@@ -28,7 +30,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`The image holds ${code("/bin/sh")}, busybox, the CA certificate bundle, and Recipe with its catalog. Recipe's 1.3 GB compiler image is not in it. It has an ordinary account, ${code("acorn")} (uid 1000, home ${code("/var/home/acorn")}), and a container starts in ${code("/work")} as root.`,
+					content: rich`The image holds ${code("/bin/sh")}, busybox, the CA certificate bundle, and Recipe with its catalog. It also holds ${code("recmcp")}, an MCP server that lets an AI tool use Recipe inside the container. Recipe's 1.3 GB compiler image is not in it. It has an ordinary account, ${code("acorn")} (uid 1000, home ${code("/var/home/acorn")}), and a container starts in ${code("/work")} as root.`,
 				},
 				{
 					type: "list",
@@ -41,7 +43,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`The image archive is 125 MB (124,876,288 bytes), built on 14 December 2026. That leaves out the 1.3 GB compiler image.`,
+					content: rich`The published image archive is 148 MB (148,110,848 bytes), built on 15 December 2026. Its manifest digest is ${code("sha256:a96da7a99f6b4cf8dddda5e22d1d1e7d2b9e124610d94464ba018269d4aa57d7")}, and the archive's SHA-256 is ${code("2d2706b454ecde9767b8903b7858bb318b3ed4b6ec275766c607f50db0c8058c")}. That leaves out the 1.3 GB compiler image.`,
 				},
 				{
 					type: "text",
@@ -76,13 +78,27 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`Standard tools import an OCI archive by its path. With Docker, copy it into the daemon with skopeo, naming it as you do:`,
+					content: rich`The published image is ${code(IMAGE)}, with ${code(":stable")} and ${code(":latest")} pointing at the same image. Pull it and run it with Podman:`,
 				},
 				{
 					type: "code",
 					language: "bash",
-					content: `skopeo copy oci-archive:acornoci.oci.tar docker-daemon:${TAG}
-docker run --rm -it ${TAG}`,
+					content: `podman pull ${IMAGE}
+podman run --rm -it ${IMAGE}`,
+				},
+				{
+					type: "text",
+					content: rich`The signed release manifest of AcornOS 1.1 carries this image's digest, and the archive's URL, SHA-256 and size. Check the digest after pulling: ${code(`podman image inspect --format '{{.Digest}}' ${IMAGE}`)} should print ${code("sha256:a96da7a99f6b4cf8dddda5e22d1d1e7d2b9e124610d94464ba018269d4aa57d7")}. We pulled it on 15 December 2026 with Podman 6.1.4, with and without root, and the digest matched.`,
+				},
+				{
+					type: "text",
+					content: rich`To load the archive instead, standard tools import an OCI archive by its path. With Docker, copy it into the daemon with skopeo, naming it as you do:`,
+				},
+				{
+					type: "code",
+					language: "bash",
+					content: `skopeo copy oci-archive:acornoci.oci.tar docker-daemon:${IMAGE}
+docker run --rm -it ${IMAGE}`,
 				},
 				{
 					type: "text",
@@ -92,8 +108,8 @@ docker run --rm -it ${TAG}`,
 					type: "code",
 					language: "bash",
 					content: `podman pull oci-archive:acornoci.oci.tar
-podman tag <image id> ${TAG}
-podman run --rm -it ${TAG}`,
+podman tag <image id> ${IMAGE}
+podman run --rm -it ${IMAGE}`,
 				},
 				{
 					type: "text",
@@ -113,7 +129,7 @@ podman run --rm -it ${TAG}`,
 					type: "code",
 					language: "bash",
 					content: `podman run -d --init --name acornoci \\
-  -v acornoci-home:/var/home/acorn ${TAG} sleep infinity
+  -v acornoci-home:/var/home/acorn ${IMAGE} sleep infinity
 podman exec -u acorn acornoci recipe install bat`,
 				},
 				{
@@ -136,13 +152,26 @@ podman exec -u acorn acornoci recipe install bat`,
 				{
 					type: "code",
 					language: "bash",
-					content: `podman run -it -u acorn -v acorn-home:/var/home/acorn ${TAG} sh -l
+					content: `podman run -it -u acorn -v acorn-home:/var/home/acorn ${IMAGE} sh -l
 recipe install codex
 codex`,
 				},
 				{
 					type: "text",
 					content: rich`The recipes are ${code("claude-code")}, ${code("codex")} and ${code("opencode")}, and the programs are ${code("claude")}, ${code("codex")} and ${code("opencode")}. The volume holds the home folder, so the installed agent is still there in the next container that mounts it: a second container with the same volume still had Codex.`,
+				},
+			],
+		},
+		{
+			title: "recmcp: Recipe for an agent",
+			content: [
+				{
+					type: "text",
+					content: rich`${code("recmcp")} is an MCP server in the image. An MCP client starts it in a running container with ${code("podman exec -i acornoci recmcp --host-asks")}, and it answers over standard input and output. It can find recipes, install and remove programs, show what is installed, run a command, and report the run's output and state. With ${code("--host-asks")} it asks the client before a change; without it, the client's policy decides.`,
+				},
+				{
+					type: "text",
+					content: rich`We tested recmcp 0.2.0 in the 1.1 image on 15 December 2026 from an MCP client: ${code("initialize")}, ${code("tools/list")} (18 tools), ${code("find_recipes")}, ${code("container")}, ${code("install jq")}, ${code("installed")}, ${code("run_command")} and ${code("run_status")}. ${code("jq")} 1.8.2 was installed and printed its version. This is the only agent path we have run end to end; the Claude Code, Codex and OpenCode checks above started each program but did no work with it.`,
 				},
 			],
 		},
@@ -160,7 +189,7 @@ codex`,
 			content: [
 				{
 					type: "text",
-					content: rich`We have not tried Docker or Railway. Recipes that build from source do not work in the container: Recipe refuses them. Its compiler image is published and Recipe's download address for it answers, but nothing in the container can use it yet. No registry has the image, so there is nothing to pull by name. AcornOCI is a build you make yourself.`,
+					content: rich`We have not tried Docker or Railway. Recipes that build from source do not work in the container: Recipe refuses them. Its compiler image is published and Recipe's download address for it answers, but nothing in the container can use it yet. The image has no signature of its own: the signed AcornOS release manifest carries its digest, and the registry serves the bytes that digest names.`,
 				},
 				{
 					type: "text",
