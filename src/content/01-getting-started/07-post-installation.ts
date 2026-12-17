@@ -7,6 +7,19 @@ export default distroPage((d) => ({
 	intro: rich`Sign in, install your agent and let it take over. This page also shows how to do everything yourself. Administrative commands go through ${code(admin(d))}.`,
 	sections: [
 		{
+			title: "Your agent",
+			content: [
+				{
+					type: "list",
+					items: [
+						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others).`,
+						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.`,
+						rich`Allow it to change the system once: ${code("sudo recmcp allow change")}. It lasts 8 hours; ${code("sudo recmcp allow none")} takes it back.`,
+					],
+				},
+			],
+		},
+		{
 			title: d.profile.desktop === "none" ? "Login and Remote Access" : "Desktop",
 			content: [
 				{
