@@ -1,6 +1,7 @@
 import type { DocsContent } from "../../types";
 import { rich, bold, code, link } from "../../rich-text";
 import { TOOL_HELP } from "../../tool-help";
+import { AB_LAYOUT } from "../../pages";
 
 export default {
 	title: "recpart",
@@ -43,7 +44,7 @@ export default {
 					rows: [
 						[
 							rich`${code("ab")} (default)`,
-							"EFI (1 GiB, /boot), ROOT_A (20 GiB, /), ROOT_B (20 GiB, unmounted) and STATE (the rest, at least 4 GiB, /var)",
+							`EFI (${AB_LAYOUT.efi}, /boot), ROOT_A (${AB_LAYOUT.root}, /), ROOT_B (${AB_LAYOUT.root}, unmounted) and STATE (the rest, at least ${AB_LAYOUT.minState}, /var). On a disk too small for ${AB_LAYOUT.root} roots they shrink, down to ${AB_LAYOUT.minRoot} each; --root-a-size-mb sets the size of both`,
 						],
 						[rich`${code("mutable")}`, "EFI (1 GiB, /boot) and ROOT (the rest, at least 8 GiB, /)"],
 					],

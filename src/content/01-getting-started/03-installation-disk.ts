@@ -8,7 +8,7 @@ import {
 	guideTitle,
 	UEFI_VARS,
 } from "../../install";
-import { network, pageLink } from "../../pages";
+import { AB_LAYOUT, network, pageLink } from "../../pages";
 
 const SLUG = "installation-disk";
 const disk = EXAMPLE_DISK.disk;
@@ -131,8 +131,8 @@ export default distroPage((d) => ({
 					headers: ["Partition", "Size", "Filesystem (label)", "Mount"],
 					rows: [
 						[part(1), "1 GiB", "FAT (EFI)", "/boot"],
-						[part(2), "20 GiB", "ext4 (ROOT_A)", "/ (root A)"],
-						[part(3), "20 GiB", "ext4 (ROOT_B)", "not mounted (root B)"],
+						[part(2), AB_LAYOUT.root, "ext4 (ROOT_A)", "/ (root A)"],
+						[part(3), AB_LAYOUT.root, "ext4 (ROOT_B)", "not mounted (root B)"],
 						[part(4), "Remainder", "ext4 (STATE)", "/var"],
 					],
 					monospaceCol: 0,
@@ -231,8 +231,8 @@ export default distroPage((d) => ({
 					command: `sfdisk ${disk} <<'EOF'
 label: gpt
 size=1GiB, type=U
-size=20GiB, type=L
-size=20GiB, type=L
+size=12GiB, type=L
+size=12GiB, type=L
 type=L
 EOF`,
 				},

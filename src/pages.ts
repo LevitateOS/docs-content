@@ -44,6 +44,20 @@ export function pageLink(slug: PageSlug, section?: string): InlineLink {
 }
 
 /**
+ * The default A/B layout recpart makes (`tools/recpart/src/policy.rs`; the numbers and what
+ * each is measured from are there): each root takes twice what a LevitateOS desktop install
+ * takes, and the state partition (`/var`) takes the rest. On a disk too small for 12 GiB
+ * roots they shrink down to 8 GiB; the smallest disk the installer takes is 25 GiB
+ * (26.9 GB), and HARDWARE.disk names the one the pages promise.
+ */
+export const AB_LAYOUT = {
+	efi: "1 GiB",
+	root: "12 GiB",
+	minRoot: "8 GiB",
+	minState: "8 GiB",
+} as const;
+
+/**
  * What every system's ISO needs; the default A/B layout fits the disk. One baseline for all
  * three of them (LevitateOS, EmberOS, AcornOS; AcornOCI has no ISO): the kernel is x86_64_defconfig plus distro/variants/_shared/kconfig (NVMe, SATA/AHCI,
  * virtio, USB and MMC storage built in), and no build sets a target CPU above generic x86-64.
@@ -54,7 +68,7 @@ export const HARDWARE = {
 	storage: "NVMe, SATA, virtio, USB or SD/MMC",
 	firmware: "UEFI, with Secure Boot disabled (the boot files are unsigned)",
 	qemuRam: "4G",
-	disk: "64 GB",
+	disk: "32 GB",
 } as const;
 
 /** The memory a system needs: 4 GB, and 8 GB when it runs a desktop (EmberOS has none). */

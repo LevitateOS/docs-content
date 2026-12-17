@@ -1,6 +1,6 @@
 import { distroPage } from "../../types";
 import { rich, bold, code, link } from "../../rich-text";
-import { HARDWARE, ISO_SYSTEMS, PAGE_TITLES, pageLink, ramFor } from "../../pages";
+import { AB_LAYOUT, HARDWARE, ISO_SYSTEMS, PAGE_TITLES, pageLink, ramFor } from "../../pages";
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES["getting-started"],
@@ -14,7 +14,7 @@ export default distroPage((d) => ({
 					items: [
 						rich`${bold("CPU:")} ${HARDWARE.cpu}`,
 						rich`${bold("RAM:")} ${ramFor(d.profile)}`,
-						rich`${bold("Storage:")} ${HARDWARE.disk}. The default A/B layout uses 1 GB for EFI and 20 GB for each root, and gives the rest to ${code("/var")}`,
+						rich`${bold("Storage:")} ${HARDWARE.disk}. The default A/B layout uses ${AB_LAYOUT.efi} for EFI and ${AB_LAYOUT.root} for each root (down to ${AB_LAYOUT.minRoot} on a small disk), and gives the rest, at least ${AB_LAYOUT.minState}, to ${code("/var")}`,
 						rich`${bold("Boot:")} UEFI. ${d.osName}'s boot files are unsigned, so Secure Boot must be disabled`,
 					],
 				},
