@@ -25,7 +25,7 @@ export const PAGE_TITLES = {
  */
 export const UPDATE_STATUS: Record<string, string> = {
 	levitateos:
-		"Updating LevitateOS from 1.0 was run once by hand, against a test 1.1. It is not part of the automated tests yet.",
+		"In our virtual machines, LevitateOS 1.2 updates to a practice release and keeps your settings, on A/B and mutable installs. No real release has followed 1.2 yet, and we haven't tested updating from 1.0 or 1.1. Back up /home first.",
 	acornos:
 		"Updating AcornOS has never been run. Until it has, you may need to reinstall to move to a newer release.",
 	emberos:
