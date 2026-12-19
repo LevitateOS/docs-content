@@ -27,9 +27,9 @@ export const UPDATE_STATUS: Record<string, string> = {
 	levitateos:
 		"In our virtual machines, LevitateOS 1.2 updates to a practice release and keeps your settings, on A/B and mutable installs. No real release has followed 1.2 yet, and we haven't tested updating from 1.0 or 1.1. Back up /home first.",
 	acornos:
-		"Updating AcornOS has never been run. Until it has, you may need to reinstall to move to a newer release.",
+		"Updating AcornOS has never been run in our tests: 1.2 is its third release, and updates from 1.0 or 1.1 have not been tested. Until they have, you may need to reinstall to move to a newer release. Back up /home first.",
 	emberos:
-		"Updating EmberOS has never been run: 1.0 is its first release, so there is no earlier release to update from yet.",
+		"Updating EmberOS has never been run in our tests: 1.1 is its second release, and the update from 1.0 has not been tested. Until it has, you may need to reinstall to move to a newer release. Back up /home first.",
 };
 
 type PageSlug = keyof typeof PAGE_TITLES | GuideSlug;

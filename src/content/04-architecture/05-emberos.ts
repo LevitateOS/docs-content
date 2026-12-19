@@ -7,7 +7,7 @@ const ember = DISTROS.find((d) => d.osId === "emberos")!;
 export default {
 	title: "EmberOS",
 	intro:
-		"EmberOS is a server built to be run by your AI. It has no desktop: your AI works over SSH, and you can look in from your browser. Its userland is built from Rocky Linux 10 RPM packages. Rocky Linux supplies the parts. EmberOS does not use its installer, package manager, kernel or update channels. EmberOS 1.0 is published as a preview.",
+		"EmberOS is a server built to be run by your AI. It has no desktop: your AI works over SSH, and you can look in from your browser. Its userland is built from Rocky Linux 10 RPM packages. Rocky Linux supplies the parts. EmberOS does not use its installer, package manager, kernel or update channels. EmberOS is published as a preview.",
 	sections: [
 		{
 			title: "What it is",

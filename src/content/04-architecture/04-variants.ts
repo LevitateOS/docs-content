@@ -137,7 +137,7 @@ echo 'export PATH=/usr/lib/gnu-coreutils/bin:$PATH' > /etc/profile.d/zz-gnu-core
 				{
 					type: "list",
 					items: [
-						rich`${link("EmberOS", "/docs/emberos")} is the headless server system: no desktop environment, no login screen and no graphical applications. Its default software set is the server groups (network, firewall, manuals, filesystems), installed through Recipe like the default set of the desktop systems.`,
+						rich`${link("EmberOS", "/docs/emberos")} is the headless server system: no desktop environment, no login screen and no graphical applications. Its default software set is the server groups (network, firewall, manuals, filesystems, web-console), installed through Recipe like the default set of the desktop systems.`,
 						rich`${link("AcornOCI", "/docs/acornoci")} is the container system. It is built from the contract and base tree of AcornOS (${code("distro/variants/acorn")}), so the two share their Alpine packages, and it is packed as an OCI image instead of an ISO: no kernel, no boot files, no install screen.`,
 					],
 				},
