@@ -13,7 +13,7 @@ export default distroPage((d) => ({
 					type: "list",
 					items: [
 						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others).`,
-						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.`,
+						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " On EmberOS 1.1 this agent flow has not yet been run on an installed system." : ""}`,
 						rich`Allow it to change the system once: ${code("sudo recmcp allow change")}. It lasts 8 hours; ${code("sudo recmcp allow none")} takes it back.`,
 					],
 				},
@@ -26,7 +26,7 @@ export default distroPage((d) => ({
 					type: "text",
 					content:
 						d.profile.desktop === "none"
-							? rich`${d.osName} is headless: there is no desktop environment and no login screen. Log in at a text prompt on the console (or over the serial console), or enable ${code("sshd")} in the boot step's services page during installation to reach the machine over SSH. All configuration is text and command line, and the ${code("recweb")} web console (the ${code("web-console")} group, installed with the default set; its socket is enabled and the service starts on first connection to port 9090) administers the same Recipe and ${code("recab")}/${code("recupdate")} state from a browser. The firewall opens port 9090/tcp on EmberOS. Remove the group with Recipe if you do not want the console. Software still comes through Recipe with a receipt, so any of it can be removed or replaced later.`
+							? rich`${d.osName} is headless: there is no desktop environment and no login screen. Log in at a text prompt on the console (or over the serial console), or enable ${code("sshd")} in the boot step's services page during installation to reach the machine over SSH. All configuration is text and command line, and the ${code("recweb")} web console (the ${code("web-console")} group, installed with the default set; its socket is enabled and the service starts on first connection to port 9090) administers the same Recipe and ${code("recab")}/${code("recupdate")} state from a browser. The firewall opens port 9090/tcp on EmberOS; restrict it to trusted networks, and note that a fresh EmberOS 1.1 install has not yet been checked by automated tests for the console or its firewall rule. Remove the group with Recipe if you do not want the console. Software still comes through Recipe with a receipt, so any of it can be removed or replaced later.`
 							: `The desktop edition uses ${DESKTOP_NAME[d.profile.desktop]}. Open the applications menu with the icon at the bottom left. The desktop is software installed through Recipe, like the apps: Recipe lists it, and you can remove it or install a different desktop there. Removing the last desktop is allowed and leaves a text login. Recipe is the window for finding and managing software; Recab shows the two roots: the booted one, locked, and the other, unlocked; Recdirstat shows where disk space goes. The screenshots on the website show development previews with sample data.`,
 				},
 			],
