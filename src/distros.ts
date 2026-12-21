@@ -114,7 +114,7 @@ export const DISTROS = [
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
 			isoFile: "emberos-x86_64.iso",
-			recipes: ["network", "firewall", "manuals", "filesystems", "web-console"],
+			recipes: ["network", "firewall", "manuals", "filesystems", "web-console", "backup"],
 		},
 		id: "ember",
 		installShell: "/bin/bash",
@@ -123,7 +123,7 @@ export const DISTROS = [
 		isoLabel: "EMBEROS",
 		kernel: {
 			localversion: "-ember",
-			version: "6.18.68",
+			version: "6.18.70",
 		},
 		loginPrompt: "emberos login:",
 		look: {
@@ -164,7 +164,7 @@ export const DISTROS = [
 		},
 		osId: "emberos",
 		osName: "EmberOS",
-		osVersion: "1.1",
+		osVersion: "1.2",
 		privilegeTool: {
 			adminRule: "%wheel ALL=(ALL:ALL) ALL",
 			adminRuleFile: "/etc/sudoers.d/10-wheel",
