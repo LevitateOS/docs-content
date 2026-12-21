@@ -44,7 +44,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`OpenSSH's server is in the base system. Enable ${code("sshd")} in the boot step's services page during installation (or later with ${code("systemctl enable --now sshd")}); it is not started until you enable it. Services are managed with ${code("systemctl")} and networks with ${code("nmcli")}. The shipped ${code("sshd_config.d/90-hardening.conf")} refuses password root login, empty passwords and X11 forwarding, limits authentication tries and idle sessions, and leaves password login available for a fresh server that has no key yet.`,
+					content: rich`OpenSSH's server is in the base system. Enable ${code("sshd")} in the boot step's services page during installation (or later with ${code("systemctl enable --now sshd")}); it is not started until you enable it. Services are managed with ${code("systemctl")} and networks with ${code("nmcli")}. The shipped ${code("sshd_config.d/10-hardening.conf")} refuses password root login, empty passwords and X11 forwarding, limits authentication tries and idle sessions, and leaves password login available for a fresh server that has no key yet.`,
 				},
 				{
 					type: "text",
