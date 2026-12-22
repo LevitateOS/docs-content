@@ -6,7 +6,7 @@ export const DISTROS = [
 		defaultHostname: "acornos",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "acornos-x86_64.iso",
+			isoFile: "acornos-1.2-x86_64.iso",
 			recipes: [
 				"lxqt",
 				"login-screen",
@@ -48,7 +48,7 @@ export const DISTROS = [
 		id: "acorn",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "acornos-x86_64.iso",
+		isoFile: "acornos-1.2-x86_64.iso",
 		isoLabel: "ACORNOS",
 		kernel: {
 			localversion: "-acorn",
@@ -113,13 +113,13 @@ export const DISTROS = [
 		defaultHostname: "emberos",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "emberos-x86_64.iso",
+			isoFile: "emberos-1.2-x86_64.iso",
 			recipes: ["network", "firewall", "manuals", "filesystems", "web-console", "backup"],
 		},
 		id: "ember",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "emberos-x86_64.iso",
+		isoFile: "emberos-1.2-x86_64.iso",
 		isoLabel: "EMBEROS",
 		kernel: {
 			localversion: "-ember",
@@ -184,7 +184,7 @@ export const DISTROS = [
 		defaultHostname: "levitateos",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "levitateos-x86_64.iso",
+			isoFile: "levitateos-1.2-x86_64.iso",
 			recipes: [
 				"plasma",
 				"login-screen",
@@ -223,7 +223,7 @@ export const DISTROS = [
 		id: "levitate",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "levitateos-x86_64.iso",
+		isoFile: "levitateos-1.2-x86_64.iso",
 		isoLabel: "LEVITATEOS",
 		kernel: {
 			localversion: "-levitate",
