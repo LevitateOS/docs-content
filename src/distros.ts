@@ -122,7 +122,7 @@ export const DISTROS = [
 		isoFile: "emberos-1.2-x86_64.iso",
 		isoLabel: "EMBEROS",
 		kernel: {
-			localversion: "-ember",
+			localversion: "-ember-2",
 			version: "6.18.70",
 		},
 		loginPrompt: "emberos login:",
