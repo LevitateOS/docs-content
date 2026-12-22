@@ -42,8 +42,8 @@ export default distroPage((d) => {
 						type: "text",
 						content:
 							d.profile.desktop === "none"
-								? rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")}. The release check then makes no request. ${code("recupdate check")} still asks whenever you run it. A release update can write the system's own files again, so check after updating.`
-								: rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")} (LevitateOS 1.1 and AcornOS 1.1, and later releases). The release check then makes no request. After its next run, if a report exists from an earlier check, the Updater and Recab apps say "Automatic checks are off", and on a fresh system with no report they say nothing has checked yet. ${code("recupdate check")} still asks whenever you run it. On LevitateOS 1.0 and AcornOS 1.0, whose ${code("recupdate")} does not read that file, the ${link("privacy page", "/privacy/#release-check-off")} gives the commands for each install. A release update can write the system's own files again, so check after updating.`,
+								? rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")}. The release check then makes no request. ${code("recupdate check")} still asks whenever you run it. A release update keeps this file.`
+								: rich`To stop the daily check, put ${code("check = off")} in ${code("/etc/recupdate.conf")} (LevitateOS 1.1 and AcornOS 1.1, and later releases). The release check then makes no request. After its next run, if a report exists from an earlier check, the Updater and Recab apps say "Automatic checks are off", and on a fresh system with no report they say nothing has checked yet. ${code("recupdate check")} still asks whenever you run it. On LevitateOS 1.0 and AcornOS 1.0, whose ${code("recupdate")} does not read that file, the ${link("privacy page", "/privacy/#release-check-off")} gives the commands for each install. A release update keeps this file.`,
 					},
 				],
 			},
@@ -112,6 +112,19 @@ export default distroPage((d) => {
 					},
 				],
 			},
+			...(d.osId === "emberos"
+				? [
+						{
+							title: "Boot Options",
+							content: [
+								{
+									type: "text" as const,
+									content: rich`An update keeps the boot options the system had. A fresh EmberOS 1.2 install starts with ${code("audit=1")} and ${code("lockdown=integrity")}. To get the same on a system you updated, add both to the ${code("options")} line of every ${code(".conf")} file in ${code("/boot/loader/entries/")}, then restart. An A/B install has several of these files for each root.`,
+								},
+							],
+						},
+					]
+				: []),
 			{
 				title: "Software You Installed",
 				content: [

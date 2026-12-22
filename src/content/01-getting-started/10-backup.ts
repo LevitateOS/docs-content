@@ -5,7 +5,7 @@ import { admin, PAGE_TITLES, pageLink } from "../../pages";
 export default distroPage((d) => {
 	const desktop = d.profile.desktop !== "none";
 	/** Where the backup disk is mounted: a desktop mounts it under /run/media itself, a headless system by hand. */
-	const BACKUP = desktop ? "/run/media/$USER/BACKUP" : "/mnt/backup";
+	const BACKUP = desktop ? "/run/media/$USER/BACKUP" : "/run/backup";
 	const restoreNote = desktop
 		? "a single file restored this way is safe inside a running desktop session. If you replaced settings (~/.config), log out and back in once so the desktop reads them."
 		: "if you replaced settings (~/.config), start the program that reads them again.";
@@ -63,6 +63,10 @@ export default distroPage((d) => {
 									type: "text" as const,
 									content: rich`restic writes as your user, so make a folder on the mounted disk that you own: ${code(`${admin(d)} mkdir ${BACKUP}/home-backup && ${admin(d)} chown $USER ${BACKUP}/home-backup`)}. The disk needs a filesystem that keeps owners, such as ext4, and the label BACKUP.`,
 								},
+								{
+									type: "text" as const,
+									content: rich`A new disk has neither yet. Find it with ${code("lsblk -o NAME,SIZE,MODEL,LABEL,FSTYPE")}, then make the filesystem on its partition with ${code(`${admin(d)} mkfs.ext4 -L BACKUP /dev/sdX1`)}, with your partition's name in place of ${code("sdX1")}. This erases that partition: check the name twice.`,
+								},
 							]),
 					{
 						type: "command",
@@ -80,7 +84,7 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`The first backup copies everything and takes a while. Later backups copy only what changed. Unplug the disk afterwards and keep it elsewhere.`,
+						content: rich`The first backup copies everything and takes a while. Later backups copy only what changed. ${desktop ? "Eject the disk in the file manager before you unplug it" : `Before you unplug the disk, run ${admin(d)} umount ${BACKUP}`}, then keep it elsewhere. If a run is cut off and restic then says the repository is locked, make sure no other run is going and use ${code(`restic -r ${BACKUP}/home-backup unlock`)}. A full disk stops a backup: drop old snapshots as shown below.`,
 					},
 					{
 						type: "command",
@@ -102,12 +106,12 @@ export default distroPage((d) => {
 						description: "Restore the newest snapshot into Restored and check it",
 						command: [
 							`restic -r ${BACKUP}/home-backup restore latest --target "$HOME/Restored"`,
-							`restic -r ${BACKUP}/home-backup check`,
+							`restic -r ${BACKUP}/home-backup check --read-data-subset=10%`,
 						],
 					},
 					{
 						type: "text",
-						content: rich`The files land under ${code("~/Restored")} with their folders, for example ${code("~/Restored/home/alice/Documents")}. Copy back what you need; ${restoreNote} Now and then drop old snapshots: ${code(`restic -r ${BACKUP}/home-backup forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune`)}.`,
+						content: rich`${code("check")} alone looks only at the structure; ${code("--read-data-subset")} also reads that share of the stored data back. For one file, add ${code(`--include /home/alice/Documents/letter.odt`)} to the restore command. The files land under ${code("~/Restored")} with their folders, for example ${code("~/Restored/home/alice/Documents")}. Copy back what you need; ${restoreNote} Now and then drop old snapshots: ${code(`restic -r ${BACKUP}/home-backup forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune`)}.`,
 					},
 				],
 			},
@@ -116,7 +120,7 @@ export default distroPage((d) => {
 				content: [
 					{
 						type: "text",
-						content: rich`Install the system, create your user, install the backup program as above, and plug the disk in. List the snapshots to confirm the disk is readable, restore the newest one into ${code("~/Restored")}, and copy your files back. If the user name changed, the files are still under the old name inside ${code("~/Restored/home")}; copy them across.`,
+						content: rich`Install the system, create your user, install the backup program as above, and plug the disk in${desktop ? "" : ` and mount it (${admin(d)} mkdir -p ${BACKUP} && ${admin(d)} mount LABEL=BACKUP ${BACKUP})`}. restic asks for the password you set at ${code("init")}. List the snapshots to confirm the disk is readable, restore the newest one into ${code("~/Restored")}, and copy your files back. If the user name changed, the files are still under the old name inside ${code("~/Restored/home")}; copy them across.`,
 					},
 					{
 						type: "command",

@@ -13,7 +13,7 @@ export default distroPage((d) => ({
 					type: "list",
 					items: [
 						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others).`,
-						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " On EmberOS 1.1 this agent flow has not yet been run on an installed system." : ""}`,
+						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " EmberOS 1.2 has been tested with this on a single-copy install, not on an A/B one." : ""}`,
 						rich`Allow it to change the system once: ${code("sudo recmcp allow change")}. It lasts 8 hours; ${code("sudo recmcp allow none")} takes it back.`,
 					],
 				},

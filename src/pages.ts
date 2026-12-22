@@ -29,7 +29,7 @@ export const UPDATE_STATUS: Record<string, string> = {
 	acornos:
 		"Updating AcornOS has never been run in our tests: 1.2 is its third release, and updates from 1.0 or 1.1 have not been tested. Until they have, you may need to reinstall to move to a newer release. Back up /home first.",
 	emberos:
-		"Updating EmberOS has never been run in our tests: 1.1 is its second release, and the update from 1.0 has not been tested. Until it has, you may need to reinstall to move to a newer release. Back up /home first.",
+		"In our virtual machines, EmberOS 1.1 updates to 1.2 on A/B and mutable installs. The update from 1.0 was tested only with a workaround for a fault in the 1.0 installer, so a 1.0 system may need a reinstall. Back up /home first.",
 };
 
 type PageSlug = keyof typeof PAGE_TITLES | GuideSlug;
