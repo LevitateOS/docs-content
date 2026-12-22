@@ -113,13 +113,13 @@ export const DISTROS = [
 		defaultHostname: "emberos",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "emberos-1.2-x86_64.iso",
+			isoFile: "emberos-1.3-x86_64.iso",
 			recipes: ["network", "firewall", "manuals", "filesystems", "web-console", "backup"],
 		},
 		id: "ember",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "emberos-1.2-x86_64.iso",
+		isoFile: "emberos-1.3-x86_64.iso",
 		isoLabel: "EMBEROS",
 		kernel: {
 			localversion: "-ember-2",
@@ -164,7 +164,7 @@ export const DISTROS = [
 		},
 		osId: "emberos",
 		osName: "EmberOS",
-		osVersion: "1.2",
+		osVersion: "1.3",
 		privilegeTool: {
 			adminRule: "%wheel ALL=(ALL:ALL) ALL",
 			adminRuleFile: "/etc/sudoers.d/10-wheel",
@@ -184,7 +184,7 @@ export const DISTROS = [
 		defaultHostname: "levitateos",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "levitateos-1.2-x86_64.iso",
+			isoFile: "levitateos-1.3-x86_64.iso",
 			recipes: [
 				"plasma",
 				"login-screen",
@@ -223,7 +223,7 @@ export const DISTROS = [
 		id: "levitate",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "levitateos-1.2-x86_64.iso",
+		isoFile: "levitateos-1.3-x86_64.iso",
 		isoLabel: "LEVITATEOS",
 		kernel: {
 			localversion: "-levitate",
@@ -268,7 +268,7 @@ export const DISTROS = [
 		},
 		osId: "levitateos",
 		osName: "LevitateOS",
-		osVersion: "1.2",
+		osVersion: "1.3",
 		privilegeTool: {
 			adminRule: "%wheel ALL=(ALL:ALL) ALL",
 			adminRuleFile: "/etc/sudoers.d/10-wheel",
