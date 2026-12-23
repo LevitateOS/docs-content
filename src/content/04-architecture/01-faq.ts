@@ -19,11 +19,11 @@ export default {
 								{
 									type: "text",
 									content:
-										"It's a Linux desktop built for your AI to run. We didn't want to wait for maintainers to package new versions, so we made Recipe, and then an operating system around it. Once an AI had administrator rights on our computers, we wanted a way back from its mistakes. That became Recab, with its two copies of the system.",
+										"It's a Linux desktop built for your AI to run. We didn't want to wait for maintainers to package new versions, so we made Recipe, and then an operating system around it. Once an AI had administrator rights on our computers, we wanted a way back from its mistakes. That became Recab: the system has two root partitions, the AI changes the one that isn't running, and you can go back to the one you came from.",
 								},
 								{
 									type: "text",
-									content: rich`LevitateOS is an independent operating system for daily use. Its userland (glibc, systemd, coreutils, OpenSSH and the rest of a minimal base) is built from Fedora 45 RPM packages instead of being compiled, and it keeps two root filesystems, A and B: the booted one is locked and changes are made in the other.`,
+									content: rich`LevitateOS is an independent operating system for daily use. Its userland (glibc, systemd, coreutils, OpenSSH and the rest of a minimal base) is built from Fedora 45 RPM packages instead of being compiled, and it has two root filesystems, A and B: the booted one is locked and changes are made in the other. Your files and settings are shared by both.`,
 								},
 								{
 									type: "table",
@@ -380,7 +380,7 @@ fn build(src, out) {
 								},
 								{
 									type: "text",
-									content: rich`A recipe that starts programs runs inside a Ginux domain with bounded memory, storage and time, network limited to the TCP ports declared in NEEDS (a granted port reaches any address on it) that callers may only narrow, and no view of the host's files beyond the inputs they are given. A recipe that starts no program runs on the host, confined by Recipe to its own folders and declared network hosts. ${link("How Recipe keeps a build contained", "/docs/how-recipe-keeps-a-build-contained")} explains both. On an A/B installation the booted root is locked, so Recipe writes system changes into the other, unlocked root. If the other root does not finish starting, the machine starts the previous root again.`,
+									content: rich`A recipe that starts programs runs inside a Ginux domain with bounded memory, storage and time, network limited to the TCP ports declared in NEEDS (a granted port reaches any address on it) that callers may only narrow, and no view of the host's files beyond the inputs they are given. A recipe that starts no program runs on the host, confined by Recipe to its own folders and declared network hosts. ${link("How Recipe keeps a build contained", "/docs/how-recipe-keeps-a-build-contained")} explains both. On an A/B installation the booted root is locked, so Recipe writes system changes into the other, unlocked root. If the other root does not finish starting, the machine starts the previous root again. An app you install for yourself goes into your own store instead, and needs no restart.`,
 								},
 								{
 									type: "list",

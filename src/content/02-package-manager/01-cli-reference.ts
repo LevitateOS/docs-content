@@ -127,7 +127,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`An ordinary user's packages go in ${code("$XDG_DATA_HOME/recipe")}, normally ${code("~/.local/share/recipe")}, and need no administrator rights. Root's package root is ${code("/var/lib/recipe")}. ${code("--package-root PATH")} selects another store.`,
+					content: rich`An ordinary user's packages go in ${code("$XDG_DATA_HOME/recipe")}, normally ${code("~/.local/share/recipe")}, and need no administrator rights and no restart, on A/B systems too. Root's package root is ${code("/var/lib/recipe")}. ${code("--package-root PATH")} selects another store.`,
 				},
 				{
 					type: "text",
@@ -139,8 +139,9 @@ export default {
 					content: `# For me (default): installs into ~/.local/share/recipe, no root needed
 recipe install ripgrep
 
-# For everyone: writes into the unlocked other root on A/B systems
-sudo recipe --system install ripgrep`,
+# For everyone: writes into the unlocked other root on A/B systems,
+# and is there after a restart into that root
+sudo recipe --system install firewall`,
 				},
 			],
 		},

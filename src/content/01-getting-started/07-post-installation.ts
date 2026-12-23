@@ -13,7 +13,7 @@ export default distroPage((d) => ({
 					type: "list",
 					items: [
 						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others).`,
-						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " EmberOS 1.2 has been tested with this on a single-copy install, not on an A/B one." : ""}`,
+						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " EmberOS 1.2 has been tested with this on an install with one root, not on an A/B one." : ""}`,
 						rich`Allow it to change the system once: ${code("sudo recmcp allow change")}. It lasts 8 hours; ${code("sudo recmcp allow none")} takes it back.`,
 					],
 				},
@@ -156,7 +156,7 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and system changes are made there; settings in ${code("/etc")} are shared by both. Boot the other root and the roles swap. If a root does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Mutable installations have one root and no A/B: recab is installed, but its A/B commands and services do not run.`,
+					content: rich`An A/B installation has two roots, A and B. The booted root is locked. The other root is unlocked, and system changes are made there; settings in ${code("/etc")} are shared by both. Boot the other root and the roles swap. If a root does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. If a root finishes starting but a service fails that worked before, it is held back: it keeps running, but the next start goes back to the previous root, unless you run ${code("recab keep")}. On 1.0 a root that finishes starting becomes the default even when services failed. Mutable installations have one root and no A/B: recab is installed, but its A/B commands and services do not run.`,
 				},
 				{
 					type: "command",
@@ -172,7 +172,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`${code("recab copy")} overwrites the other root, so anything written into it before is gone. Use it to start changes from the running system. See ${link("A/B Roots", "/docs/atomic-updates")} for how a change lands.`,
+					content: rich`${code("recab copy")} overwrites the other root, so anything written into it before is gone. Use it before a change, so the change starts from the running system. After a change has started and become the default, the other root holds the previous system: you can go back to it until you run ${code("recab copy")} again. Apps you install for yourself go into your own store and need no restart. See ${link("A/B Roots", "/docs/atomic-updates")} for how a change lands.`,
 				},
 			],
 		},

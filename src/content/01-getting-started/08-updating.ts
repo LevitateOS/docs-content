@@ -67,11 +67,11 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`The updated root becomes the boot default once it finishes starting: the init system reached its normal running state, even if some services failed. If it does not get there, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts.`,
+						content: rich`The updated root becomes the boot default once it finishes starting and nothing newly fails. If it finishes starting but a service fails that worked before the update, it is held back: it keeps running, but the next start goes back to the previous root, unless you run ${code("recab keep")}. On 1.0 it becomes the default even when services failed. If it does not finish starting, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts.`,
 					},
 					{
 						type: "text",
-						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, the other root is still the previous system. Pick it once with ${code("recab boot-other")} and restart; when it finishes starting it becomes the default again. It starts with your current settings. To also bring back the settings saved before the update, run ${code("recab settings restore before-SERIAL")} (${code("recab status")} names the saved ones); changes made since the update, such as a new password, are then undone.`,
+						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, the other root is still the previous system. You decide when to run that copy; after it, the previous system is gone. Pick it once with ${code("recab boot-other")} and restart; when it finishes starting it becomes the default again. It starts with your current settings. To also bring back the settings saved before the update, run ${code("recab settings restore before-SERIAL")} (${code("recab status")} names the saved ones); changes made since the update, such as a new password, are then undone.`,
 					},
 					{
 						type: "command",

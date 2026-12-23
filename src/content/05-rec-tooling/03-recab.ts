@@ -5,7 +5,7 @@ import { TOOL_HELP } from "../../tool-help";
 export default {
 	title: "recab",
 	intro:
-		"recab is there because an AI agent may be running your computer as root. It changes the copy of the system you aren't using, so a mistake there leaves you a working system to go back to. The two root filesystems of an A/B installation, root A and root B. The booted root is locked. The other root is unlocked, and changes are made there.",
+		"recab is there because an AI agent may be running your computer as root. Its mistakes must be undoable. An A/B installation has two root partitions, A and B. The booted root is locked. The other root is unlocked, and system changes are made there, so a mistake leaves you a working root to go back to.",
 	sections: [
 		{
 			title: "The Two Roots",
@@ -16,7 +16,8 @@ export default {
 						rich`The booted root is locked: read-only, with its block device read-only. Its ${code("/etc")} is writable: the computer's settings, one set shared by both roots and kept across every copy and update (${code("/var/lib/recab/etc/upper")}).`,
 						rich`The other root is unlocked: writable, mounted read-write at ${code("/run/recab/other")}. System changes are made there. Recipe writes system software into it.`,
 						rich`Boot the other root and the roles swap. Nothing else decides which is which.`,
-						rich`The boot default is the root that last finished starting. A root that does not finish starting is not booted again by default: the machine starts the previous root again. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart.`,
+						rich`The boot default is the root that last finished starting. A root that does not finish starting is not booted again by default: the machine starts the previous root again. If one finishes starting but a service fails that worked before, it is held back: it keeps running, but the next start goes back to the previous root, unless you run ${code("recab keep")}. On 1.0 a root that finishes starting becomes the default even when services failed.`,
+						rich`After a change has started and become the default, the other root holds the previous system: the way back, until you run ${code("recab copy")}.`,
 					],
 				},
 				{
@@ -35,13 +36,14 @@ export default {
 recab copy            # make the other root a copy of the booted root
 recab boot-other      # start the other root at the next boot, once
 recab boot-other --cancel
+recab keep            # make the booted root the boot default now (1.1 and later)
 recab update          # download a release and apply it to the other root
 recab settings reset ssh/sshd_config   # at the next boot, back to what the root ships
 recab settings restore before-3        # at the next boot, the settings from before update 3`,
 				},
 				{
 					type: "text",
-					content: rich`To change the system (software, not settings), write into ${code("/run/recab/other")} (Recipe does this), then run ${code("recab boot-other")} and reboot. If the other root finishes starting, it becomes the boot default and the root you came from is now the unlocked one. If it does not, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. A root that finishes starting with some services failed still becomes the default; to go back, run ${code("recab boot-other")} and restart. Whether ${code("recab update")} has been tested is in ${link("Updating your system", "/docs/updating")}.`,
+					content: rich`To change the system (software, not settings), run ${code("recab copy")} if the other root still holds an older system, write into ${code("/run/recab/other")} (Recipe does this), then run ${code("recab boot-other")} and reboot. If the other root finishes starting and nothing newly fails, it becomes the boot default and the root you came from is now the unlocked one. If it does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. Software you install for yourself goes into your own store and needs none of this. Whether ${code("recab update")} has been tested is in ${link("Updating your system", "/docs/updating")}.`,
 				},
 				{
 					type: "text",
@@ -49,7 +51,11 @@ recab settings restore before-3        # at the next boot, the settings from bef
 				},
 				{
 					type: "text",
-					content: rich`To start over from the running system, run ${code("recab copy")}. It overwrites the other root with a copy of the booted root, boot files included. When the other root cannot be mounted or copied into, its filesystem is created anew. Anything written into the other root before is gone.`,
+					content: rich`The root you came from now holds the previous system. You decide when to bring it up to date with ${code("recab copy")}: at once, after the new root has settled, or just before the next change. Until then ${code("recab boot-other")} and a restart take you back; after the copy the previous system is gone. ${code("recab update")} makes the same copy before it installs a release.`,
+				},
+				{
+					type: "text",
+					content: rich`${code("recab copy")} overwrites the other root with a copy of the booted root, boot files included. It is also how you throw away a change you have not started. When the other root cannot be mounted or copied into, its filesystem is created anew. Anything written into the other root before is gone.`,
 				},
 				{
 					type: "text",

@@ -16,7 +16,7 @@ export default {
 					rows: [
 						[
 							"System changes go into",
-							"The second copy",
+							"The other root",
 							"A new version",
 							"A new version",
 							"The running system",
@@ -80,8 +80,8 @@ export default {
 				{
 					type: "list",
 					items: [
-						rich`${bold("Mistakes land in the second copy.")} Your AI changes the system you aren't using, and you can compare the two before you restart.`,
-						rich`${bold("It comes back by itself.")} If the changed copy crashes while starting, the computer returns to the one that worked. If it hangs, restart it.`,
+						rich`${bold("Mistakes land in the other root.")} There are two root partitions. Your AI changes the one that isn't running, and you can compare the two before you restart.`,
+						rich`${bold("It comes back by itself.")} If the changed root crashes while starting, the computer returns to the one that worked. If it hangs, restart it.`,
 						rich`${bold("A recipe is short.")} It's one file that your AI can write and you can read.`,
 						rich`${bold("Builds are limited.")} They get only the files, network, memory and time the recipe lists.`,
 						rich`${bold("New versions don't wait for us.")} Your AI can update a recipe on the day a program comes out.`,
@@ -97,7 +97,7 @@ export default {
 					items: [
 						rich`${bold("Your AI knows them better.")} There are years of guides and answers about Arch, Fedora and NixOS, and very few about LevitateOS.`,
 						rich`${bold("They have far more packages.")} Here, your AI has to write many recipes itself, and some programs are hard to package.`,
-						rich`${bold("NixOS describes the whole system in files.")} Your AI can change those files, and you can go back through many versions, settings included. Our two copies share their settings.`,
+						rich`${bold("NixOS describes the whole system in files.")} Your AI can change those files, and you can go back through many versions, settings included. We keep one previous system, until you copy over it, and our two roots share their settings.`,
 						rich`${bold("They've been tested by many more people.")} LevitateOS is a preview, tested only in virtual machines so far.`,
 						rich`${bold("They're easier to install.")} Fedora has a graphical installer. Ours is a guide beside a terminal.`,
 					],
