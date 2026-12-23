@@ -122,8 +122,8 @@ export const DISTROS = [
 		isoFile: "emberos-1.3-x86_64.iso",
 		isoLabel: "EMBEROS",
 		kernel: {
-			localversion: "-ember-2",
-			version: "6.18.70",
+			localversion: "-ember",
+			version: "6.18.71",
 		},
 		loginPrompt: "emberos login:",
 		look: {
@@ -227,7 +227,7 @@ export const DISTROS = [
 		isoLabel: "LEVITATEOS",
 		kernel: {
 			localversion: "-levitate",
-			version: "7.3.10",
+			version: "7.3.11",
 		},
 		loginPrompt: "levitateos login:",
 		look: {
