@@ -47,9 +47,9 @@ export default {
 					ordered: true,
 					items: [
 						rich`Run ${code("recab status")} to see which root is booted and which is the other.`,
-						rich`Run ${code("recab copy")} if the other root still holds an older system, so the change starts from the system you are running. It erases what the other root held. Right after installation it is not needed: B already is a copy of A.`,
+						rich`If you make the change by hand and the other root still holds an older system, run ${code("recab copy")} first, so the change starts from the system you are running. It erases what the other root held. Right after installation it is not needed: B already is a copy of A.`,
 						rich`Write the change into the other root. Recipe writes system software there (${code("recipe --system")}); other system changes are edits in ${code("/run/recab/other")}. The booted root is never written to. Settings in ${code("/etc")} do not take this path: they are changed in place and apply to both roots.`,
-						rich`Run ${code("recab boot-other")} and reboot. The other root starts once.`,
+						rich`Run ${code("recab boot-other")} and reboot. The other root starts once. A root that lacks changes of the running one is older and is refused; ${code("recab boot-other --older")} starts it all the same.`,
 						"If it finishes starting and nothing newly fails, it becomes the boot default and the roles are swapped: the root you came from is now the unlocked one, and it still holds the previous system.",
 						rich`If it finishes starting but a service fails that worked before, it is held back: it keeps running, but the next start goes back to the previous root, unless you run ${code("recab keep")}. On 1.0 a root that finishes starting becomes the default even when services failed.`,
 						"If it does not finish starting, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts.",
@@ -57,7 +57,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`Recipe notices when ${code("recab copy")} overwrites its changes. It keeps a record of the system changes it wrote into the other root, and before its next system-scope command it compares the record with both roots' receipts. A change the booted root now holds was booted into and is forgotten. A change neither root holds was wiped, and Recipe writes exactly that system part into the other root again, not the whole install and never the packages installed for one user. Until that has succeeded, Recipe does not report the part as done.`,
+					content: rich`From 1.3 on, before a system change, when the other root is only behind the running one, Recipe has recab copy the running system over it first, so the change starts from the current system. ${code("recab copy-when days N")} waits N days instead, and ${code("recab copy-when before-change")} goes back. A change you drop with ${code("--discard-changes")} stays dropped: Recipe does not write it again.`,
 				},
 			],
 		},
@@ -66,23 +66,23 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`Say you changed root B, started it, and it is now the default. Root A still holds the previous system, as it was before the change. That is your way back: run ${code("recab boot-other")} and restart, and A becomes the default again.`,
+					content: rich`Say you changed root B, started it, and it is now the default. Root A still holds the previous system, as it was before the change. That is your way back: run ${code("recab boot-other --older")} and restart, and A becomes the default again. Before 1.3 there is no ${code("--older")}: run ${code("recab boot-other")}.`,
 				},
 				{
 					type: "text",
-					content: rich`A does not follow along by itself, and it is not a permanent spare. You decide when to bring it up to date with ${code("recab copy")}, which makes A a copy of B:`,
+					content: rich`A is not a permanent spare. Recipe's next system change brings it up to date first, unless you set ${code("recab copy-when days N")}. You can also copy at once by hand with ${code("recab copy")}, which makes A a copy of B. The way back lasts until the copy:`,
 				},
 				{
 					type: "list",
 					items: [
 						rich`${bold("At once")}: both roots hold the current system, and the change can no longer be undone by going back.`,
-						rich`${bold("After B has settled")}: use it for a few days first, and keep the way back until then.`,
-						rich`${bold("Just before the next change")}: the way back stays as long as possible. ${code("recab update")} makes this copy itself.`,
+						rich`${bold("After B has settled")}: use it for a few days first, and keep the way back until then. ${code("recab copy-when days N")} copies N days after a good start.`,
+						rich`${bold("Just before the next change")}: the way back stays as long as possible. This is the default: Recipe and ${code("recab update")} make this copy themselves.`,
 					],
 				},
 				{
 					type: "text",
-					content: rich`After the copy the previous system is gone. If you change A without copying first, you build on the previous system, without the changes you made in B. ${code("recab copy")} is also how you throw away a change that went wrong before you started it: anything written into the other root is overwritten.`,
+					content: rich`After the copy the previous system is gone. If you change A by hand without copying first, you build on the previous system, without the changes you made in B. ${code("recab copy")} refuses when the other root has changes of its own, made by Recipe or by hand. ${code("recab changes")} shows them for both roots, ${code("recab combine")} keeps them together with those of the booted root, and ${code("recab copy --discard-changes")} drops them. That is also how you throw away a change that went wrong before you started it.`,
 				},
 				{
 					type: "text",

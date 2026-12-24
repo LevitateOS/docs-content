@@ -172,7 +172,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`${code("recab copy")} overwrites the other root, so anything written into it before is gone. Use it before a change, so the change starts from the running system. After a change has started and become the default, the other root holds the previous system: you can go back to it until you run ${code("recab copy")} again. Apps you install for yourself go into your own store and need no restart. See ${link("A/B Roots", "/docs/atomic-updates")} for how a change lands.`,
+					content: rich`${code("recab copy")} overwrites the other root. Use it before a change you make by hand, so the change starts from the running system. From 1.3 on, Recipe does this itself, and ${code("recab copy")} refuses when the other root has changes of its own: ${code("recab combine")} keeps them, ${code("recab copy --discard-changes")} drops them. After a change has started and become the default, the other root holds the previous system: you can go back to it with ${code("recab boot-other --older")} until the next copy: yours, ${code("recab update")}'s, or Recipe's before its next system change. Apps you install for yourself go into your own store and need no restart. See ${link("A/B Roots", "/docs/atomic-updates")} for how a change lands.`,
 				},
 			],
 		},

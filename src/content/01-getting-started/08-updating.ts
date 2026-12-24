@@ -71,13 +71,13 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, the other root is still the previous system. You decide when to run that copy; after it, the previous system is gone. Pick it once with ${code("recab boot-other")} and restart; when it finishes starting it becomes the default again. It starts with your current settings. To also bring back the settings saved before the update, run ${code("recab settings restore before-SERIAL")} (${code("recab status")} names the saved ones); changes made since the update, such as a new password, are then undone.`,
+						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, or change system software with Recipe, the other root is still the previous system. From 1.3 on, Recipe copies the running system over it before its next system change, and after that copy the previous system is gone. Pick it once with ${code("recab boot-other --older")} (before 1.3: ${code("recab boot-other")}) and restart; when it finishes starting it becomes the default again. It starts with your current settings. To also bring back the settings saved before the update, run ${code("recab settings restore before-SERIAL")} (${code("recab status")} names the saved ones); changes made since the update, such as a new password, are then undone.`,
 					},
 					{
 						type: "command",
 						language: "bash",
 						description: "Go back to the previous root",
-						command: [`${root} recab status`, `${root} recab boot-other`, `${root} reboot`],
+						command: [`${root} recab status`, `${root} recab boot-other --older`, `${root} reboot`],
 					},
 					{
 						type: "text",
