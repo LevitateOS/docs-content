@@ -70,19 +70,19 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`A is not a permanent spare. Recipe's next system change brings it up to date first, unless you set ${code("recab copy-when days N")}. You can also copy at once by hand with ${code("recab copy")}, which makes A a copy of B. The way back lasts until the copy:`,
+					content: rich`A is not a permanent spare. ${code("recab copy")} makes A a copy of B. From 1.3 on, Recipe's next system change makes that copy first by itself, unless you set ${code("recab copy-when days N")}. Before 1.3 Recipe does not copy, so run ${code("recab copy")} yourself before the next change. The way back lasts until the copy:`,
 				},
 				{
 					type: "list",
 					items: [
 						rich`${bold("At once")}: both roots hold the current system, and the change can no longer be undone by going back.`,
-						rich`${bold("After B has settled")}: use it for a few days first, and keep the way back until then. ${code("recab copy-when days N")} copies N days after a good start.`,
-						rich`${bold("Just before the next change")}: the way back stays as long as possible. This is the default: Recipe and ${code("recab update")} make this copy themselves.`,
+						rich`${bold("After B has settled")}: use it for a few days first, and keep the way back until then. From 1.3 on, ${code("recab copy-when days N")} copies N days after a good start.`,
+						rich`${bold("Just before the next change")}: the way back stays as long as possible. From 1.3 on this is the default: Recipe and ${code("recab update")} make this copy themselves.`,
 					],
 				},
 				{
 					type: "text",
-					content: rich`After the copy the previous system is gone. If you change A by hand without copying first, you build on the previous system, without the changes you made in B. ${code("recab copy")} refuses when the other root has changes of its own, made by Recipe or by hand. ${code("recab changes")} shows them for both roots, ${code("recab combine")} keeps them together with those of the booted root, and ${code("recab copy --discard-changes")} drops them. That is also how you throw away a change that went wrong before you started it.`,
+					content: rich`After the copy the previous system is gone. If you change A by hand without copying first, you build on the previous system, without the changes you made in B. From 1.3 on, ${code("recab copy")} refuses when the other root has changes of its own, made by Recipe or by hand. ${code("recab changes")} shows them for both roots, ${code("recab combine")} keeps them together with those of the booted root, and ${code("recab copy --discard-changes")} drops them. That is also how you throw away a change that went wrong before you started it.`,
 				},
 				{
 					type: "text",
