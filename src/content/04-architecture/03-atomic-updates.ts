@@ -10,11 +10,6 @@ export default {
 			title: "Two Roots",
 			content: [
 				{
-					type: "note",
-					variant: "warning",
-					content: rich`On 1.0: an A/B install's ${code("/etc")} is read-only, so settings cannot be saved from the running system and the shared settings described on this page do not apply. To change one, run ${code("recab copy")} (the other root becomes a copy of the running system), edit the file under ${code("/run/recab/other/etc")}, run ${code("recab boot-other")}, and restart. Once that root finishes starting it is the default.`,
-				},
-				{
 					type: "text",
 					content: rich`Installation sets up root A and makes root B a copy of it. Both are bootable at first use, and A is the boot default.`,
 				},
@@ -36,57 +31,45 @@ export default {
 			],
 		},
 		{
-			title: "How a Change Lands",
+			title: "Changing the System",
 			content: [
-				{
-					type: "text",
-					content: rich`This is for changes to the system and for software installed for everyone. An app you install for yourself (${code("recipe install")} without administrator rights) goes into your own store: it works at once, with no other root and no restart.`,
-				},
 				{
 					type: "list",
 					ordered: true,
 					items: [
-						rich`Run ${code("recab status")} to see which root is booted and which is the other.`,
-						rich`If you make the change by hand and the other root still holds an older system, run ${code("recab copy")} first, so the change starts from the system you are running. It erases what the other root held. Right after installation it is not needed: B already is a copy of A.`,
-						rich`Write the change into the other root. Recipe writes system software there (${code("recipe --system")}); other system changes are edits in ${code("/run/recab/other")}. The booted root is never written to. Settings in ${code("/etc")} do not take this path: they are changed in place and apply to both roots.`,
-						rich`Run ${code("recab boot-other")} and reboot. The other root starts once. A root that lacks changes of the running one is older and is refused; ${code("recab boot-other --older")} starts it all the same.`,
-						"If it finishes starting and nothing newly fails, it becomes the boot default and the roles are swapped: the root you came from is now the unlocked one, and it still holds the previous system.",
-						rich`If it finishes starting but a service fails that worked before, it is held back: it keeps running, but the next start goes back to the previous root, unless you run ${code("recab keep")}. On 1.0 a root that finishes starting becomes the default even when services failed.`,
-						"If it does not finish starting, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts.",
+						rich`Change the other root. It is just open: with Recipe (${code("recipe --system")}), or by hand in ${code("/run/recab/other")}.`,
+						rich`Run ${code("recab boot-other")} and restart. The other root starts.`,
+						"If it works, it is now the root you use, and it is locked. The root you came from is now the open one.",
 					],
 				},
 				{
 					type: "text",
-					content: rich`From 1.3 on, before a system change, when the other root is only behind the running one, Recipe has recab copy the running system over it first, so the change starts from the current system. ${code("recab copy-when days N")} waits N days instead, and ${code("recab copy-when before-change")} goes back. A change you drop with ${code("--discard-changes")} stays dropped: Recipe does not write it again.`,
+					content: rich`If it does not finish starting, or a service fails that worked before, the next start goes back to the root you came from. A crash, or 30 minutes without finishing, restarts the computer by itself; at an error screen or a freeze, restart it. To keep a root whose service failed, run ${code("recab keep")} in it.`,
+				},
+				{
+					type: "text",
+					content: rich`Apps you install for yourself, and settings in ${code("/etc")}, need none of this.`,
 				},
 			],
 		},
 		{
-			title: "After the Change: the Previous System",
+			title: "Copying to the Other Root",
 			content: [
 				{
 					type: "text",
-					content: rich`Say you changed root B, started it, and it is now the default. Root A still holds the previous system, as it was before the change. That is your way back: run ${code("recab boot-other --older")} and restart, and A becomes the default again. Before 1.3 there is no ${code("--older")}: run ${code("recab boot-other")}.`,
+					content: rich`After a change the root you came from still holds the system from before it. That is your way back, until you copy.`,
 				},
 				{
 					type: "text",
-					content: rich`A is not a permanent spare. ${code("recab copy")} makes A a copy of B. From 1.3 on, Recipe's next system change makes that copy first by itself, unless you set ${code("recab copy-when days N")}. Before 1.3 Recipe does not copy, so run ${code("recab copy")} yourself before the next change. The way back lasts until the copy:`,
-				},
-				{
-					type: "list",
-					items: [
-						rich`${bold("At once")}: both roots hold the current system, and the change can no longer be undone by going back.`,
-						rich`${bold("After B has settled")}: use it for a few days first, and keep the way back until then. From 1.3 on, ${code("recab copy-when days N")} copies N days after a good start.`,
-						rich`${bold("Just before the next change")}: the way back stays as long as possible. From 1.3 on this is the default: Recipe and ${code("recab update")} make this copy themselves.`,
-					],
+					content: rich`${code("recab copy")} makes the other root a copy of the running one. Run it whenever you like. If the other root has changes of its own, they are merged in and kept. When both roots changed the same thing, it lists them and waits until you say which one to keep, with ${code("--take A ID")} or ${code("--take B ID")}. ${code("recab copy --dry-run")} shows what it would do.`,
 				},
 				{
 					type: "text",
-					content: rich`After the copy the previous system is gone. If you change A by hand without copying first, you build on the previous system, without the changes you made in B. From 1.3 on, ${code("recab copy")} refuses when the other root has changes of its own, made by Recipe or by hand. ${code("recab changes")} shows them for both roots, ${code("recab combine")} keeps them together with those of the booted root, and ${code("recab copy --discard-changes")} drops them. That is also how you throw away a change that went wrong before you started it.`,
+					content: rich`Starting a root that lacks changes of the running one gets you the older system, so ${code("recab boot-other")} warns you first and lists what is missing. ${code("recab boot-other --older")} starts it.`,
 				},
 				{
 					type: "text",
-					content: rich`From 1.1 on, ${code("recab copy")}, ${code("recab update")} and Recipe's system changes refuse while the running root is not the default yet and the other root can be started: until then the other root is the one that starts if this one fails.`,
+					content: rich`${code("recab changes")} shows what each root has that the other lacks: what was installed with Recipe, and what was changed by hand.`,
 				},
 			],
 		},
@@ -116,7 +99,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`Updates use the same path. A release is signed and named ${code("1.0")}, ${code("1.1")} and so on. ${code("recab update")} downloads it, makes the other root a copy of the booted one, lets Recipe apply the release there and starts that root once. A daily check only shows a notice that a release exists; nothing is downloaded or installed until you ask. Mutable installations are updated by the Updater app instead, since they have no other root. Software you installed yourself keeps updating from the Recipe catalog. Whether each path has been tested, and the steps, are in ${link("Updating your system", "/docs/updating")}.`,
+					content: rich`Updates use the same path. A release is signed and named ${code("1.0")}, ${code("1.1")} and so on. ${code("recab update")} downloads it, copies the running root to the other one, lets Recipe apply the release there and starts that root once. A daily check only shows a notice that a release exists; nothing is downloaded or installed until you ask. Mutable installations are updated by the Updater app instead, since they have no other root. Software you installed yourself keeps updating from the Recipe catalog. Whether each path has been tested, and the steps, are in ${link("Updating your system", "/docs/updating")}.`,
 				},
 			],
 		},
@@ -129,7 +112,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`A root that finishes starting while a service fails that worked on the default root is held back (from 1.1 on). It stays running, nothing restarts, and the next start goes back to the default. ${code("recab status")} says "held back" and names the services. Run ${code("recab keep")} to make the running root the default anyway, for example when the service needs hardware this computer does not have. On 1.0 a root that finishes starting becomes the default even when services failed. There, run ${code("recab boot-other")} and restart to go back.`,
+					content: rich`A root that finishes starting while a service fails that worked on the default root is held back. It stays running, nothing restarts, and the next start goes back to the default. ${code("recab status")} says "held back" and names the services. Run ${code("recab keep")} to make the running root the default anyway, for example when the service needs hardware this computer does not have.`,
 				},
 			],
 		},

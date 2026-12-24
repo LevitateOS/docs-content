@@ -153,7 +153,7 @@ export default distroPage((d) => ({
 							answer: [
 								{
 									type: "text",
-									content: rich`The boot default is the root that last finished starting. When the other root does not finish starting, the next boot starts the previous root again. From 1.1 on, the same happens when it did start but a service failed that worked before: ${code("recab status")} says "held back" and names it, and ${code("recab keep")}, run on that root, makes it the default anyway. ${code("recab status")} shows which root is booted, which is the other and what boots next; ${code("recab health")} shows how startup ended. To start over from the running system, run ${code("recab copy")}: it overwrites the other root with a copy of the booted root. From 1.3 on, when the other root has changes of its own, it refuses until you add ${code("--discard-changes")}, which drops them.`,
+									content: rich`The next start goes back to the root you came from. The same happens when a service failed that worked before: ${code("recab status")} says "held back" and names it, and ${code("recab keep")}, run in that root, keeps it anyway. ${code("recab health")} shows how startup ended. The other root is still open, so you can repair it in ${code("/run/recab/other")} and try again.`,
 								},
 								{
 									type: "command",

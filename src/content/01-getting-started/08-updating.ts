@@ -51,13 +51,8 @@ export default distroPage((d) => {
 				title: "A/B Installations",
 				content: [
 					{
-						type: "note",
-						variant: "warning",
-						content: rich`On 1.0: an A/B install's ${code("/etc")} is read-only, so the shared settings and the saved-settings restore described on this page do not apply. To change a setting, run ${code("recab copy")} (the other root becomes a copy of the running system), edit the file under ${code("/run/recab/other/etc")}, run ${code("recab boot-other")}, and restart. Once that root finishes starting it is the default.`,
-					},
-					{
 						type: "text",
-						content: rich`${code("recab update")} downloads the release and checks its signature, makes the other root a copy of the booted root, applies the release there and starts that root once at the next boot. The root you are running is not changed.`,
+						content: rich`${code("recab update")} downloads the release and checks its signature, copies the running root to the other one, applies the release there and starts that root once at the next boot. The root you are running is not changed.`,
 					},
 					{
 						type: "command",
@@ -67,11 +62,11 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`The updated root becomes the boot default once it finishes starting and nothing newly fails. If it finishes starting but a service fails that worked before the update, it is held back: it keeps running, but the next start goes back to the previous root, unless you run ${code("recab keep")}. On 1.0 it becomes the default even when services failed. If it does not finish starting, the computer goes back to the root that last started: by itself after a crash, or when startup does not finish within 30 minutes. If it stops at an error screen or freezes, restart it, and the previous root starts.`,
+						content: rich`If the updated root does not finish starting, or a service fails that worked before, the next start goes back to the root you came from. A crash, or 30 minutes without finishing, restarts the computer by itself; at an error screen or a freeze, restart it. To keep a root whose service failed, run ${code("recab keep")} in it.`,
 					},
 					{
 						type: "text",
-						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, or change system software with Recipe, the other root is still the previous system. From 1.3 on, Recipe copies the running system over it before its next system change, and after that copy the previous system is gone. Pick it once with ${code("recab boot-other --older")} (before 1.3: ${code("recab boot-other")}) and restart; when it finishes starting it becomes the default again. It starts with your current settings. To also bring back the settings saved before the update, run ${code("recab settings restore before-SERIAL")} (${code("recab status")} names the saved ones); changes made since the update, such as a new password, are then undone.`,
+						content: rich`To go back after an update that did start: until you run ${code("recab copy")} or another update, the other root still holds the system from before it. Pick it with ${code("recab boot-other --older")} and restart. It starts with your current settings. To also bring back the settings saved before the update, run ${code("recab settings restore before-SERIAL")} (${code("recab status")} names the saved ones); changes made since the update, such as a new password, are then undone.`,
 					},
 					{
 						type: "command",

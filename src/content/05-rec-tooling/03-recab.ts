@@ -14,10 +14,9 @@ export default {
 					type: "list",
 					items: [
 						rich`The booted root is locked: read-only, with its block device read-only. Its ${code("/etc")} is writable: the computer's settings, one set shared by both roots and kept across every copy and update (${code("/var/lib/recab/etc/upper")}).`,
-						rich`The other root is unlocked: writable, mounted read-write at ${code("/run/recab/other")}. System changes are made there. Recipe writes system software into it.`,
+						rich`The other root is unlocked: writable, mounted read-write at ${code("/run/recab/other")}. It is just open: Recipe writes system software there, and you can change anything in it by hand.`,
 						rich`Boot the other root and the roles swap. Nothing else decides which is which.`,
-						rich`The boot default is the root that last finished starting. A root that does not finish starting is not booted again by default: the machine starts the previous root again. If one finishes starting but a service fails that worked before, it is held back: it keeps running, but the next start goes back to the previous root, unless you run ${code("recab keep")}. On 1.0 a root that finishes starting becomes the default even when services failed.`,
-						rich`After a change has started and become the default, the other root holds the previous system: the way back with ${code("recab boot-other --older")}, until the next copy.`,
+						rich`If the root you boot does not finish starting, or a service fails that worked before, the next start goes back to the root you came from. A crash, or 30 minutes without finishing, restarts the computer by itself; at an error screen or a freeze, restart it. To keep a root whose service failed, run ${code("recab keep")} in it.`,
 					],
 				},
 				{
@@ -33,21 +32,19 @@ export default {
 					type: "code",
 					language: "bash",
 					content: `recab status          # which root is booted, the other one, what boots next
-recab changes         # what each root has that the other lacks (1.3 and later)
-recab copy            # make the other root a copy of the booted root
-recab combine         # the same, and keep what only the other root has (1.3 and later)
-recab copy-when days 7  # copy a root that is behind after 7 days, not before a change (1.3 and later)
-recab boot-other      # start the other root at the next boot, once
-recab boot-other --older  # the same, when the other root is the older one (1.3 and later)
+recab changes         # what each root has that the other lacks
+recab copy            # copy the running root to the other one; changes made there are merged in
+recab boot-other      # start the other root at the next boot
+recab boot-other --older  # the same, when it lacks changes of the running root
 recab boot-other --cancel
-recab keep            # make the booted root the boot default now (1.1 and later)
+recab keep            # keep the running root, although a service failed
 recab update          # download a release and apply it to the other root
 recab settings reset ssh/sshd_config   # at the next boot, back to what the root ships
 recab settings restore before-3        # at the next boot, the settings from before update 3`,
 				},
 				{
 					type: "text",
-					content: rich`To change the system (software, not settings), write into ${code("/run/recab/other")} (Recipe does this; before a change by hand, run ${code("recab copy")} if the other root still holds an older system), then run ${code("recab boot-other")} and reboot. If the other root finishes starting and nothing newly fails, it becomes the boot default and the root you came from is now the unlocked one. If it does not finish starting, the computer goes back to the previous root: by itself after a crash or after 30 minutes without finishing, or when you restart it from an error screen or a freeze. Software you install for yourself goes into your own store and needs none of this. Whether ${code("recab update")} has been tested is in ${link("Updating your system", "/docs/updating")}.`,
+					content: rich`Change the other root, with Recipe or by hand in ${code("/run/recab/other")}, run ${code("recab boot-other")} and restart. If it works, it is the root you use from then on. Software you install for yourself goes into your own store and needs none of this. Whether ${code("recab update")} has been tested is in ${link("Updating your system", "/docs/updating")}.`,
 				},
 				{
 					type: "text",
@@ -55,11 +52,11 @@ recab settings restore before-3        # at the next boot, the settings from bef
 				},
 				{
 					type: "text",
-					content: rich`The root you came from now holds the previous system. From 1.3 on, when it is only behind, Recipe has recab copy the running system over it before its next system change. ${code("recab copy-when days N")} copies N days after a good start instead. You can also run ${code("recab copy")} at once. Until the copy, ${code("recab boot-other --older")} and a restart take you back; after the copy the previous system is gone. ${code("recab update")} makes the same copy before it installs a release.`,
+					content: rich`${code("recab copy")} makes the other root a copy of the running one. Run it whenever you like. If the other root has changes of its own, they are merged in and kept. When both roots changed the same thing, it lists them and waits until you say which one to keep, with ${code("--take A ID")} or ${code("--take B ID")}. ${code("recab copy --dry-run")} shows what it would do.`,
 				},
 				{
 					type: "text",
-					content: rich`${code("recab copy")} overwrites the other root with a copy of the booted root, boot files included. When the other root cannot be mounted or copied into, its filesystem is created anew. It refuses when the other root has changes of its own, made by Recipe or by hand: ${code("recab combine")} keeps them, ${code("recab copy --discard-changes")} drops them, which is how you throw away a change you have not started. ${code("recab combine")} needs you to pick a side (${code("--take A|B ID")}) for what both roots changed differently; ${code("recab combine --dry-run")} shows the plan.`,
+					content: rich`Until you copy, the root you came from holds the system from before your change: ${code("recab boot-other --older")} and a restart take you back. That is the one time recab warns you: when the other root lacks changes of the running one.`,
 				},
 				{
 					type: "text",

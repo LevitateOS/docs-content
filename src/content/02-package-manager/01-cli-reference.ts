@@ -131,7 +131,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`${code("--system")} changes the system instead. On an A/B installation it writes into the other, unlocked root and never into the booted one; on a mutable installation, which has one root, it writes into the running root with a receipt. ${code("recab copy")} overwrites the other root, and with it the system changes Recipe wrote there. Recipe keeps a record of those changes. Before the next system-scope command it compares the record with both roots' receipts, writes exactly the wiped system parts into the other root again, and does not report a part as done until that has succeeded. It does not redo the whole install and never touches the packages in a user's own store.`,
+					content: rich`${code("--system")} changes the system instead. On an A/B installation it writes into the other, unlocked root and never into the booted one; on a mutable installation, which has one root, it writes into the running root with a receipt. It never touches the packages in a user's own store.`,
 				},
 				{
 					type: "code",
