@@ -34,6 +34,7 @@ export default {
 					content: `recab status          # which root is booted, the other one, what boots next
 recab changes         # what each root has that the other lacks
 recab copy            # copy the running root to the other one; changes made there are merged in
+recab copy --fresh    # the same, but throw away the changes made there
 recab boot-other      # start the other root at the next boot
 recab boot-other --older  # the same, when it lacks changes of the running root
 recab boot-other --cancel
@@ -52,7 +53,7 @@ recab settings restore before-3        # at the next boot, the settings from bef
 				},
 				{
 					type: "text",
-					content: rich`${code("recab copy")} makes the other root a copy of the running one. Run it whenever you like. If the other root has changes of its own, they are merged in and kept. When both roots changed the same thing, it lists them and waits until you say which one to keep, with ${code("--take A ID")} or ${code("--take B ID")}. ${code("recab copy --dry-run")} shows what it would do.`,
+					content: rich`${code("recab copy")} makes the other root a copy of the running one. Run it whenever you like. If the other root has changes of its own, they are merged in and kept. When both roots changed the same thing, it lists them and waits until you say which one to keep, with ${code("--take A ID")} or ${code("--take B ID")}. ${code("recab copy --dry-run")} shows what it would do. To throw them away instead, for example after a bad change, run ${code("recab copy --fresh")}: the other root becomes exactly the running one.`,
 				},
 				{
 					type: "text",

@@ -153,7 +153,7 @@ export default distroPage((d) => ({
 							answer: [
 								{
 									type: "text",
-									content: rich`The next start goes back to the root you came from. The same happens when a service failed that worked before: ${code("recab status")} says "held back" and names it, and ${code("recab keep")}, run in that root, keeps it anyway. ${code("recab health")} shows how startup ended. The other root is still open, so you can repair it in ${code("/run/recab/other")} and try again.`,
+									content: rich`The next start goes back to the root you came from. The same happens when a service failed that worked before: ${code("recab status")} says "held back" and names it, and ${code("recab keep")}, run in that root, keeps it anyway. ${code("recab health")} shows how startup ended. The other root is still open, so you can repair it in ${code("/run/recab/other")} and try again. To drop the change instead, run ${code("recab copy --fresh")}: the other root becomes exactly the running one.`,
 								},
 								{
 									type: "command",
