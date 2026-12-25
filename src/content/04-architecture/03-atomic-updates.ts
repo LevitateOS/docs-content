@@ -61,7 +61,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`${code("recab copy")} makes the other root a copy of the running one. Run it whenever you like. If the other root has changes of its own, they are merged in and kept. When both roots changed the same thing, it lists them and waits until you say which one to keep, with ${code("--take A ID")} or ${code("--take B ID")}. ${code("recab copy --dry-run")} shows what it would do. To throw them away instead, for example after a bad change, run ${code("recab copy --fresh")}: the other root becomes exactly the running one.`,
+					content: rich`${code("recab copy")} makes the other root a copy of the running one. Run it whenever you like. If the other root has changes of its own, they are merged in and kept. When both roots changed the same thing differently, it lists each one with its ID and writes nothing. Run it again and say which one to keep, with ${code("--take A ID")} or ${code("--take B ID")}. ${code("recab copy --dry-run")} shows what it would do. To throw them away instead, for example after a bad change, run ${code("recab copy --fresh")}: the other root becomes exactly the running one.`,
 				},
 				{
 					type: "text",
