@@ -31,7 +31,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`Like the desktop systems, EmberOS installs its default set through Recipe during installation, from the release's category parts: ${ember.desktop.recipes.join(", ")}. NetworkManager brings wired networking up (a headless server carries no laptop WiFi/Bluetooth stack), ${code("firewalld")} is the firewall, ${code("man-db")} the manuals, the filesystems group carries the server tools (XFS, LVM, mdadm, parted, exFAT) that Rocky Linux packages, and ${code("backup")} installs ${code("restic")} for encrypted, versioned backups. Generic command-line recipes in the catalog (${code("ripgrep")}, ${code("bat")}, ${code("jq")}, ${code("btop")}, ${code("fzf")} and the rest) install on EmberOS exactly as on LevitateOS; desktop-only recipes are not offered there.`,
+					content: rich`Like the desktop systems, EmberOS installs its default set through Recipe during installation, from the release's category parts: ${ember.desktop.recipes.join(", ")}. NetworkManager brings wired networking up (a headless server carries no laptop WiFi/Bluetooth stack), ${code("recfirewall")} is the firewall (one file, ${code("/etc/recfirewall.toml")}, says what may come in, from where and why), ${code("man-db")} the manuals, the filesystems group carries the server tools (XFS, LVM, mdadm, parted, exFAT) that Rocky Linux packages, and ${code("backup")} installs ${code("restic")} for encrypted, versioned backups. Generic command-line recipes in the catalog (${code("ripgrep")}, ${code("bat")}, ${code("jq")}, ${code("btop")}, ${code("fzf")} and the rest) install on EmberOS exactly as on LevitateOS; desktop-only recipes are not offered there.`,
 				},
 				{
 					type: "text",
@@ -48,7 +48,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`The ${code("recweb")} web console is the Recipe group ${code("web-console")}, part of the default set, so it can be removed like any other group: its socket is enabled and the service starts on first connection to port 9090. In a browser it covers Recipe, ${code("recab")}, ${code("recupdate")}, services, logs, disks, network, the firewall and a terminal. The public firewall zone leaves port 9090 closed by default; the group installs a ${code("recweb")} firewalld service definition, and an administrator opens it only on a trusted network (${code("firewall-cmd --zone=trusted --add-service=recweb --permanent && firewall-cmd --reload")}) or reaches it through an SSH tunnel. Removing web-console leaves the port closed and nothing listening.`,
+					content: rich`The ${code("recweb")} web console is the Recipe group ${code("web-console")}, part of the default set, so it can be removed like any other group: its socket is enabled and the service starts on first connection to port 9090. In a browser it covers Recipe, ${code("recab")}, ${code("recupdate")}, services, logs, disks, network, the firewall and a terminal. The firewall leaves port 9090 closed by default; an administrator opens it for private addresses (${code('sudo recfirewall change open 9090/tcp --from private --why "Web console"')}) or reaches it through an SSH tunnel. After web-console is removed nothing listens there; an opening you made stays until you close it (${code("sudo recfirewall change close 9090/tcp")}).`,
 				},
 				{
 					type: "text",
