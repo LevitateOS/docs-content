@@ -111,7 +111,7 @@ echo 'export PATH=/usr/lib/gnu-coreutils/bin:$PATH' > /etc/profile.d/zz-gnu-core
 			content: [
 				{
 					type: "text",
-					content: rich`On LevitateOS and EmberOS ${code("sudo")}, ${code("sudoedit")} and ${code("visudo")} are ${link("sudo-rs", "https://github.com/trifectatechfoundation/sudo-rs")}, the sudo written in Rust. It reads the same ${code("/etc/sudoers")} and ${code("/etc/sudoers.d")}. Check a change with ${code("visudo -c")}: it names each line that sudo-rs does not support. sudo-rs skips such a line and follows the others, with a message at each use. AcornOS has ${code("doas")}.`,
+					content: rich`On LevitateOS and EmberOS ${code("sudo")}, ${code("sudoedit")} and ${code("visudo")} are ${link("sudo-rs", "https://github.com/trifectatechfoundation/sudo-rs")}, the sudo written in Rust. It reads the same ${code("/etc/sudoers")} and ${code("/etc/sudoers.d")}. Check a change with ${code("visudo -c")}: it names each line that sudo-rs does not support. sudo-rs skips such a line and follows the others, with a message at each use. AcornOS has ${code("doas")}. AcornOS 1.1 has no sudo; a newer AcornOS also has sudo-rs, with a rule in ${code("/etc/sudoers")} for the wheel group, which the AI's root uses. There, taking rights away means changing both ${code("/etc/doas.conf")} and ${code("/etc/sudoers")}.`,
 				},
 				{
 					type: "list",

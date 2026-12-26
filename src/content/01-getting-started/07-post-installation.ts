@@ -50,6 +50,14 @@ export default distroPage((d) => ({
 					type: "text",
 					content: rich`Enabling a service writes to ${code("/etc")}, which is writable on A/B installations too (see Settings below), so it works the same on both kinds of installation.`,
 				},
+				...(d.profile.init === "openrc"
+					? [
+							{
+								type: "text" as const,
+								content: rich`The system log is ${code("/var/log/messages")}.`,
+							},
+						]
+					: []),
 			],
 		},
 		{
@@ -67,7 +75,7 @@ export default distroPage((d) => ({
 					type: "text",
 					content:
 						d.profile.libc === "musl"
-							? rich`A local certificate authority goes into ${code("/usr/local/share/ca-certificates")}, which is part of the root: add it in the other root, as a system change.`
+							? rich`A local certificate authority goes into ${code("/etc/ca-certificates/local")} as a ${code(".crt")} file in PEM form. It is a setting: it is added to the trust store at every boot, and ${code(`${admin(d)} update-ca-certificates`)} applies it at once. AcornOS 1.1 does not read this folder: there the file goes into ${code("/usr/local/share/ca-certificates")}, which is part of the root, so add it in the other root, as a system change.`
 							: rich`A local certificate authority goes into ${code("/etc/pki/ca-trust/source/anchors")}. It is a setting: the certificates there are added to the trust store at every boot.`,
 				},
 				{
