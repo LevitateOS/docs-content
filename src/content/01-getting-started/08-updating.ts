@@ -114,7 +114,7 @@ export default distroPage((d) => {
 							content: [
 								{
 									type: "text" as const,
-									content: rich`An update keeps the boot options the system had. A fresh EmberOS 1.2 install starts with ${code("audit=1")} and ${code("lockdown=integrity")}. To get the same on a system you updated, add both to the ${code("options")} line of every ${code(".conf")} file in ${code("/boot/loader/entries/")}, then restart. An A/B install has several of these files for each root.`,
+									content: rich`An update keeps the boot options the system had. A fresh install of EmberOS 1.2 or later starts with ${code("audit=1")} and ${code("lockdown=integrity")}. To get the same on a system you updated, add both to the ${code("options")} line of every ${code(".conf")} file in ${code("/boot/loader/entries/")}, then restart. An A/B install has several of these files for each root.`,
 								},
 							],
 						},
