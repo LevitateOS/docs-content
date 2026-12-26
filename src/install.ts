@@ -201,8 +201,9 @@ export const EXAMPLE_DISK: DiskResult = {
 
 /** Example values for the configuration step: the user picks their own. */
 export const EXAMPLE_SETUP = {
-	timezone: "Europe/Brussels",
+	timezone: "Europe/Amsterdam",
 	locale: "en_US.UTF-8",
+	formats: "nl_NL.UTF-8",
 	keymap: "us",
 	user: "yourname",
 } as const;
@@ -243,13 +244,20 @@ export const commands = {
 		`recsetup inspect --root ${shellQuote(target)}${json ? " --json" : ""}`,
 	configure: (
 		target: string,
-		choice: { timezone?: string; locale?: string; keymap?: string; hostname?: string },
+		choice: {
+			timezone?: string;
+			locale?: string;
+			formats?: string;
+			keymap?: string;
+			hostname?: string;
+		},
 		verb: "apply" | "plan" = "apply",
 	) =>
 		[
 			`recsetup ${verb} --root ${shellQuote(target)}`,
 			choice.timezone && `--timezone ${shellQuote(choice.timezone)}`,
 			choice.locale && `--locale ${shellQuote(choice.locale)}`,
+			choice.formats && `--formats ${shellQuote(choice.formats)}`,
 			choice.keymap && `--keymap ${shellQuote(choice.keymap)}`,
 			choice.hostname && `--hostname ${shellQuote(choice.hostname)}`,
 		]

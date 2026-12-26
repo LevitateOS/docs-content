@@ -70,14 +70,14 @@ export default {
 					language: "bash",
 					description: "Preview the configuration (changes nothing)",
 					command:
-						"recsetup plan --root /mnt --timezone Europe/Amsterdam --locale en_US.UTF-8 --keymap us --hostname mypc --root-password --user yourname",
+						"recsetup plan --root /mnt --timezone Europe/Amsterdam --locale en_US.UTF-8 --formats nl_NL.UTF-8 --keymap us --hostname mypc --root-password --user yourname",
 				},
 				{
 					type: "command",
 					language: "bash",
 					description: "Apply it; the passwords come from stdin, one name:password line each",
 					command: `read -rs -p "root password: " RP; echo; read -rs -p "yourname password: " UP; echo
-printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --timezone Europe/Amsterdam --locale en_US.UTF-8 --keymap us --hostname mypc --root-password --user yourname --passwords-stdin`,
+printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --timezone Europe/Amsterdam --locale en_US.UTF-8 --formats nl_NL.UTF-8 --keymap us --hostname mypc --root-password --user yourname --passwords-stdin`,
 				},
 				{
 					type: "command",
@@ -109,6 +109,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 					content: `{
   "timezone": "Europe/Amsterdam",
   "locale": "en_US.UTF-8",
+  "formats": "nl_NL.UTF-8",
   "keymap": "us",
   "hostname": "mypc",
   "root_password": true,
@@ -138,7 +139,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 			content: [
 				{
 					type: "text",
-					content: rich`${code("recsetup")} reads the target, not the live system: the init system from ${code("openrc-run")} or ${code("/usr/lib/systemd/systemd")}, the libc from musl's loader, and each command from what the target ships. ${code("inspect --json")} reports what it found. The machine settings (time zone, locale, keymap, hostname, users, machine id and services) are applied by the target's own setup program, ${code("/usr/libexec/recipe-system-setup")}, which the system recipe installs; recsetup checks each choice and runs it through ${code("recchroot")}. The bootloader and boot entries are recsetup's and ${code("recab")}'s.`,
+					content: rich`${code("recsetup")} reads the target, not the live system: the init system from ${code("openrc-run")} or ${code("/usr/lib/systemd/systemd")}, the libc from musl's loader, and each command from what the target ships. ${code("inspect --json")} reports what it found. The machine settings (time zone, locale, formats, keymap, hostname, users, machine id and services) are applied by the target's own setup program, ${code("/usr/libexec/recipe-system-setup")}, which the system recipe installs; recsetup checks each choice and runs it through ${code("recchroot")}. The bootloader and boot entries are recsetup's and ${code("recab")}'s.`,
 				},
 				{
 					type: "table",
@@ -149,6 +150,11 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 							"Locale",
 							"LANG in /etc/locale.conf (systemd reads it itself)",
 							"LANG in /etc/locale.conf (exported by /etc/profile.d/locale.sh)",
+						],
+						[
+							"Formats",
+							"LC_TIME, LC_NUMERIC, LC_MONETARY and five more in /etc/locale.conf",
+							"Same",
 						],
 						[
 							"Keymap",

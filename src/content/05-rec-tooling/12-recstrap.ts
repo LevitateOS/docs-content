@@ -154,6 +154,7 @@ export default {
 						commands.configure(t, {
 							timezone: EXAMPLE_SETUP.timezone,
 							locale: EXAMPLE_SETUP.locale,
+							formats: EXAMPLE_SETUP.formats,
 						}),
 						"",
 						"# Set the root password (root is locked by default)",

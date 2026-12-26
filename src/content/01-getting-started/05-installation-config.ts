@@ -12,7 +12,11 @@ import { DESKTOP_NAME, network, pageLink } from "../../pages";
 
 const SLUG = "installation-config";
 const target = EXAMPLE_DISK.target;
-const choice = { timezone: EXAMPLE_SETUP.timezone, locale: EXAMPLE_SETUP.locale };
+const choice = {
+	timezone: EXAMPLE_SETUP.timezone,
+	locale: EXAMPLE_SETUP.locale,
+	formats: EXAMPLE_SETUP.formats,
+};
 
 export default distroPage((d) => ({
 	title: guideTitle(SLUG),
@@ -70,15 +74,15 @@ export default distroPage((d) => ({
 				{
 					type: "command",
 					language: "bash",
-					description: "Apply timezone, locale and keymap",
+					description: "Apply timezone, locale, formats and keymap",
 					command: commands.configure(target, { ...choice, keymap: EXAMPLE_SETUP.keymap }),
 				},
 				{
 					type: "text",
 					content: [
-						...rich`Choose values listed by ${code("recsetup inspect")}. `,
+						...rich`Choose values listed by ${code("recsetup inspect")}. ${code("--locale")} is the language; ${code("--formats")} is the locale for dates, numbers and currency, here Dutch ones on an English system. `,
 						...(d.profile.libc === "musl"
-							? rich`musl compiles no locales, so the locale only sets ${code("LANG")} in ${code("/etc/locale.conf")}. `
+							? rich`musl compiles no locales, so these only set ${code("LANG")} and the ${code("LC_")} names in ${code("/etc/locale.conf")}. `
 							: []),
 						...rich`The keymap is the console layout the system loads at boot; leave ${code("--keymap")} out for the US layout.`,
 					],

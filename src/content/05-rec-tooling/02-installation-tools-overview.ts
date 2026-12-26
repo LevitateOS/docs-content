@@ -80,6 +80,7 @@ export default {
 							command: commands.configure(t, {
 								timezone: EXAMPLE_SETUP.timezone,
 								locale: EXAMPLE_SETUP.locale,
+								formats: EXAMPLE_SETUP.formats,
 							}),
 							description: "Apply the machine settings",
 						},
