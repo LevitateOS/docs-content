@@ -196,7 +196,7 @@ export default {
 									type: "list",
 									items: [
 										rich`${bold("systemd-boot everywhere")} - no GRUB or isolinux`,
-										rich`${bold("Live ISO")}: Unified Kernel Images built by ${code("reciso")}, each one PE binary holding the kernel, initramfs and command line, which systemd-boot finds on its own`,
+										rich`${bold("Live ISO")}: Unified Kernel Images built by ${code("reciso")}, each one PE binary holding the kernel, initramfs and command line, each started by its own systemd-boot menu entry`,
 										rich`${bold("Installed system")}: one boot entry per root, A and B, each naming its own kernel and initramfs. The boot default is the root that last finished starting`,
 									],
 								},

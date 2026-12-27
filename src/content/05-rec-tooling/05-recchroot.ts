@@ -118,7 +118,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`The tool refuses host system directories as a target. The list is ${code("PROTECTED_PATHS")} in ${code("tools/recstrap/src/guard.rs")}.`,
+					content: rich`The tool refuses host system directories as a target. The list is ${code("PROTECTED_PATHS")} in ${code("tools/recstrap/target-root/src/lib.rs")}.`,
 				},
 			],
 		},

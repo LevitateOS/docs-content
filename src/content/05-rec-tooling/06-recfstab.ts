@@ -40,7 +40,7 @@ export default {
 				{
 					type: "command",
 					language: "bash",
-					description: "Generate fstab with UUIDs (default)",
+					description: "Generate fstab with PARTUUIDs (default)",
 					command: "recfstab /mnt >> /mnt/etc/fstab",
 				},
 				{
@@ -52,8 +52,8 @@ export default {
 				{
 					type: "command",
 					language: "bash",
-					description: "Generate fstab with partition UUIDs",
-					command: "recfstab -p /mnt >> /mnt/etc/fstab",
+					description: "Generate fstab with filesystem UUIDs",
+					command: "recfstab -U /mnt >> /mnt/etc/fstab",
 				},
 				{
 					type: "command",
@@ -74,13 +74,13 @@ export default {
 					type: "code",
 					language: "bash",
 					content: `# /dev/nvme0n1p2
-UUID=a1b2c3d4-e5f6-7890-abcd-ef1234567890	/	ext4	relatime	0	1
+PARTUUID=a1b2c3d4-e5f6-7890-abcd-ef1234567890	/	ext4	relatime	0	1
 
 # /dev/nvme0n1p1
-UUID=ABCD-1234	/boot	vfat	relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro	0	0
+PARTUUID=b2c3d4e5-f6a7-8901-bcde-f12345678901	/boot	vfat	relatime,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro,umask=0077	0	0
 
 # /dev/nvme0n1p4
-UUID=0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0	/var	ext4	relatime	0	2`,
+PARTUUID=0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0	/var	ext4	relatime	0	2`,
 				},
 				{
 					type: "text",
@@ -95,9 +95,14 @@ UUID=0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0	/var	ext4	relatime	0	2`,
 					type: "table",
 					headers: ["Type", "Flag", "Example", "Use Case"],
 					rows: [
-						["UUID", "(default)", "UUID=a1b2c3d4-...", "Most reliable for single-disk systems"],
+						[
+							"PARTUUID",
+							"(default), -p",
+							"PARTUUID=a1b2c3d4-...",
+							"What the boot entries use; survives reformatting",
+						],
+						["UUID", "-U", "UUID=a1b2c3d4-...", "The filesystem UUID"],
 						["LABEL", "-L", "LABEL=ROOT_A", "Human-readable if you label filesystems"],
-						["PARTUUID", "-p", "PARTUUID=12345678-01", "GPT partition UUID, survives reformatting"],
 						["PARTLABEL", "-t", "PARTLABEL=EFI", "GPT partition label if set during partitioning"],
 					],
 				},
@@ -117,6 +122,7 @@ UUID=0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0	/var	ext4	relatime	0	2`,
 						rich`${code("rw")} - the default`,
 						rich`${code("seclabel")} - SELinux runtime state`,
 						rich`${code("subvolid=<id>")} - changes when a btrfs subvolume is recreated, while ${code("subvol=<path>")} is preserved`,
+						rich`${code("fmask=")}, ${code("dmask=")} and ${code("umask=")} on a vfat at ${code("/boot")}, ${code("/efi")} or ${code("/boot/efi")} - replaced with ${code("umask=0077")}, so only root can read it`,
 					],
 				},
 				{
@@ -131,7 +137,7 @@ UUID=0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0	/var	ext4	relatime	0	2`,
 				{
 					type: "text",
 					content:
-						"Pseudo filesystems (proc, sysfs, devpts, cgroup, efivarfs and the like), tmpfs, overlays and FUSE daemons are not the target's storage, so they are never listed. When a path is mounted twice, only the visible (last) mount is used.",
+						"Pseudo filesystems (proc, sysfs, devpts, cgroup, efivarfs and the like), tmpfs, overlays and FUSE daemons are not the target's storage, so they are never listed. A later mount hides what was mounted at or below its path, so only the visible mounts are listed.",
 				},
 			],
 		},
@@ -167,7 +173,7 @@ UUID=0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0	/var	ext4	relatime	0	2`,
 				{
 					type: "list",
 					items: [
-						rich`${code("findmnt")}, ${code("swapon")} and ${code("blkid")} from util-linux`,
+						rich`${code("swapon")}, ${code("lsblk")} and ${code("blkid")} from util-linux`,
 						rich`A device without the chosen identifier (for example no filesystem label with ${code("-L")}) is an error, not a fallback to the raw device path`,
 						"Root privileges, for reliable block metadata access",
 					],

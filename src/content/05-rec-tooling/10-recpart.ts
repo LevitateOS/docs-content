@@ -53,6 +53,21 @@ export default {
 			],
 		},
 		{
+			title: "Disk Encryption",
+			content: [
+				{
+					type: "text",
+					content: rich`${code("--encrypt")}, given to ${code("plan")} and ${code("apply")}, encrypts every Linux partition but the EFI one with LUKS2: root A, root B and ${code("/var")} on A/B, the one root on a mutable install. The passphrase is asked twice on the terminal, or read from ${code("--passphrase-file")}. ${code("apply")} reports a recovery key once, at the end; it is stored nowhere, so write it down. On A/B it also reports a ${code("key_file")}: give it to ${code("recsetup")} or ${code("recab init")} as ${code("--disk-key")}.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Encrypted A/B install (destructive)",
+					command: "recpart apply --disk /dev/nvme0n1 --mode ab --encrypt --confirm DESTROY",
+				},
+			],
+		},
+		{
 			title: "Examples",
 			content: [
 				{

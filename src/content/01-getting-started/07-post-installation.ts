@@ -15,7 +15,7 @@ export default distroPage((d) => ({
 						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others).`,
 						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " EmberOS 1.2 has been tested with this on an install with one root, not on an A/B one." : ""}`,
 						rich`To let it use ${code("sudo")}, start it with ${code("recagent run claude")} instead (or ${code("recagent run codex")}, or another program). ${code("sudo")} inside it then asks for no password, while your own terminals keep asking. From recagent 0.5.0, ${code("recagent run")} asks for your password once at each start.${d.osId === "acornos" ? " AcornOS 1.1 does not have this yet; a newer AcornOS does." : ""}`,
-						rich`Allow it to change the system once: ${code("sudo recmcp allow change")}. It lasts 8 hours; ${code("sudo recmcp allow none")} takes it back.`,
+						rich`Allow it to change the system once: ${code(`${admin(d)} recmcp allow change`)}. It lasts 8 hours; ${code(`${admin(d)} recmcp allow none`)} takes it back.`,
 					],
 				},
 			],
@@ -196,7 +196,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`Name lookup checks the mutable catalog at ${code(RECIPE.recipes)} before the image's ${code(RECIPE.catalog)}. A same-named local recipe overrides the shipped one. ${code("--recipes-path")} or ${code("RECIPE_PATH")} selects one collection explicitly. See the ${link("CLI Reference", "/docs/cli-reference")} and ${link("Recipe Format", "/docs/recipe-format")} for authoring and producer-only execution.`,
+					content: rich`For system changes, name lookup checks ${code(RECIPE.recipes)} before the sources, among them the one the image ships at ${code(RECIPE.catalog)}. A same-named recipe in that folder overrides the shipped one. ${code("--recipes-path")} or ${code("RECIPE_PATH")} selects one collection explicitly. See the ${link("CLI Reference", "/docs/cli-reference")} and ${link("Recipe Format", "/docs/recipe-format")} for authoring and producer-only execution.`,
 				},
 			],
 		},

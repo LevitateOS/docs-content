@@ -83,9 +83,9 @@ export default {
 					ordered: true,
 					items: [
 						"Target is not a protected system path (never overridable)",
+						rich`Target is not on the running system's root filesystem or another host system directory (only ${code("--allow-host-root-fs")}, never implied by ${code("--force")})`,
 						"Running as root",
 						"Target is writable",
-						rich`Target is not on the running system's root filesystem or another host system directory (only ${code("--allow-host-root-fs")}, never implied by ${code("--force")})`,
 						rich`Target is a mount point (${code("--allow-non-mountpoint")} or ${code("--force")})`,
 						rich`Target is empty, ${code("lost+found")} aside (${code("--allow-nonempty")} or ${code("--force")})`,
 						"At least 2 GB free on the target",
@@ -98,7 +98,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`After extraction, recstrap checks that ${code("bin")}, ${code("etc")}, ${code("lib")}, ${code("sbin")}, ${code("usr")} and ${code("var")} exist in the target before it reports success.`,
+					content: rich`After extraction, recstrap checks that the target's os-release file carries the distro profile (the ${code("REC_*")} fields) before it reports success (${code("E006")} otherwise).`,
 				},
 			],
 		},
@@ -123,7 +123,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`The tool refuses host system directories as a target. The list is ${code("PROTECTED_PATHS")} in ${code("tools/recstrap/src/guard.rs")}.`,
+					content: rich`The tool refuses host system directories as a target. The list is ${code("PROTECTED_PATHS")} in ${code("tools/recstrap/target-root/src/lib.rs")}.`,
 				},
 			],
 		},

@@ -79,7 +79,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`${code("RECIPE")} is a path to a ${code(".rhai")} file or a name, with ${code(".rhai")} appended if needed. Default lookup checks ${code("$XDG_DATA_HOME/recipe/recipes")} (normally ${code("~/.local/share/recipe/recipes")}) before the shipped ${code("/usr/share/recipe/recipes")}; a local recipe overrides the same name. ${code("--recipes-path")} or ${code("RECIPE_PATH")} selects only that collection. Run ${code("recipe --help")} and ${code("recipe <command> --help")} for the full syntax.`,
+					content: rich`${code("RECIPE")} is a path to a ${code(".rhai")} file or a name, with ${code(".rhai")} appended if needed. A name is looked up in your recipe folder ${code("$XDG_DATA_HOME/recipe/recipes")} (normally ${code("~/.local/share/recipe/recipes")}; for a system change, ${code("/var/lib/recipe/recipes")}) first, then in the sources, among them the image's own in ${code("/usr/share/recipe/sources")}; a recipe in the folder overrides the same name. ${code("--recipes-path")} or ${code("RECIPE_PATH")} selects only that collection. Run ${code("recipe --help")} and ${code("recipe <command> --help")} for the full syntax.`,
 				},
 			],
 		},
@@ -162,7 +162,7 @@ recipe install SOURCE:NAME`,
 				},
 				{
 					type: "text",
-					content: rich`${code("SOURCE:NAME")} names one source's recipe and ${code("local")} names the recipe folder. A bare name means the recipe folder first, then the one source that has it; when several do, Recipe asks for ${code("SOURCE:NAME")}. Naming a recipe of a remote source downloads it with every recipe it needs, each file at the index's commit and checked against the index's SHA-256 and size. A file that differs stops the install before anything runs. The receipt records the source, the commit and the recipe file's SHA-256, and ${code("install --sha256 HASH")} runs only a recipe file with that checksum.`,
+					content: rich`${code("SOURCE:NAME")} names one source's recipe and ${code("local")} names the recipe folder. A bare name means the recipe folder first, then the one source that has it; when several do, Recipe asks for ${code("SOURCE:NAME")}. Naming a recipe of a remote source downloads it with every recipe it needs, each file at the index's commit and checked against the index's SHA-256 and size. A file that differs stops the install before anything runs. The receipt records the source, the commit and the recipe file's SHA-256, and ${code("install --approve NAME=DIGEST")} runs a recipe only while it is still what the digest stands for; the digest is the ${code("approval")} field of ${code("recipe info NAME --json")}, and every recipe that would run has to be named.`,
 				},
 			],
 		},

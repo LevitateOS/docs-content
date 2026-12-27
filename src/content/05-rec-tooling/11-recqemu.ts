@@ -11,7 +11,7 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`${code("recqemu")} is a Rust library, not a standalone CLI. Every VM the scenarios and ${code("cargo xtask run")} boot is a transient libvirt domain on the user's session (${code("qemu:///session")}, or ${code("LEVITATE_LIBVIRT_URI")}), named ${code("<distro>-<scenario>")}, so it can be watched and managed in Cockpit or with ${code("virsh -c qemu:///session list")}.`,
+					content: rich`${code("recqemu")} is a Rust library, not a standalone CLI. Every VM the scenarios and ${code("cargo xtask run")} boot is a transient libvirt domain on the user's session (${code("qemu:///session")}), named ${code("<distro>-<scenario>")}, so it can be watched and managed in Cockpit or with ${code("virsh -c qemu:///session list")}.`,
 				},
 				{
 					type: "note",
@@ -20,7 +20,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`Each domain has 4 GiB of memory, 4 CPUs (KVM when ${code("/dev/kvm")} exists), a q35 machine with UEFI (OVMF), user networking through passt, and a VNC display on 127.0.0.1 for Cockpit. A guest reboot or power-off ends the domain, so the caller starts the next boot.`,
+					content: rich`Each domain has the memory and CPUs its spec gives (KVM when ${code("/dev/kvm")} exists), a q35 machine with UEFI (OVMF), user networking through passt, and a VNC display on 127.0.0.1 for Cockpit. A guest reboot or power-off ends the domain, so the caller starts the next boot.`,
 				},
 			],
 		},
@@ -33,7 +33,7 @@ export default {
 					rows: [
 						[
 							rich`${code("libvirt::DomainSpec")}`,
-							"A VM: firmware, disk, boot ISO, extra CDs, fw_cfg entries, SSH forward, serial target and log",
+							"A VM: firmware, disk, boot ISO, extra CDs, memory, CPUs, SSH forward, serial target and log",
 						],
 						[
 							rich`${code("libvirt::Domain")}`,
@@ -49,7 +49,7 @@ export default {
 						],
 						[
 							rich`${code("find_ovmf / find_ovmf_vars")}`,
-							"Firmware discovery (OVMF_PATH, else the Fedora, Debian/Ubuntu, Arch and NixOS locations)",
+							"Firmware discovery (the Fedora, Debian/Ubuntu, Arch and NixOS locations)",
 						],
 						[rich`${code("create_disk")}`, "Create a qcow2 disk with qemu-img"],
 					],
@@ -63,21 +63,25 @@ export default {
 				{
 					type: "code",
 					language: "rust",
-					content: `use recqemu::libvirt::{Domain, DomainSpec, SerialTarget, UefiVars};
+					content: `use recqemu::libvirt::{DiskCache, Domain, DomainSpec, SerialTarget, UefiVars};
 use recqemu::serial::Console;
 
 let spec = DomainSpec {
-    name: "levitate-test-live-ssh".into(),
-    title: "Scenario VM levitate-test-live-ssh".into(),
+    name: "levitate-live-boot".into(),
+    title: "Scenario VM levitate-live-boot".into(),
+    memory_mib: DomainSpec::DEFAULT_MEMORY_MIB,
+    vcpus: DomainSpec::DEFAULT_VCPUS,
     uefi_code: recqemu::find_ovmf()?,
     uefi_vars: UefiVars::Fresh { template: recqemu::find_ovmf_vars()?, path: vars_path },
-    disk: Some(disk),
-    boot_iso: Some(iso),
-    extra_cdroms: vec![],
-    fw_cfg: vec![],
-    ssh_forward: Some(port),
+    disk: Some(disk),                 // virtio, qcow2 or raw (detected)
+    extra_disks: vec![],              // more virtio disks (vdb, vdc, ...), never booted
+    disk_cache: DiskCache::Default,   // Throwaway: cache='unsafe' for disks thrown away after the run
+    boot_iso: Some(iso),              // booted first: a CD and a read-only disk
+    extra_cdroms: vec![],             // CDs that are not booted
+    ssh_forward: Some(port),          // 127.0.0.1:port -> guest 22 (passt)
     serial: SerialTarget::Socket(socket.clone()),
-    serial_log: log,
+    serial_log: log,                  // every serial line, appended
+    suspend_to_mem: false,            // S3 suspend-to-RAM, with a screen that survives it
 };
 let domain = Domain::create_paused(&spec)?;   // paused: no output is missed
 let mut console = Console::connect(&socket, Duration::from_secs(20))?;
@@ -100,7 +104,7 @@ domain.resume()?;`,
 				},
 				{
 					type: "text",
-					content: rich`${code("cargo xtask doctor")} checks these.`,
+					content: rich`${code("cargo xtask doctor")} checks all of these but Cockpit.`,
 				},
 			],
 		},

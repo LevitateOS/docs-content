@@ -119,7 +119,7 @@ export const KERNEL_LINE_NAME: Record<Profile["kernel_line"], string> = {
  * supplies the default catalog; user overrides and active packages persist separately.
  */
 export const RECIPE = {
-	catalog: "/usr/share/recipe/recipes",
+	catalog: "/usr/share/recipe/sources/levitate",
 	profile: "/var/lib/recipe/profile",
 	recipes: "/var/lib/recipe/recipes",
 	state: "/var/lib/recipe/state",

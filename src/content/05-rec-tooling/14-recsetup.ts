@@ -27,7 +27,7 @@ export default {
 				{
 					type: "list",
 					items: [
-						rich`${code("recsetup inspect")} describes the target and lists what can be chosen: time zones, locales, keymaps, shells, groups and services.`,
+						rich`${code("recsetup inspect")} describes the target and lists what can be chosen: time zones, locales, keymaps, shells, groups and services. On AcornOS the service list leaves out the start-up system's internal scripts that no runlevel starts; ${code("--service")} still takes their names.`,
 						rich`${code("recsetup plan")} checks a request against the target and prints the exact commands, in order, without running anything.`,
 						rich`${code("recsetup apply")} runs them in order and stops at the first that fails. Each step's result is recorded: done, failed or not run.`,
 					],
@@ -38,7 +38,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`On the release medium, which carries the default software set, every plan starts with the software step: ${code("recipe --system --root <target> --recipes-path /usr/lib/recsetup/default-set/recipes install <the default set>")}, which installs each group recipe through Recipe, with a receipt, and then rebuilds the target's caches once. The medium carries the recipes and the list, not the packages: before that command the step runs ${code("recupdate fetch-parts")}, which downloads the release's category parts (the package files the recipes pin, one archive per category) over the network, checks them against the release's signed manifest and unpacks them into Recipe's package cache, so Recipe then installs from the cache. Without a network the step names the missing parts and their sizes, and ${code("--parts-from DIR")} reads them from a folder you downloaded earlier. It comes before the accounts (so users join the groups the software brings) and before the boot step (so on A/B both roots get it). A test medium has no default set and installs the base system alone.`,
+					content: rich`On the release medium, which carries the default software set, every plan starts with the software step: ${code("recipe --system --root <target> --recipes-path /usr/lib/recsetup/default-set/recipes install <the default set>")}, which installs each group recipe through Recipe, with a receipt, and then rebuilds the target's caches once. The medium carries the recipes and the list, not the packages: before that command the step runs ${code("recupdate fetch-parts")}, which downloads the release's category parts (the package files the recipes pin, one archive per category) over the network, checks them against the release's signed manifest and unpacks them into Recipe's package cache, so Recipe then installs from the cache. Without a network the step names the missing parts and their sizes, and ${code("--parts-from DIR")} reads them from a folder you downloaded earlier. It comes before the accounts and before the boot step (so on A/B both roots get it). Of the groups the software brings, only the desktop session's own are joined, by themselves; a group or a service that a request names must already be in the extracted system, or ${code("plan")} refuses it. A test medium has no default set and installs the base system alone.`,
 				},
 			],
 		},
@@ -139,7 +139,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 			content: [
 				{
 					type: "text",
-					content: rich`${code("recsetup")} reads the target, not the live system: the init system from ${code("openrc-run")} or ${code("/usr/lib/systemd/systemd")}, the libc from musl's loader, and each command from what the target ships. ${code("inspect --json")} reports what it found. The machine settings (time zone, locale, formats, keymap, hostname, users, machine id and services) are applied by the target's own setup program, ${code("/usr/libexec/recipe-system-setup")}, which the system recipe installs; recsetup checks each choice and runs it through ${code("recchroot")}. The bootloader and boot entries are recsetup's and ${code("recab")}'s. On AcornOS (musl), ${code("--locale")} and ${code("--formats")} also take any other ${code("ll_CC.UTF-8")} name, such as ${code("pl_PL.UTF-8")}, with a warning: musl has no locale data for it, so programs translate their own messages and dates and numbers use the C form.`,
+					content: rich`${code("recsetup")} reads the target, not the live system: what the system is (package backend, init system, libc, privilege tool, desktop, kernel line) comes from the distro profile, the ${code("REC_*")} fields in its ${code("/etc/os-release")}. ${code("inspect --json")} reports what it found. The machine settings (time zone, locale, formats, keymap, hostname, users, machine id and services) are applied by the target's own setup program, ${code("/usr/libexec/recipe-system-setup")}, which the system recipe installs; recsetup checks each choice and runs it through ${code("recchroot")}. The bootloader and boot entries are recsetup's and ${code("recab")}'s. On AcornOS (musl), ${code("--locale")} and ${code("--formats")} also take any other ${code("ll_CC.UTF-8")} name, such as ${code("pl_PL.UTF-8")}, with a warning: musl has no locale data for it, so programs translate their own messages and dates and numbers use the C form.`,
 				},
 				{
 					type: "table",
@@ -194,7 +194,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 				},
 				{
 					type: "text",
-					content: rich`A choice the target cannot provide is refused before anything runs (${code("E031")}). For example, a target without time zone data offers only UTC, which it sets by removing ${code("/etc/localtime")}. Paths are resolved inside the root, so a symlink in the target never leads to the live system's files.`,
+					content: rich`A choice the target cannot provide is refused before anything runs (${code("E031")}). Paths are resolved inside the root, so a symlink in the target never leads to the live system's files.`,
 				},
 				{
 					type: "note",
@@ -228,7 +228,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 					rows: [
 						[
 							"E029",
-							"The target's init system is neither systemd nor OpenRC (nothing extracted there?)",
+							"The target's /etc/os-release is missing or has no distro profile (the REC_* fields)",
 						],
 						[
 							"E030",

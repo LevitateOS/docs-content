@@ -124,7 +124,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`${code("recpart plan")} shows the layout, the exact sfdisk script and every command, without touching the disk. The default A/B layout:`,
+					content: rich`${code("recpart plan")} shows the layout and the exact sfdisk script, without touching the disk (${code("recpart apply --dry-run")} lists the commands). To encrypt the installed system, add ${code("--encrypt")} to the plan and the apply (see ${link("recpart", "/docs/recpart")}). The default A/B layout:`,
 				},
 				{
 					type: "table",

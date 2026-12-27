@@ -25,7 +25,6 @@ export default {
 							rich`${code("build-install")}`,
 							"Build an initramfs for booting an installed system from disk (busybox-based, the same for every system)",
 						],
-						[rich`${code("modules")}`, "List module presets and the modules in each"],
 					],
 					monospaceCol: 0,
 				},
@@ -51,9 +50,8 @@ export default {
 				{
 					type: "list",
 					items: [
-						rich`${bold("Tiny/live")}: takes the kernel's module tree, a static busybox and the ISO label; the init template is built in (${code("--template")} replaces it)`,
-						rich`${bold("Install")}: takes the staged rootfs, its module tree and a static busybox for the emergency shell; firmware is copied unless ${code("--no-firmware")}`,
-						rich`${bold("Preset control")}: named presets (${code("live")}, ${code("install")}) or a comma-separated module list`,
+						rich`${bold("Tiny/live")}: takes the kernel's module tree, a static busybox and the ISO label; the init template is built in`,
+						rich`${bold("Install")}: takes the staged rootfs, its module tree and a static busybox for the emergency shell`,
 					],
 				},
 			],
