@@ -33,6 +33,47 @@ export default distroPage((d) => ({
 			],
 		},
 		{
+			title: "Sign in with keys only",
+			content: [
+				{
+					type: "text",
+					content: rich`The SSH server is off until you enable ${code("sshd")}, and then it takes passwords, so that a new computer without a key can be reached. To allow keys only, first put your key on this computer and see that it works.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description:
+						"On the computer you connect from (skip ssh-keygen if you have a key already)",
+					command: [
+						"ssh-keygen -t ed25519",
+						"ssh-copy-id USER@HOST",
+						"ssh -o PreferredAuthentications=publickey USER@HOST",
+					],
+				},
+				{
+					type: "text",
+					content:
+						"The last command must sign you in. Keep that session open, and turn passwords off on this computer.",
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "Turn password sign-in off, check the result and load it",
+					command: [
+						`printf 'PasswordAuthentication no\\nKbdInteractiveAuthentication no\\n' | ${admin(d)} tee /etc/ssh/sshd_config.d/05-keys-only.conf`,
+						`${admin(d)} sshd -T | grep -Ei '^(passwordauthentication|kbdinteractiveauthentication) '`,
+						d.profile.init === "systemd"
+							? `${admin(d)} systemctl reload sshd`
+							: `${admin(d)} rc-service sshd reload`,
+					],
+				},
+				{
+					type: "text",
+					content: rich`Both lines must say ${code("no")}. Then open one more session from the other computer to see that the key still signs you in. ${code("sshd")} keeps the first value it reads, which is why the file's name starts with ${code("05")}: it is read before the system's own file. To allow passwords again, remove the file and reload.`,
+				},
+			],
+		},
+		{
 			title: "Services",
 			content: [
 				{
@@ -181,6 +222,63 @@ export default distroPage((d) => ({
 				{
 					type: "text",
 					content: rich`Run ${code("recab copy")} whenever you like. Changes the other root has of its own are merged in. Until you copy, the root you came from holds the system from before your last change, and ${code("recab boot-other --older")} takes you back to it. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
+				},
+			],
+		},
+		{
+			title: "Disk Passphrase",
+			content: [
+				{
+					type: "text",
+					content: rich`This is for an encrypted install. With A/B roots, one command changes root A, root B and ${code("/var")} together.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "A/B: change the passphrase, or make a new recovery key",
+					command: [`${admin(d)} recab passphrase`, `${admin(d)} recab passphrase --recovery-key`],
+				},
+				{
+					type: "text",
+					content: rich`With one root, change it with ${code("cryptsetup")}, on every partition that ${code("lsblk")} shows as ${code("crypto_LUKS")}. Slot 0 holds the passphrase and slot 1 the recovery key. Each command first asks for what is in that slot now, then for the new one twice. Use letters, digits, spaces and signs, which you can type at the boot prompt, and make a new recovery key long and random.`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "One root: change the passphrase (slot 0) or the recovery key (slot 1)",
+					command: [
+						"lsblk -o NAME,FSTYPE,MOUNTPOINTS",
+						`${admin(d)} cryptsetup luksChangeKey --key-slot 0 /dev/PARTITION`,
+						`${admin(d)} cryptsetup luksChangeKey --key-slot 1 /dev/PARTITION`,
+					],
+				},
+			],
+		},
+		{
+			title: "A Copied Disk",
+			content: [
+				{
+					type: "text",
+					content: rich`Each installation gets an identity of its own. A copy of its disk, or of a virtual machine's image, has the same machine id, SSH host keys${d.osId === "emberos" ? ", web console certificate" : ""} and disk encryption keys as the original. On the copy, make new ones:`,
+				},
+				{
+					type: "command",
+					language: "bash",
+					description: "On the copy: a new machine id and new SSH host keys",
+					command: [
+						`od -An -N16 -tx1 /dev/urandom | tr -d ' ' | ${admin(d)} tee /etc/machine-id`,
+						`${admin(d)} rm -f /var/lib/dbus/machine-id`,
+						`${admin(d)} rm -f /etc/ssh/ssh_host_*_key /etc/ssh/ssh_host_*_key.pub`,
+						`${admin(d)} ssh-keygen -A`,
+						...(d.osId === "emberos"
+							? [`${admin(d)} rm -f /var/lib/recweb/server.crt /var/lib/recweb/server.key`]
+							: []),
+						`${admin(d)} reboot`,
+					],
+				},
+				{
+					type: "text",
+					content: rich`On an encrypted disk, change the passphrase and the recovery key as above. That does not change the key that encrypts the data, nor the disk key an A/B install keeps. For a second computer with disk keys of its own, install it instead and bring your files over from a ${pageLink("backup")}.`,
 				},
 			],
 		},

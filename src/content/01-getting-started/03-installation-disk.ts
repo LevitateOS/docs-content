@@ -153,7 +153,7 @@ export default distroPage((d) => ({
 					items: [
 						rich`${bold("Sizes:")} ${code("--efi-size-mb")}, ${code("--root-a-size-mb")}, ${code("--root-b-size-mb")} and ${code("--state-size-mb")} change them; both roots must be the same size.`,
 						rich`${bold("Mutable layout:")} ${code("--mode mutable")} creates only EFI and one root (label ROOT).`,
-						rich`${bold("Dual boot:")} don't erase the disk. Use ${code("disk-plan")}'s editor, or pass an explicit layout with ${code("--layout layout.json")}, to keep the existing EFI partition and Windows, shrink a partition to make room, and create the two roots and the state partition in the free space.`,
+						rich`${bold("Dual boot:")} don't erase the disk. Use ${code("disk-plan")}'s editor, or pass an explicit layout with ${code("--layout layout.json")}, to keep the existing EFI partition and Windows, shrink a partition to make room, and create the two roots and the state partition in the free space. On EmberOS, shrink a Windows partition from within Windows: the EmberOS image has no ${code("ntfsresize")}.`,
 					],
 				},
 			],

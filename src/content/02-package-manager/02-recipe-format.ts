@@ -199,7 +199,7 @@ const FILES = [
 						],
 						[
 							"cleanup",
-							"Deletes the program's downloads, unpacked sources, build material and saved state.",
+							"Deletes the program's downloads, unpacked sources, build material and kept results.",
 						],
 					],
 					monospaceCol: 0,
@@ -210,7 +210,7 @@ const FILES = [
 				},
 				{
 					type: "text",
-					content: rich`An interrupted ${code("build")} resumes from the newest checkpoint. A recipe saves values with ${code("save(name, value)")} and ${code("checkpoint(name)")}, and reads them back with ${code("saved(name)")} and ${code("reached(name)")}. Recipe keeps one checkpoint at most and deletes it when the install succeeds.`,
+					content: rich`An interrupted step starts again from its beginning; a step that finished keeps its result.`,
 				},
 			],
 		},

@@ -92,7 +92,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`After a successful install Recipe deletes the downloads, the unpacked source, the build material and the saved state. ${code("--keep")} on ${code("install")}, ${code("update")} or ${code("build")} keeps them, and the choice is remembered per program; ${code("--no-keep")} turns it off. ${code("recipe remove")} frees the program's space at once: there are no earlier versions to keep. When a step fails, Recipe reports the failure; what to do about it is the user's call.`,
+					content: rich`After a successful install Recipe deletes the downloads, the unpacked source, the build material and the kept results. ${code("--keep")} on ${code("install")}, ${code("update")} or ${code("build")} keeps them, and the choice is remembered per program; ${code("--no-keep")} turns it off. ${code("recipe remove")} frees the program's space at once: there are no earlier versions to keep. When a step fails, Recipe reports the failure; what to do about it is the user's call.`,
 				},
 				{
 					type: "text",

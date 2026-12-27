@@ -139,7 +139,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 			content: [
 				{
 					type: "text",
-					content: rich`${code("recsetup")} reads the target, not the live system: the init system from ${code("openrc-run")} or ${code("/usr/lib/systemd/systemd")}, the libc from musl's loader, and each command from what the target ships. ${code("inspect --json")} reports what it found. The machine settings (time zone, locale, formats, keymap, hostname, users, machine id and services) are applied by the target's own setup program, ${code("/usr/libexec/recipe-system-setup")}, which the system recipe installs; recsetup checks each choice and runs it through ${code("recchroot")}. The bootloader and boot entries are recsetup's and ${code("recab")}'s.`,
+					content: rich`${code("recsetup")} reads the target, not the live system: the init system from ${code("openrc-run")} or ${code("/usr/lib/systemd/systemd")}, the libc from musl's loader, and each command from what the target ships. ${code("inspect --json")} reports what it found. The machine settings (time zone, locale, formats, keymap, hostname, users, machine id and services) are applied by the target's own setup program, ${code("/usr/libexec/recipe-system-setup")}, which the system recipe installs; recsetup checks each choice and runs it through ${code("recchroot")}. The bootloader and boot entries are recsetup's and ${code("recab")}'s. On AcornOS (musl), ${code("--locale")} and ${code("--formats")} also take any other ${code("ll_CC.UTF-8")} name, such as ${code("pl_PL.UTF-8")}, with a warning: musl has no locale data for it, so programs translate their own messages and dates and numbers use the C form.`,
 				},
 				{
 					type: "table",

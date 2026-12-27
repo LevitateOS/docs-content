@@ -98,6 +98,25 @@ export default distroPage((d) => {
 				],
 			},
 			{
+				title: "Backups Without Typing the Password",
+				content: [
+					{
+						type: "text",
+						content: rich`A backup that runs by itself can read the password from a file that only you can read. Make the file, open it in an editor and put the password on its only line. Type it there, not into a command, which the shell keeps in its history. Keep your own copy of the password too: the file is lost with the disk.`,
+					},
+					{
+						type: "command",
+						language: "bash",
+						description: "Make the file, write the password into it, then use it",
+						command: [
+							"install -m 600 /dev/null ~/.restic-password",
+							"vi ~/.restic-password",
+							`restic -r ${BACKUP}/home-backup --password-file ~/.restic-password backup --exclude-caches --one-file-system --exclude "$HOME/.cache" "$HOME"`,
+						],
+					},
+				],
+			},
+			{
 				title: "Read Files Back",
 				content: [
 					{
@@ -163,7 +182,7 @@ export default distroPage((d) => {
 						items: [
 							rich`${desktop ? "Close the browser and the mail program before a backup when it matters. A database written during the run (open tabs, wallets) can be stored half-written" : "Stop services that write into your home folder before a backup when it matters. A database written during the run can be stored half-written"}; most programs repair or rebuild on start, but not all.`,
 							rich`The backup holds files, not running programs: reinstall an app with Recipe, then bring its settings back from the backup.`,
-							rich`Keep the password: there is no reset and no second key. The ${link("restic documentation", "https://restic.readthedocs.io/")} covers servers, cloud storage and passwords in files.`,
+							rich`Keep the password: there is no reset. A second password that opens the same backup can be added while you still know one (${code(`restic -r ${BACKUP}/home-backup key add`)}). The ${link("restic documentation", "https://restic.readthedocs.io/")} covers servers and cloud storage.`,
 						],
 					},
 				],

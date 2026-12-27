@@ -59,7 +59,7 @@ fn verify(out) {
 			],
 		},
 		{
-			title: "System Tree and Saved Values",
+			title: "System Tree",
 			content: [
 				{
 					type: "table",
@@ -77,14 +77,6 @@ fn verify(out) {
 						[
 							"enable_service(tree, unit, service)",
 							"Enable a systemd unit on an rpm tree or an OpenRC service on an apk tree.",
-						],
-						[
-							"save(name, value) / saved(name)",
-							"Keep a value across an interruption, and read it back.",
-						],
-						[
-							"checkpoint(name) / reached(name)",
-							"Record a checkpoint, and tell whether this run was restored from it or a later one.",
 						],
 					],
 					monospaceCol: 0,

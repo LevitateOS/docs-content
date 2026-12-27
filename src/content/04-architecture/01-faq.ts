@@ -325,14 +325,14 @@ fn build(src, out) {
 							answer: [
 								{
 									type: "text",
-									content: rich`Recipe files are never rewritten. Recipe decides what state a program is in (${code("none")}, ${code("downloaded")}, ${code("built")} or ${code("installed")}) from its own records, not by running recipe code: a download by its SHA-256 in the download store, a result by its identity and recorded file checksums, an installed program by its receipt. A recipe that must remember a value across an interruption uses ${code("save")} and ${code("checkpoint")}; the checkpoint lives under the state directory (${code("~/.local/state/recipe")} by default), one at most, and is deleted when the install succeeds.`,
+									content: rich`Recipe files are never rewritten. Recipe decides what state a program is in (${code("none")}, ${code("downloaded")}, ${code("built")} or ${code("installed")}) from its own records, not by running recipe code: a download by its SHA-256 in the download store, a result by its identity and recorded file checksums, an installed program by its receipt. An interrupted step starts again from its beginning; finished steps keep their results under the state directory (${code("~/.local/state/recipe")} by default) until the install succeeds.`,
 								},
 								{
 									type: "list",
 									items: [
 										rich`${bold("Package facts come from the recipe")} - name, version and digests are read fresh on every run`,
 										rich`${bold("Outputs are published")} - a successful run returns the published paths in ${code("outputs")}`,
-										rich`${bold("Material is temporary")} - after a successful install the downloads, unpacked sources, build material and saved state are deleted unless ${code("--keep")} was given`,
+										rich`${bold("Material is temporary")} - after a successful install the downloads, unpacked sources, build material and kept results are deleted unless ${code("--keep")} was given`,
 									],
 								},
 							],
@@ -347,7 +347,7 @@ fn build(src, out) {
 ├── download   fetch SOURCES and pins into the download store
 ├── build      unpack, place FILES, run build() or configure(), verify()
 ├── install    activate the package, write the system tree, or publish outputs
-└── cleanup    delete downloads, unpacked sources, build material, saved state`,
+└── cleanup    delete downloads, unpacked sources, build material, kept results`,
 								},
 								{
 									type: "text",
