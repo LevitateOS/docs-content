@@ -52,7 +52,7 @@ export const DISTROS = [
 		isoLabel: "ACORNOS",
 		kernel: {
 			localversion: "-acorn",
-			version: "6.18.68",
+			version: "6.18.71",
 		},
 		loginPrompt: "acornos login:",
 		look: {
