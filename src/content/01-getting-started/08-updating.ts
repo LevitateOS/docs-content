@@ -29,7 +29,7 @@ export default distroPage((d) => {
 						type: "text",
 						content:
 							d.profile.desktop === "none"
-								? rich`Once a day the system asks GitHub whether a newer release exists, and a notice is left in the system log and the console banner when one does. The check never downloads or installs anything. It sends no usage data; the ${link("privacy page", "/privacy/#connections")} says what it sends and ${link("how to turn it off", "/privacy/#release-check-off")}.`
+								? rich`Once a day the system asks GitHub whether a newer release exists, and a notice is left in the system log when one does. The check never downloads or installs anything. It sends no usage data; the ${link("privacy page", "/privacy/#connections")} says what it sends and ${link("how to turn it off", "/privacy/#release-check-off")}.`
 								: rich`Once a day the system asks GitHub whether a newer release exists, and the desktop shows a notice when one does. The check never downloads or installs anything. It sends no usage data; the ${link("privacy page", "/privacy/#connections")} says what it sends and ${link("how to turn it off", "/privacy/#release-check-off")}.`,
 					},
 					{

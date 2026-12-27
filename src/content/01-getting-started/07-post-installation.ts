@@ -14,6 +14,7 @@ export default distroPage((d) => ({
 					items: [
 						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others).`,
 						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " EmberOS 1.2 has been tested with this on an install with one root, not on an A/B one." : ""}`,
+						rich`To let it use ${code("sudo")}, start it with ${code("recagent run claude")} instead (or ${code("recagent run codex")}, or another program). ${code("sudo")} inside it then asks for no password, while your own terminals keep asking. From recagent 0.5.0, ${code("recagent run")} asks for your password once at each start.${d.osId === "acornos" ? " AcornOS 1.1 does not have this yet; a newer AcornOS does." : ""}`,
 						rich`Allow it to change the system once: ${code("sudo recmcp allow change")}. It lasts 8 hours; ${code("sudo recmcp allow none")} takes it back.`,
 					],
 				},
