@@ -56,6 +56,10 @@ export default distroPage((d) => ({
 								type: "text" as const,
 								content: rich`The system log is ${code("/var/log/messages")}.`,
 							},
+							{
+								type: "text" as const,
+								content: rich`When a program crashes, the log says which one, by which signal and where in the program: search for ${code("crash-record")}. The full report and the core for ${code("gdb")} are in ${code("/var/lib/crashes")}, which only root can read, for 14 days and up to 1 GiB.`,
+							},
 						]
 					: []),
 			],
