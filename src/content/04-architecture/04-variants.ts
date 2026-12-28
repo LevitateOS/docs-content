@@ -79,12 +79,12 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`The core utilities (${code("ls")}, ${code("cp")}, ${code("rm")}, ${code("cat")}, ${code("date")}, ${code("sort")} and about ninety more) are the Rust ones of ${link("uutils coreutils", "https://github.com/uutils/coreutils")}: one program, ${code("/usr/lib/uutils-coreutils/coreutils")}, with a link to it for each name. GNU coreutils stays installed, in ${code("/usr/lib/gnu-coreutils/bin")}. Put that folder first in ${code("PATH")} to use the GNU programs: for one command, for yourself, or for everyone in a login shell. Remove the line to go back. System services do not read ${code("PATH")} from these files.`,
+					content: rich`The core utilities (${code("ls")}, ${code("cp")}, ${code("rm")}, ${code("cat")}, ${code("date")}, ${code("sort")} and about ninety more) are the Rust ones of ${link("uutils coreutils", "https://github.com/uutils/coreutils")}: one program, ${code("/usr/lib/uutils-coreutils/coreutils")}, with a link to it for each name. On LevitateOS and EmberOS they are the only ones. AcornOS and AcornOCI have GNU coreutils too, in ${code("/usr/lib/gnu-coreutils/bin")}. Put that folder first in ${code("PATH")} there to use the GNU programs: for one command, for yourself, or for everyone in a login shell. Remove the line to go back. System services do not read ${code("PATH")} from these files.`,
 				},
 				{
 					type: "code",
 					language: "bash",
-					content: `# one command
+					content: `# AcornOS and AcornOCI: one command
 PATH=/usr/lib/gnu-coreutils/bin:$PATH ls -la
 
 # yourself: in ~/.profile or ~/.bash_profile
@@ -96,11 +96,12 @@ echo 'export PATH=/usr/lib/gnu-coreutils/bin:$PATH' > /etc/profile.d/zz-gnu-core
 				{
 					type: "list",
 					items: [
-						rich`${code("mv")}, ${code("chcon")}, ${code("runcon")} and, on AcornOCI and AcornOS, ${code("stdbuf")}, ${code("who")}, ${code("users")} and ${code("pinky")} are still the GNU programs under their usual names: the Rust build lacks them or does not do their job. The Rust ${code("mv")} loses the times of files it moves to another filesystem.`,
+						rich`On LevitateOS and EmberOS, files that ${code("mv")} moves to another filesystem get the time of the move, and programs inside a moved folder lose their set-user-ID bit. To keep both, copy with ${code("cp -a")} and remove the original.`,
+						rich`On AcornOCI and AcornOS, ${code("mv")}, ${code("stdbuf")}, ${code("who")}, ${code("users")} and ${code("pinky")} are the GNU programs under their usual names.`,
 						rich`${code("find")}, ${code("grep")}, ${code("sed")}, ${code("diff")} and ${code("tar")} are not part of coreutils and are unchanged, and so are ${code("kill")}, ${code("uptime")} and ${code("hostname")}.`,
-						rich`The Rust programs are built without SELinux: ${code("ls -la")} shows no dot after the mode of a labelled file, and ${code("-Z")} shows and sets no label.`,
-						"Error messages are worded differently. A script that compares the text of an error needs the GNU programs.",
-						rich`With a language set (${code("LANG=en_US.UTF-8")} and others, not the default ${code("C.UTF-8")}) the Rust ${code("sort")} orders punctuation differently from GNU's and takes about twice as long on large files; use GNU's, or ${code("LC_ALL=C")}.`,
+						rich`The Rust programs are built without SELinux: ${code("ls -la")} shows no dot after the mode of a labelled file, and ${code("-Z")} shows and sets no label. LevitateOS and EmberOS have no ${code("chcon")} and ${code("runcon")}.`,
+						"Error messages are worded differently from GNU's. In a script, test the exit status, not the text of the error.",
+						rich`With a language set (${code("LANG=en_US.UTF-8")} and others, not the default ${code("C.UTF-8")}) the Rust ${code("sort")} orders punctuation differently from GNU's and takes about twice as long on large files. ${code("LC_ALL=C")} sorts by byte value and is the fastest.`,
 						"EmberOS has the same release as the other systems, compiled by this project from its source, because upstream's program needs a newer glibc than Rocky Linux 10 has.",
 					],
 				},
