@@ -1,9 +1,8 @@
 import type { DocsContent } from "../../types";
 import { rich, code, link } from "../../rich-text";
-import { DISTROS } from "../../distros";
 
-/** The version the build labels the image with: the one in the AcornOS source it is built from. */
-const VERSION = DISTROS.find((d) => d.id === "acorn")!.osVersion;
+/** The released image, not the version in the source: change it when a new image is published. */
+const VERSION = "1.1";
 /** The image's name in the registry, also used as the tag when loading an archive. */
 const IMAGE = `ghcr.io/levitateos/acornoci:${VERSION}`;
 
@@ -65,7 +64,7 @@ export default {
 				},
 				{
 					type: "text",
-					content: rich`The output is ${code(".artifacts/prepared/acorn/container/acornoci.oci.tar")}, an uncompressed OCI image layout with one layer, for linux/amd64, whose default command is ${code("/bin/sh")}. Beside it, ${code("acornoci.oci.tar.digest")} holds the manifest digest. The archive carries no image name or tag, so you give it one when you load it.`,
+					content: rich`The output is ${code(".artifacts/prepared/acorn/container/acornoci.oci.tar")}, an uncompressed OCI image layout with one layer, for linux/amd64, whose default command is ${code("/bin/sh")}. Beside it, ${code("acornoci.oci.tar.digest")} holds the manifest digest. The archive carries no image name or tag, so you give it one when you load it. Name one you built ${code("localhost/acornoci")}, not after the published image.`,
 				},
 				{
 					type: "text",
