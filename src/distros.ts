@@ -113,7 +113,7 @@ export const DISTROS = [
 		defaultHostname: "bloodloss",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "bloodloss-0.1-x86_64.iso",
+			isoFile: "bloodloss-1.0-x86_64.iso",
 			recipes: [
 				"plasma",
 				"login-screen",
@@ -152,7 +152,7 @@ export const DISTROS = [
 		id: "bloodloss",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "bloodloss-0.1-x86_64.iso",
+		isoFile: "bloodloss-1.0-x86_64.iso",
 		isoLabel: "BLOODLOSS",
 		kernel: {
 			localversion: "-levitate-2",
@@ -197,7 +197,7 @@ export const DISTROS = [
 		},
 		osId: "bloodloss",
 		osName: "BLOODLOSS",
-		osVersion: "0.1",
+		osVersion: "1.0",
 		privilegeTool: {
 			adminRule: "%wheel ALL=(ALL:ALL) ALL",
 			adminRuleFile: "/etc/sudoers.d/10-wheel",
