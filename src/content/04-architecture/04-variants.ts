@@ -10,6 +10,11 @@ const VARIANT_TEXT = {
 		base: "Fedora 45 RPM packages, signed and locked",
 		userland: "Rust core utilities, GNU",
 	},
+	bloodloss: {
+		goal: "Desktop workstation with our own tools written in Blood",
+		base: "Fedora 45 RPM packages, signed and locked",
+		userland: "Rust core utilities, GNU",
+	},
 	ember: {
 		goal: "Headless server: ssh in, run services, no desktop at all",
 		base: "Rocky Linux 10 RPM packages, signed and locked",
@@ -49,6 +54,7 @@ export default {
 					headers: ["System", "Goal", "Userland built from", "Stack", "Admin", "Desktop", "Kernel"],
 					rows: [
 						isoRow("levitate"),
+						isoRow("bloodloss"),
 						isoRow("ember"),
 						[
 							"AcornOCI",

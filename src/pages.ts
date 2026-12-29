@@ -30,6 +30,8 @@ export const UPDATE_STATUS: Record<string, string> = {
 		"Updating AcornOS has never been run in our tests: 1.2 is its third release, and updates from 1.0 or 1.1 have not been tested. Until they have, you may need to reinstall to move to a newer release. Back up /home first.",
 	emberos:
 		"In our virtual machines, EmberOS 1.2 updates to 1.3 on A/B and mutable installs. The update from 1.0 was tested only with a workaround for a fault in the 1.0 installer, so a 1.0 system may need a reinstall. Back up /home first.",
+	bloodloss:
+		"Updating BLOODLOSS has not been tested in our virtual machines yet. Back up /home first.",
 };
 
 type PageSlug = keyof typeof PAGE_TITLES | GuideSlug;
@@ -170,7 +172,7 @@ export function network(d: DistroFacts) {
 }
 
 /** The order the systems are named in everywhere; AcornOCI, built from acorn's source, comes before AcornOS. */
-const ORDER: readonly Distro["id"][] = ["levitate", "ember", "acorn"];
+const ORDER: readonly Distro["id"][] = ["levitate", "bloodloss", "ember", "acorn"];
 
 /** The systems that install from an ISO, in that order. */
 export const ISO_SYSTEMS: readonly Distro[] = [...DISTROS].sort(
