@@ -43,6 +43,7 @@ export const DISTROS = [
 				"vm-guest",
 				"dev-tools",
 				"rec-apps",
+				"recsecret",
 			],
 		},
 		id: "acorn",
@@ -288,7 +289,7 @@ export const DISTROS = [
 		defaultHostname: "levitateos",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "levitateos-1.3-x86_64.iso",
+			isoFile: "levitateos-1.4-x86_64.iso",
 			recipes: [
 				"plasma",
 				"login-screen",
@@ -322,12 +323,13 @@ export const DISTROS = [
 				"vm-guest",
 				"dev-tools",
 				"rec-apps",
+				"recsecret",
 			],
 		},
 		id: "levitate",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "levitateos-1.3-x86_64.iso",
+		isoFile: "levitateos-1.4-x86_64.iso",
 		isoLabel: "LEVITATEOS",
 		kernel: {
 			localversion: "-levitate-2",
@@ -372,7 +374,7 @@ export const DISTROS = [
 		},
 		osId: "levitateos",
 		osName: "LevitateOS",
-		osVersion: "1.3",
+		osVersion: "1.4",
 		privilegeTool: {
 			adminRule: "%wheel ALL=(ALL:ALL) ALL",
 			adminRuleFile: "/etc/sudoers.d/10-wheel",

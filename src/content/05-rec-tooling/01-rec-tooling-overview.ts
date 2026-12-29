@@ -62,12 +62,7 @@ export default {
 							"Generate fstab entries",
 							"Live ISO",
 						],
-						[
-							"recguest",
-							"CLI",
-							"VM guest helper for host integration",
-							"Installed system",
-						],
+						["recguest", "CLI", "VM guest helper for host integration", "Installed system"],
 						[
 							rich`${link("recinit", "/docs/recinit")}`,
 							"CLI + library",
@@ -117,12 +112,7 @@ export default {
 							"Extract the system image",
 							"Live ISO and installed system",
 						],
-						[
-							"recuki",
-							"CLI + library",
-							"Unified kernel image builder",
-							"Build host",
-						],
+						["recuki", "CLI + library", "Unified kernel image builder", "Build host"],
 						[
 							"recupdate",
 							"CLI + service",
