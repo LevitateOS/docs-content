@@ -170,7 +170,7 @@ printf 'root:%s\\nyourname:%s\\n' "$RP" "$UP" | recsetup apply --root /mnt --tim
 						[
 							"Admin",
 							"wheel; the sudo rule in /etc/sudoers.d/10-wheel ships with the system",
-							"wheel; the doas rule in /etc/doas.conf ships with the system",
+							"wheel; /etc/doas.conf ships for people, and /etc/sudoers + /etc/sudoers.d/agent-mark for AI marks (sudo-rs)",
 						],
 						["Passwords", "chpasswd in the target", "Same (busybox chpasswd)"],
 						[

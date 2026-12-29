@@ -27,7 +27,7 @@ export default distroPage((d) => ({
 				{
 					type: "note",
 					variant: "info",
-					content: rich`${bold("Helper app or by hand, never both.")} Each of the first three parts has a helper app (${code("disk-plan")}, ${code("base-system")}, ${code("system-setup")}) and the plain commands it runs. Use the helper ${bold("or")} the commands. Where a helper did the work, the manual sections that follow it say ${bold("Skip this - only if doing it by hand")}.`,
+					content: rich`${bold("Helper app or by hand, never both.")} Each part has a helper app (${code("disk-plan")}, ${code("base-system")}, ${code("system-setup")}, ${code("boot-setup")}) and the plain commands it runs. Use the helper ${bold("or")} the commands. Where a helper did the work, the manual sections that follow it say ${bold("Skip this - only if doing it by hand")}.`,
 				},
 				{
 					type: "note",
@@ -51,7 +51,7 @@ export default distroPage((d) => ({
 						rich`${bold("Partition")} - Create the default A/B layout with ${code("disk-plan")}, or by hand with ${code("recpart")}: EFI, root A, root B and the ${code("/var")} state partition`,
 						rich`${bold("Extract")} - ${code("base-system")}, or by hand ${code("recstrap")} (like pacstrap) and ${code("recfstab")}`,
 						rich`${bold("Configure")} - ${code("system-setup")}, or by hand ${code("recsetup")}: time zone, locale, keymap, hostname and users`,
-						rich`${bold("Boot loader (required, no helper app)")} - ${code("recsetup")} installs systemd-boot and the boot entries on the EFI partition, then verification checks them`,
+						rich`${bold("Boot loader (required)")} - ${code("boot-setup")}, or by hand ${code("recsetup")}, installs systemd-boot and the boot entries on the EFI partition, then verification checks them`,
 						rich`${bold("Finish (required)")} - Unmount, reboot, and remove the install media. Only now is ${d.osName} installed`,
 					],
 				},

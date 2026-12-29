@@ -128,7 +128,7 @@ echo 'export PATH=/usr/lib/gnu-coreutils/bin:$PATH' > /etc/profile.d/zz-gnu-core
 						rich`An account without rights is refused at once, without a question for its password.`,
 						rich`${code("sudo -E")} is ignored, with a message. Name what to keep instead: ${code("sudo --preserve-env=NAME command")} or ${code("sudo NAME=value command")}.`,
 						rich`In a rule, a wildcard in the arguments works only as the last argument by itself: ${code("/usr/sbin/service ntp *")} works, ${code("/usr/bin/rm *.txt")} does not.`,
-						rich`Not supported: rules in LDAP, netgroups, checksums and regular expressions for commands, ${code("INTERCEPT")}, recording a session (${code("log_output")}, ${code("sudoreplay")}), mail, ${code("logfile")} (sudo writes to the system journal), ${code("requiretty")}, ${code("!authenticate")} (use ${code("NOPASSWD:")}), ${code("passprompt")} and ${code("cvtsudoers")}.`,
+						rich`Not supported: rules in LDAP, netgroups, checksums and regular expressions for commands, ${code("INTERCEPT")}, recording a session (${code("log_output")}, ${code("sudoreplay")}), mail, ${code("logfile")} (sudo writes to the system journal on systemd, or ${code("/var/log/messages")} on OpenRC), ${code("requiretty")}, ${code("!authenticate")} (use ${code("NOPASSWD:")}), ${code("passprompt")} and ${code("cvtsudoers")}.`,
 						rich`${code("/etc/sudo.conf")} is not read. ${code("su")} and ${code("pkexec")} are other programs and have not changed.`,
 					],
 				},

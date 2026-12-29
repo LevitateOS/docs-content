@@ -85,7 +85,7 @@ export default distroPage((d) => ({
 				{
 					type: "command",
 					language: "bash",
-					description: "Mutable installations: start a service now and at every boot",
+					description: "Start a service now and at every boot",
 					command: services(d).enable("SERVICE"),
 				},
 				{

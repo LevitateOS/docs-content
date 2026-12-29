@@ -433,7 +433,7 @@ fn build(src, out) {
 										["test-installed-boot", "The installed disk boots"],
 										["automated-login", "Login on the installed system"],
 										["runtime", "The installed system's services and behavior at runtime"],
-										["ab-update", "Boot the other root and check that the roles swap"],
+										["other-root", "Boot the other root and check that the roles swap"],
 									],
 									monospaceCol: 0,
 								},
