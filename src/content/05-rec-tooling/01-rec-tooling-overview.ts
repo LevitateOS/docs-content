@@ -126,7 +126,7 @@ export default {
 						[
 							"recupdate",
 							"CLI + service",
-							"Signed release checks, downloads, and mutable/app updates",
+							"Signed system releases: the daily check, downloads and mutable updates",
 							"Installed system",
 						],
 						[

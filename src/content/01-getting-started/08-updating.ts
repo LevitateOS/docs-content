@@ -48,6 +48,28 @@ export default distroPage((d) => {
 				],
 			},
 			{
+				title: "Updates of Single Programs",
+				content: [
+					{
+						type: "text",
+						content:
+							d.profile.desktop === "none"
+								? rich`The system's own programs, such as Recipe and ${code("recab")}, get updates of their own, signed like a release. A fix for one program does not wait for the next release. The daily check looks for them too, and Recipe installs one when you ask. On an A/B installation the update goes into the other root and counts after a restart.`
+								: rich`The system's own programs, such as Recipe and ${code("recab")}, and Firefox get updates of their own, signed like a release. A fix for one program does not wait for the next release. The daily check looks for them too, and a notice says when one waits. Install it in the Recipe app, or with the commands below. On an A/B installation the update goes into the other root and counts after a restart.`,
+					},
+					{
+						type: "command",
+						language: "bash",
+						description: "Look for program updates, list them and install one",
+						command: [
+							`${root} recipe refresh system`,
+							"recipe --system updates",
+							`${root} recipe --system update recab`,
+						],
+					},
+				],
+			},
+			{
 				title: "A/B Installations",
 				content: [
 					{
