@@ -6,7 +6,7 @@ export const DISTROS = [
 		defaultHostname: "acornos",
 		desktop: {
 			installScreen: "/usr/local/bin/install-ux",
-			isoFile: "acornos-1.2-x86_64.iso",
+			isoFile: "acornos-1.4-x86_64.iso",
 			recipes: [
 				"lxqt",
 				"login-screen",
@@ -49,10 +49,10 @@ export const DISTROS = [
 		id: "acorn",
 		installShell: "/bin/bash",
 		installedInitramfs: "initramfs-installed.img",
-		isoFile: "acornos-1.2-x86_64.iso",
+		isoFile: "acornos-1.4-x86_64.iso",
 		isoLabel: "ACORNOS",
 		kernel: {
-			localversion: "-acorn",
+			localversion: "-acorn-2",
 			version: "6.18.71",
 		},
 		loginPrompt: "acornos login:",
@@ -94,7 +94,7 @@ export const DISTROS = [
 		},
 		osId: "acornos",
 		osName: "AcornOS",
-		osVersion: "1.2",
+		osVersion: "1.4",
 		privilegeTool: {
 			adminRule: "permit persist :wheel",
 			adminRuleFile: "/etc/doas.conf",
