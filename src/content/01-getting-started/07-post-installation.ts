@@ -221,7 +221,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`Run ${code("recab copy")} whenever you like. Changes the other root has of its own are merged in. Until you copy, the root you came from holds the system from before your last change, and ${code("recab boot-other --older")} takes you back to it. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
+					content: rich`Run ${code("recab copy")} whenever you like. It asks before it erases something only the other root has; ${code("recab merge")} keeps it. Until you copy, the root you came from holds the system from before your last change, and ${code("recab boot-other --older")} takes you back to it. See ${link("A/B Roots", "/docs/atomic-updates")}.`,
 				},
 			],
 		},
