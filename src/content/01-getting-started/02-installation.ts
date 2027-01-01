@@ -1,6 +1,6 @@
 import { distroPage } from "../../types";
 import { rich, bold, code, link } from "../../rich-text";
-import { GUIDE, guideSteps } from "../../install";
+import { commands, GUIDE, guideSteps } from "../../install";
 import { DESKTOP_NAME, intendedDifferences, PAGE_TITLES, pageLink, ramFor } from "../../pages";
 
 /** What each guide page covers, for the step list. */
@@ -15,8 +15,39 @@ const COVERS = {
 
 export default distroPage((d) => ({
 	title: PAGE_TITLES.installation,
-	intro: `You install ${d.osName} once, with a guide beside the terminal. After that, your AI can look after it.`,
+	intro: `Type the commands in the terminal on the left.`,
 	sections: [
+		{
+			title: "Do it yourself: type these four",
+			content: [
+				{
+					type: "code",
+					language: "bash",
+					content: `${commands.diskPlan().padEnd(14)}# 1. the disk
+${commands.baseSystem().padEnd(14)}# 2. copy the system
+${commands.systemSetup().padEnd(14)}# 3. name and accounts
+${commands.bootSetup().padEnd(14)}# 4. make it start`,
+				},
+			],
+		},
+		{
+			title: "Or let your agent do it: type this",
+			content: [
+				{
+					type: "code",
+					language: "bash",
+					content: commands.agentInstall(),
+				},
+				{
+					type: "text",
+					content: rich`It shows an address. On another computer in the same network, tell your AI agent to connect to the MCP server at that address and install ${d.osName}. The screen then shows what the agent reads and runs, how far the installation is, and what you can tell it next. You type the passwords here, so the agent never sees them.`,
+				},
+				{
+					type: "text",
+					content: rich`Run the four one after the other. Each opens a screen that asks what it needs and names the next one. ${bold("Ctrl-]")} switches between the terminal and this guide.`,
+				},
+			],
+		},
 		{
 			title: "Overview",
 			content: [
@@ -27,7 +58,7 @@ export default distroPage((d) => ({
 				{
 					type: "note",
 					variant: "info",
-					content: rich`${bold("Helper app or by hand, never both.")} Each part has a helper app (${code("disk-plan")}, ${code("base-system")}, ${code("system-setup")}, ${code("boot-setup")}) and the plain commands it runs. Use the helper ${bold("or")} the commands. Where a helper did the work, the manual sections that follow it say ${bold("Skip this - only if doing it by hand")}.`,
+					content: rich`${bold("Helper app or by hand, never both.")} Each part has a helper app (${code("disk-plan")}, ${code("base-system")}, ${code("system-setup")}, ${code("boot-setup")}) and the plain commands it runs. Use the helper ${bold("or")} the commands. Your agent, through ${code("agent-install")}, goes on from the last finished part, and so can you. Where a helper did the work, the manual sections that follow it say ${bold("Skip this - only if doing it by hand")}.`,
 				},
 				{
 					type: "note",

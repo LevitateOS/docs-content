@@ -230,6 +230,8 @@ export const commands = {
 	mediaCheck: () => `ls -la ${LIVE_ROOTFS}`,
 	/** Loads a console keymap in the live session (kbd's `loadkeys`, on every image). */
 	liveKeymap: (_d: Facts, map: string) => `loadkeys ${map}`,
+	/** Lets the person's own agent do the install, over the network, and shows what it does. */
+	agentInstall: () => "agent-install",
 	diskPlan: () => "disk-plan",
 	/** recpart's apply on the whole disk; `--dry-run` shows the steps and any refusal. */
 	partition: (disk: string, dryRun = false) =>
