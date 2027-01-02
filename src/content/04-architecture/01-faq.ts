@@ -386,7 +386,7 @@ fn build(src, out) {
 									type: "list",
 									items: [
 										"Recipes are code whose effects remain bounded by the supported configured contract",
-										"Only use recipes from official LevitateOS sources",
+										"Read a recipe before you run it, and trust its source",
 										"You write your own recipes - you control what they do",
 										"Never run recipes downloaded from untrusted sources",
 									],

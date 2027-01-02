@@ -54,7 +54,7 @@ export default {
 						["recipe history", "List installs, updates, removals and releases."],
 						[
 							"recipe list",
-							"List recipe files and declared metadata, not installed applications; does not run setup.",
+							"List recipe files and declared metadata from your recipe folder and sources, not installed applications; does not run setup.",
 						],
 						[
 							"recipe info RECIPE",
@@ -150,7 +150,7 @@ sudo recipe --system install firewall`,
 			content: [
 				{
 					type: "text",
-					content: rich`A source adds recipes beyond the recipe folders. ${code("recipe source add ADDRESS")} adds a remote source: a repository on github.com or gitlab.com, or an address its files are fetched from, with ${code("{rev}")} and ${code("{path}")} in it. Recipe keeps only the source's published index, and ${code("recipe refresh [NAME]")} fetches it again over HTTPS. ${code("recipe source add --path FOLDER")} adds a local folder that is read as it is, so an edit is there at once. ${code("recipe source list")} shows them and ${code("recipe source remove NAME")} removes one.`,
+					content: rich`A source adds recipes beyond the recipe folders. This is how recipes you or your agent wrote reach Recipe: ${code("recipe source add --path FOLDER")} adds a local folder that is read as it is, so an edit is there at once, and a single ${code(".rhai")} file can also be passed directly to ${code("recipe install")}. ${code("recipe source add ADDRESS")} adds a remote source: a repository on github.com or gitlab.com, or an address its files are fetched from, with ${code("{rev}")} and ${code("{path}")} in it. Recipe keeps only the source's published index, and ${code("recipe refresh [NAME]")} fetches it again over HTTPS. ${code("recipe source list")} shows them and ${code("recipe source remove NAME")} removes one.`,
 				},
 				{
 					type: "code",
@@ -193,7 +193,7 @@ recipe install SOURCE:NAME`,
 					rows: [
 						[
 							"--recipes-path DIR",
-							"Select one recipe collection; disable the default catalog fallback.",
+							"Select one recipe collection only, instead of the normal lookup (your recipe folder, then the sources, among them the shipped one).",
 						],
 						[
 							"--package-root DIR",

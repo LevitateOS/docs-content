@@ -33,7 +33,7 @@ export default distroPage((d) => {
 					},
 					{
 						type: "text",
-						content: rich`On an A/B installation this writes into the other root, like all system software: run ${code("recab boot-other")} and restart, and ${code("restic")} is there. On a mutable installation it is there at once. This works on 1.0 too: the recipe comes from the catalog, with no release update. See ${pageLink("post-installation", "Software with Recipe")}.`,
+						content: rich`On an A/B installation this writes into the other root, like all system software: run ${code("recab boot-other")} and restart, and ${code("restic")} is there. On a mutable installation it is there at once. This works on 1.0 too: ${code("backup")} is a shipped recipe, installed without a release update. See ${pageLink("post-installation", "Software with Recipe")}.`,
 					},
 					{
 						type: "command",
@@ -161,7 +161,7 @@ export default distroPage((d) => {
 				content: [
 					{
 						type: "text",
-						content: rich`If the catalog on your system does not offer ${code("backup")} yet, ${code("rclone")} copies files instead. It keeps changed and deleted files aside, but it is not versioned and not encrypted; move to ${code("restic")} above when you can.`,
+						content: rich`If your system does not have the ${code("backup")} recipe yet, your agent can write it for ${code("restic")} — it is a short, readable recipe — and you install it the same way. Until you do, ${code("rclone")} copies files instead. It keeps changed and deleted files aside, but it is not versioned and not encrypted; move to ${code("restic")} above when you can.`,
 					},
 					{
 						type: "command",

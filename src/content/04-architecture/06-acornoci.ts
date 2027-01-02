@@ -47,7 +47,7 @@ export default {
 					type: "list",
 					items: [
 						rich`${code("/bin/sh")} and the BusyBox commands, musl, and the CA certificates with HTTPS for ${code("wget")}.`,
-						rich`Recipe with its catalog: ${code("recipe --system install jq")} installs for the whole container, ${code("recipe install jq")} for one account.`,
+						rich`Recipe, with the recipes shipped in the image as a starting source: ${code("recipe --system install jq")} installs for the whole container, ${code("recipe install jq")} for one account. Your own recipe installs the same way, and one of the same name overrides a shipped one.`,
 						rich`${code("recmcp")}, the MCP server: ${code("podman exec -i NAME recmcp")} gives an agent outside the container tools to look after it. It works there as the account ${code("acorn")}.`,
 						rich`${code("recagent")}, and ${code("bash")} and ${code("sudo")} for the agents it starts.`,
 						rich`The list of its Alpine packages in ${code("/lib/apk/db/installed")}, which vulnerability scanners read.`,

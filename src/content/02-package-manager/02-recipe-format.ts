@@ -18,14 +18,14 @@ export default {
 						],
 						[
 							"recipes/",
-							"The user-managed software catalog, starting with ripgrep. Recipe activates its package output independently of the OS image.",
+							"The shipped user recipes, a starting set beginning with ripgrep. Recipe activates its package output independently of the OS image; your own folder, added sources and file paths work the same way and override shipped names.",
 						],
 					],
 					monospaceCol: 0,
 				},
 				{
 					type: "text",
-					content: rich`Both collections use the engine in ${code("tools/recipe")} and the same API 1 declarations. Their directory and consumer identify their purpose. A named package output selects CLI activation; the OS builder uses ${code("--no-activate")}. There is no second recipe format or engine. No image bundles apps: the desktop and its apps are group recipes in the public catalogue, installed through Recipe during the installation.`,
+					content: rich`Both collections use the engine in ${code("tools/recipe")} and the same API 1 declarations. Their directory and consumer identify their purpose. A named package output selects CLI activation; the OS builder uses ${code("--no-activate")}. There is no second recipe format or engine. The shipped recipes are a starting set, not a gate: your own folder, added sources and a recipe file passed directly work the same way. No image bundles apps: the desktop and its apps are group recipes shipped in ${code("recipes/")}, installed through Recipe during the installation.`,
 				},
 				{
 					type: "text",
@@ -133,7 +133,7 @@ const FILES = [
 			content: [
 				{
 					type: "text",
-					content: rich`${code("ABOUT.license")} is the licence of the program the recipe installs, not of the recipe file: an SPDX expression, or a text that starts with ${code("proprietary")} for software that is not free. The catalog requires every other recipe without pins to install its licence texts under ${code("share/licenses/NAME/")}. A proprietary recipe installs the vendor's program and is marked as such by front ends such as recweb. Steam is one: its recipe fetches the launcher from Valve's own server.`,
+					content: rich`${code("ABOUT.license")} is the licence of the program the recipe installs, not of the recipe file: an SPDX expression, or a text that starts with ${code("proprietary")} for software that is not free. The shipped recipes repository's check (${code("generators/check-licences.sh")}) requires every recipe without pins whose licence is not proprietary to install its licence texts under ${code("share/licenses/NAME/")}. A proprietary recipe installs the vendor's program and is marked as such by front ends such as recweb. Steam is one: its recipe fetches the launcher from Valve's own server.`,
 				},
 				{
 					type: "text",

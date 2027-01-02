@@ -147,12 +147,12 @@ export default distroPage((d) => {
 				content: [
 					{
 						type: "text",
-						content: rich`A release update changes the system. Software you installed with Recipe is updated separately, from the Recipe catalog. On an A/B installation, root's ${code("recipe update")} writes the new version into the other root: it takes effect after ${code("recab boot-other")} and a restart. On a mutable installation it changes the system in place. See ${pageLink("post-installation", "Software with Recipe")}.`,
+						content: rich`A release update changes the system. Software you installed with Recipe is updated separately, from the recipe it was installed from: if upstream has a newer version (${code("recipe updates --upstream")} tells you), update the recipe's version and checksum and ${code("recipe update NAME")} installs exactly what the recipe names. Recipe never edits a recipe itself. On an A/B installation, root's ${code("recipe update")} writes the new version into the other root: it takes effect after ${code("recab boot-other")} and a restart. On a mutable installation it changes the system in place. See ${pageLink("post-installation", "Software with Recipe")}.`,
 					},
 					{
 						type: "command",
 						language: "bash",
-						description: "Update an installed recipe to the catalog's version",
+						description: "Update an installed recipe to the version its selected recipe names",
 						command: `${root} recipe update NAME`,
 					},
 				],

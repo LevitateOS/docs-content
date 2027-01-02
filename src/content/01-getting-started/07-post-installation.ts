@@ -12,7 +12,7 @@ export default distroPage((d) => ({
 				{
 					type: "list",
 					items: [
-						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others).`,
+						rich`Install an agent with Recipe: ${code("recipe install claude-code")} (also ${code("codex")}, ${code("opencode")} and others). For another agent, your agent writes its recipe and installs it the same way.`,
 						rich`Start it. It finds this computer's MCP server, ${code(d.osId === "levitateos" ? "levitate" : d.osId === "emberos" ? "ember" : "acorn")}, by itself.${d.osId === "emberos" ? " EmberOS 1.2 has been tested with this on an install with one root, not on an A/B one." : ""}`,
 						rich`To let it use ${code("sudo")}, start it with ${code("recagent run claude")} instead (or ${code("recagent run codex")}, or another program). ${code("sudo")} inside it then asks for no password, while your own terminals keep asking. From recagent 0.5.0, ${code("recagent run")} asks for your password once at each start.${d.osId === "acornos" ? " AcornOS 1.1 does not have this yet; a newer AcornOS does." : ""}`,
 						rich`Allow it to change the system once: ${code(`${admin(d)} recmcp allow change`)}. It lasts 8 hours; ${code(`${admin(d)} recmcp allow none`)} takes it back.`,
@@ -28,7 +28,7 @@ export default distroPage((d) => ({
 					content:
 						d.profile.desktop === "none"
 							? rich`${d.osName} is headless: there is no desktop environment and no login screen. Log in at a text prompt on the console (or over the serial console), or enable ${code("sshd")} in the boot step's services page during installation to reach the machine over SSH. All configuration is text and command line, and the ${code("recweb")} web console (the ${code("web-console")} group, installed with the default set; its socket is enabled and the service starts on first connection to port 9090) administers the same Recipe and ${code("recab")}/${code("recupdate")} state from a browser. The firewall leaves port 9090 closed by default: open it for private addresses with ${code('sudo recfirewall change open 9090/tcp --from private --why "Web console"')}, or reach it through an SSH tunnel. Remove the group with Recipe if you do not want the console. Software still comes through Recipe with a receipt, so any of it can be removed or replaced later.`
-							: `The desktop edition uses ${DESKTOP_NAME[d.profile.desktop]}. Open the applications menu with the icon at the bottom left. The desktop is software installed through Recipe, like the apps: Recipe lists it, and you can remove it or install a different desktop there. Removing the last desktop is allowed and leaves a text login. Recipe is the window for finding and managing software; Recab shows the two roots: the booted one, locked, and the other, unlocked; Recdirstat shows where disk space goes. The screenshots on the website show development previews with sample data.`,
+							: `The desktop edition uses ${DESKTOP_NAME[d.profile.desktop]}. Open the applications menu with the icon at the bottom left. The desktop is software installed through Recipe, like the apps: Recipe lists it, and you can remove it or install a different desktop there. Removing the last desktop is allowed and leaves a text login. Recipe is the window for managing software from every source, including recipes you write; its list shows the recipes your sources have, not everything that exists. Recab shows the two roots: the booted one, locked, and the other, unlocked; Recdirstat shows where disk space goes. The screenshots on the website show development previews with sample data.`,
 				},
 			],
 		},
@@ -145,17 +145,18 @@ export default distroPage((d) => ({
 			content: [
 				{
 					type: "text",
-					content: rich`On A/B installations, root's Recipe package commands write system software into the other root, which is unlocked. The catalog starts with ${code("ripgrep")}, which provides ${code("rg")}. The booted root stays unchanged; run ${code("recab boot-other")} and reboot to start the root that holds the change. Mutable installations have one root, and Recipe changes it directly. The ${link("Recipe page", "/recipe")} introduces Recipe; ${link("How Recipe keeps a build contained", "/docs/how-recipe-keeps-a-build-contained")} says how builds are contained.`,
+					content: rich`On A/B installations, root's Recipe package commands write system software into the other root, which is unlocked. The shipped recipes are a starting set, not a gate: if a program has no recipe, you or your agent write one — a short readable ${code("NAME.rhai")} — check it with ${code("recipe info")}, add its folder with ${code("recipe source add --path FOLDER")}, and install it like any other. The shipped set includes ${code("ripgrep")}, which provides ${code("rg")}. The booted root stays unchanged; run ${code("recab boot-other")} and reboot to start the root that holds the change. Mutable installations have one root, and Recipe changes it directly. The ${link("Recipe page", "/recipe")} introduces Recipe; ${link("How Recipe keeps a build contained", "/docs/how-recipe-keeps-a-build-contained")} says how builds are contained.`,
 				},
 				{
 					type: "note",
 					variant: "info",
-					content: rich`These commands require an image built with the current Recipe runtime and catalog. The native Ginux launcher needs root for bootstrap, so use ${code(admin(d))} for installation. On older images or a development host, follow the ${link("Recipe README", "https://github.com/LevitateOS/recipe/blob/master/README.md")} to select the launcher and verified image.`,
+					content: rich`These commands require an image built with the current Recipe runtime and the shipped recipes. The native Ginux launcher needs root for bootstrap, so use ${code(admin(d))} for installation. On older images or a development host, follow the ${link("Recipe README", "https://github.com/LevitateOS/recipe/blob/master/README.md")} to select the launcher and verified image.`,
 				},
 				{
 					type: "command",
 					language: "bash",
-					description: "List available recipes and inspect ripgrep",
+					description:
+						"List recipes from your sources (shipped, added and your own) and inspect ripgrep",
 					command: [`${admin(d)} recipe list`, `${admin(d)} recipe info ripgrep`],
 				},
 				{
@@ -173,12 +174,13 @@ export default distroPage((d) => ({
 				{
 					type: "command",
 					language: "bash",
-					description: "Show active packages and update ripgrep to the catalog's version",
+					description:
+						"Show active packages and update ripgrep to the version its selected recipe names",
 					command: [`${admin(d)} recipe installed`, `${admin(d)} recipe update ripgrep`],
 				},
 				{
 					type: "text",
-					content: rich`${code("recipe update ripgrep")} runs the currently selected recipe and applies its pinned version to the other root after successful production. Run ${code("recab boot-other")} and reboot to start it. It does not fetch an unpinned upstream release or edit the recipe's version and checksum. An administrator can also maintain a recipe override in ${code(RECIPE.recipes)}.`,
+					content: rich`${code("recipe update ripgrep")} runs the currently selected recipe and applies its pinned version to the other root after successful production. Run ${code("recab boot-other")} and reboot to start it. It does not fetch an unpinned upstream release or edit the recipe's version and checksum: Recipe never edits a recipe itself. When upstream has a newer version (${code("recipe updates --upstream")} tells you), update the recipe's version and checksum, then run ${code("recipe update")}. An administrator can also maintain a recipe of their own in ${code(RECIPE.recipes)}.`,
 				},
 				{
 					type: "command",
@@ -188,7 +190,7 @@ export default distroPage((d) => ({
 				},
 				{
 					type: "text",
-					content: rich`Removal uses the installed receipt, so it works without the source recipe or a Ginux runtime. It removes only unchanged owned files, retaining other owners and refusing administrator edits. Run ${code("recab boot-other")} and reboot to start the root without it. ${code("recipe installed")} reports active and prepared receipts, whereas ${code("recipe list")} lists available recipes.`,
+					content: rich`Removal uses the installed receipt, so it works without the source recipe or a Ginux runtime. It removes only unchanged owned files, retaining other owners and refusing administrator edits. Run ${code("recab boot-other")} and reboot to start the root without it. ${code("recipe installed")} reports active and prepared receipts, whereas ${code("recipe list")} lists the recipes in your folder and the sources; absence means write or add a recipe, not unavailable.`,
 				},
 				{
 					type: "text",
