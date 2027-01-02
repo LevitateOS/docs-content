@@ -44,7 +44,7 @@ const isoRow = (id: DistroId): string[] => {
 export default {
 	title: "Variants",
 	intro:
-		"Three systems for your AI to run: a desktop, a server and a small desktop. The fourth, AcornOCI, is a computer for an agent, inside a container. LevitateOS, EmberOS, AcornOCI and AcornOS are four independent operating systems built by one pipeline. They share the Recipe engine and the build pipeline, but differ in what they run on, the packages their userland is built from, libc, init, administrator tool, desktop and kernel. None of them is based on the distribution it takes packages from: Fedora, Rocky Linux and Alpine supply parts only.",
+		"Three systems for your AI to run: a desktop, a server and a small desktop. The fourth, AcornOCI, is a small base image for containers that looks after itself. LevitateOS, EmberOS, AcornOCI and AcornOS are four independent operating systems built by one pipeline. They share the Recipe engine and the build pipeline, but differ in what they run on, the packages their userland is built from, libc, init, administrator tool, desktop and kernel. None of them is based on the distribution it takes packages from: Fedora, Rocky Linux and Alpine supply parts only.",
 	sections: [
 		{
 			title: "The four systems",
@@ -58,9 +58,9 @@ export default {
 						isoRow("ember"),
 						[
 							"AcornOCI",
-							"A system in a container: a shell and Recipe inside the container engine you already run",
+							"A small base image that repairs itself",
 							VARIANT_TEXT.acorn.base,
-							`musl / no init is started / ${VARIANT_TEXT.acorn.userland}`,
+							`musl / no init is started / BusyBox`,
 							"None (the shell starts as root)",
 							"None (/bin/sh)",
 							"The host's kernel",
@@ -85,12 +85,12 @@ export default {
 			content: [
 				{
 					type: "text",
-					content: rich`The core utilities (${code("ls")}, ${code("cp")}, ${code("rm")}, ${code("cat")}, ${code("date")}, ${code("sort")} and about ninety more) are the Rust ones of ${link("uutils coreutils", "https://github.com/uutils/coreutils")}: one program, ${code("/usr/lib/uutils-coreutils/coreutils")}, with a link to it for each name. On LevitateOS and EmberOS they are the only ones. AcornOS and AcornOCI have GNU coreutils too, in ${code("/usr/lib/gnu-coreutils/bin")}. Put that folder first in ${code("PATH")} there to use the GNU programs: for one command, for yourself, or for everyone in a login shell. Remove the line to go back. System services do not read ${code("PATH")} from these files.`,
+					content: rich`The core utilities (${code("ls")}, ${code("cp")}, ${code("rm")}, ${code("cat")}, ${code("date")}, ${code("sort")} and about ninety more) are the Rust ones of ${link("uutils coreutils", "https://github.com/uutils/coreutils")}: one program, ${code("/usr/lib/uutils-coreutils/coreutils")}, with a link to it for each name. On LevitateOS and EmberOS they are the only ones. AcornOCI has BusyBox's instead. AcornOS has GNU coreutils too, in ${code("/usr/lib/gnu-coreutils/bin")}. Put that folder first in ${code("PATH")} there to use the GNU programs: for one command, for yourself, or for everyone in a login shell. Remove the line to go back. System services do not read ${code("PATH")} from these files.`,
 				},
 				{
 					type: "code",
 					language: "bash",
-					content: `# AcornOS and AcornOCI: one command
+					content: `# AcornOS: one command
 PATH=/usr/lib/gnu-coreutils/bin:$PATH ls -la
 
 # yourself: in ~/.profile or ~/.bash_profile
@@ -103,7 +103,7 @@ echo 'export PATH=/usr/lib/gnu-coreutils/bin:$PATH' > /etc/profile.d/zz-gnu-core
 					type: "list",
 					items: [
 						rich`On LevitateOS and EmberOS, files that ${code("mv")} moves to another filesystem get the time of the move, and programs inside a moved folder lose their set-user-ID bit. To keep both, copy with ${code("cp -a")} and remove the original.`,
-						rich`On AcornOCI and AcornOS, ${code("mv")}, ${code("stdbuf")}, ${code("who")}, ${code("users")} and ${code("pinky")} are the GNU programs under their usual names.`,
+						rich`On AcornOS, ${code("mv")}, ${code("stdbuf")}, ${code("who")}, ${code("users")} and ${code("pinky")} are the GNU programs under their usual names.`,
 						rich`${code("find")}, ${code("grep")}, ${code("sed")}, ${code("diff")} and ${code("tar")} are not part of coreutils and are unchanged, and so are ${code("kill")}, ${code("uptime")} and ${code("hostname")}.`,
 						rich`The Rust programs are built without SELinux: ${code("ls -la")} shows no dot after the mode of a labelled file, and ${code("-Z")} shows and sets no label. LevitateOS and EmberOS have no ${code("chcon")} and ${code("runcon")}.`,
 						"Error messages are worded differently from GNU's. In a script, test the exit status, not the text of the error.",
@@ -145,7 +145,7 @@ echo 'export PATH=/usr/lib/gnu-coreutils/bin:$PATH' > /etc/profile.d/zz-gnu-core
 					type: "list",
 					items: [
 						rich`${link("EmberOS", "/docs/emberos")} is the headless server system: no desktop environment, no login screen and no graphical applications. Its default software set is the server groups (network, firewall, manuals, filesystems, web-console), installed through Recipe like the default set of the desktop systems.`,
-						rich`${link("AcornOCI", "/docs/acornoci")} is the container system. It is built from the contract and base tree of AcornOS (${code("distro/variants/acorn")}), so the two share their Alpine packages, and it is packed as an OCI image instead of an ISO: no kernel, no boot files, no install screen.`,
+						rich`${link("AcornOCI", "/docs/acornoci")} is the base image for containers. It is a small part of the base tree of AcornOS (${code("distro/variants/acorn")}): musl, BusyBox, the certificates, Recipe, recmcp and recagent, packed as an OCI image.`,
 					],
 				},
 			],
